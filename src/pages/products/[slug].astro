@@ -182,11 +182,11 @@ const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path
   </section>
 
   {hasWorks && (
-    <section class="section ground-inverse" id="works" aria-labelledby="works-h">
+    <section class="section ground-inverse" id="made" aria-labelledby="made-h">
       <div class="wrap grid split-fill">
         <div class="span-5 stack-6">
           <div class="section-head">
-            <h2 id="works-h">Made in our works in Naroda</h2>
+            <h2 id="made-h">Made in our works in Naroda</h2>
             <p>{p.build ? 'Every joint is built by hand on the mandrel and cured in our own works, as we have since 1982.' : 'We mix the rubber, make the mould and press the part in our own works, as we have since 1982.'}</p>
           </div>
           <dl class="layers">{STEPS.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>

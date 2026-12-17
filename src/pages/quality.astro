@@ -1,0 +1,75 @@
+---
+// Quality. Plan at 1440x900 (kind product, page type product):
+// 1 hero     photo hero: a joint wrapped tight for curing, the words in a box on the left (world)
+// 2 policy   the quality policy and the ISO 9001:2015 registration beside the hydro test, developing from a faint
+//            print (picture-develops, dealt) (world)
+// 3 rig      the test rig: what is tested and to what, beside two photographs of joints on the rig (use)
+// 4 close    close-photo, footer-dark
+import Base from '../layouts/Base.astro'
+import Photo from '../components/Photo.astro'
+import { site } from '../data/site.js'
+
+const title = 'Quality: ISO 9001:2015 rubber parts, pressure tested | Shakti Rubbers'
+const description = 'Shakti Rubbers makes rubber expansion joints and moulded parts under a third-party registered ISO 9001:2015 quality system, and pressure tests joints on its own rig in Ahmedabad.'
+const figures = [
+  ['Wide arch joints', 'Up to 16 kg/cm\u00b2 and vacuum'],
+  ['Cutless bearing bond', '235 PSI (16.5 kg/cm\u00b2)'],
+  ['O-ring hardness', '30 to 90 Shore A'],
+  ['PTFE parts', '\u2212200 \u00b0C to +250 \u00b0C'],
+]
+const certMail = `mailto:${site.emails[0].address}?subject=${encodeURIComponent('ISO 9001:2015 certificate')}`
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${site.url}/quality/#page`, url: `${site.url}/quality/`, name: 'Quality at Shakti Rubbers', about: { '@id': `${site.url}/#org` },
+}]
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
+---
+<Base title={title} description={description} current="quality" moments={['picture-develops']} jsonld={jsonld}
+  footer={{ photo: 'G1', photoAlt: 'A worker in a yellow hard hat beside two finished expansion joints taller than him' }}>
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <Photo name="G2" alt="A two-metre rubber joint wrapped tight in curing tape on the works floor" subject="wrapped joint before curing" sizes="100vw" widths={[800, 1200, 1600]} loading="eager" fetchpriority="high" imgClass="hero__bg" />
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Rubber parts made under ISO 9001:2015</h1>
+        <p class="hero__lead">A third-party registered quality system, compounds mixed in-house, and expansion joints pressure tested on our own rig in Naroda, Ahmedabad.</p>
+        <div class="btn-row"><a class="btn btn--primary" href={site.action.href}>{site.action.label}<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href={certMail}>Request the ISO certificate</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="policy" aria-labelledby="policy-h">
+    <div class="wrap grid split-fill">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="policy-h">Our quality policy</h2>
+          <p>Technologically superior products and high-quality service, for total customer satisfaction.</p>
+        </div>
+        <dl class="layers">
+          <div><dt>ISO 9001:2015</dt><dd>Our quality system is registered by a third party.</dd></div>
+          <div><dt>Evaluated and approved</dt><dd>By industry bodies and by clients, among them multinationals, government agencies and utilities.</dd></div>
+          <div><dt>Quality, integrity, excellence</dt><dd>Kept up through ongoing training and a quality system we keep improving.</dd></div>
+        </dl>
+        <p><a class="link" href={certMail}>Email us for the certificate</a></p>
+      </div>
+      <figure class="span-6 start-7 develop" data-moment="picture-develops"><Photo name="G5" alt="Two workers beside a joint filled with water on the test rig, a pressure gauge on top" subject="joint under hydro test" sizes="(min-width: 1440px) 628px, (min-width: 1024px) 46vw, 92vw" /></figure>
+    </div>
+  </section>
+
+  <section class="section" id="rig" aria-labelledby="rig-h">
+    <div class="wrap grid split-fill">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="rig-h">Expansion joints pressure tested in Naroda</h2>
+          <p>A joint is clamped between steel plates on our hydraulic rig, filled with water and held under pressure, with a gauge on the line.</p>
+        </div>
+        <p class="t-label rig__label">Figures we work to</p>
+        <ul class="rows rows--spec">
+          {figures.map(([k, v]) => <li><span class="rows__name">{k}</span><span class="rows__value">{v}</span></li>)}
+        </ul>
+      </div>
+      <div class="span-6 start-7 rig__pair">
+        <div class="frame frame--photo"><Photo name="G6" alt="A pressure gauge on top of a rubber joint clamped in the hydraulic test rig" subject="joint under hydro test" sizes="(min-width: 1440px) 302px, (min-width: 1024px) 23vw, 46vw" imgClass="frame__img" /></div>
+        <div class="frame frame--photo"><Photo name="G8" alt="A multi arch rubber joint standing in the hydraulic test rig between steel plates and tie rods" subject="multi arch joint in the test rig" sizes="(min-width: 1440px) 302px, (min-width: 1024px) 23vw, 46vw" imgClass="frame__img" /></div>
+      </div>
+    </div>
+  </section>
+</Base>

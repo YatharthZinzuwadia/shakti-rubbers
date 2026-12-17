@@ -1,0 +1,93 @@
+---
+// About the company. Plan at 1440x900 (kind product, page type product):
+// 1 hero     photo hero: a joint body wrapped in fabric on the mandrel, the words in a box on the right (world)
+// 2 story    pinned-chapters moment (dealt): since 1982, our own compounds, our own tool room (world)
+// 3 values   the mission and the quality policy, in the client's own terms, beside the facts (type)
+// 4 clients  the brand band: the clients the old site names, set large, and the ISO registration (type)
+// 5 close    close-photo, footer-dark
+import Base from '../layouts/Base.astro'
+import Photo from '../components/Photo.astro'
+import { site } from '../data/site.js'
+
+const title = 'About Shakti Rubbers: rubber parts made in Ahmedabad since 1982'
+const description = 'Shakti Rubbers has made rubber expansion joints, moulded rubber parts and rubber-to-metal assemblies in Naroda, Ahmedabad, since 1982. ISO 9001:2015 registered.'
+const facts = [
+  ['Founded', String(site.founded)],
+  ['Works', 'Naroda, Ahmedabad, Gujarat'],
+  ['Quality system', 'ISO 9001:2015, third-party registered'],
+  ['Led by', site.ceo],
+  ['Compounds', 'Mixed and developed in-house'],
+  ['Tooling', 'Moulds from our own tool room'],
+]
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${site.url}/about/#page`, url: `${site.url}/about/`, name: 'About Shakti Rubbers', about: { '@id': `${site.url}/#org` },
+}]
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
+---
+<Base title={title} description={description} current="about" moments={['pinned-chapters']} jsonld={jsonld}>
+  <section class="hero hero--photo" data-enter data-calm="right" aria-labelledby="hero-h">
+    <Photo name="G4" alt="A large expansion joint body wrapped in white fabric on a steel mandrel in the works" subject="joint body on the mandrel" sizes="100vw" widths={[800, 1200, 1600]} loading="eager" fetchpriority="high" imgClass="hero__bg" />
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Rubber parts made in Naroda since 1982</h1>
+        <p class="hero__lead">We make engineered rubber parts and rubber-to-metal assemblies for plants across industry, from O-rings to expansion joints of 2000 NB, in our own works in Ahmedabad.</p>
+        <div class="btn-row"><a class="btn btn--primary" href={site.action.href}>{site.action.label}<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href="#story">See how we work</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section sec-h2" id="story" data-moment="pinned-chapters" aria-labelledby="story-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="story-h">How we work, since 1982</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Rubber parts from Ahmedabad since 1982</h3>
+            <p>From small O-rings and seals to expansion joints of 2000 NB, every part is made in our own works in Naroda.</p>
+            <figure class="mo-pc__visual"><Photo name="G1" alt="A worker in a yellow hard hat beside two finished expansion joints taller than him" subject="finished joints with a worker for scale" sizes="(min-width: 1024px) 640px, 92vw" /></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Our own compounds</h3>
+            <p>We mix and develop the rubber in-house, EPDM, nitrile, Viton, neoprene, natural rubber and silicone, for the media and the heat.</p>
+            <figure class="mo-pc__visual"><Photo name="G2" alt="A two-metre rubber joint wrapped tight in curing tape on the works floor" subject="wrapped joint before curing" sizes="(min-width: 1024px) 640px, 92vw" /></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Our own tool room</h3>
+            <p>Moulds come from our own tool room, so we make parts to your drawing or sample and hold tight tolerances.</p>
+            <figure class="mo-pc__visual"><Photo name="G3" alt="A steel flange and a rubber-lined spool on the floor of the works" subject="parts on the works floor" sizes="(min-width: 1024px) 640px, 92vw" /></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="values" aria-labelledby="values-h">
+    <div class="wrap grid">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="values-h">Our mission and quality policy</h2>
+        </div>
+        <dl class="layers">
+          <div><dt>Mission</dt><dd>Value is quality, performance, service and price together. We work as one team, confident, helpful and honest, and build lasting relationships with the customers our business stands on.</dd></div>
+          <div><dt>Quality policy</dt><dd>Technologically superior products and high-quality service for total customer satisfaction, through quality, integrity and excellence, ongoing training, and a quality system we keep improving.</dd></div>
+          <div><dt>Approved</dt><dd>Our works are evaluated and approved by industry bodies and by clients, among them multinationals, government agencies and utilities.</dd></div>
+        </dl>
+      </div>
+      <div class="span-6 start-7 about__facts">
+        <ul class="rows rows--spec">
+          {facts.map(([k, v]) => <li><span class="rows__name">{k}</span><span class="rows__value">{v}</span></li>)}
+        </ul>
+        <p><a class="link" href="/quality/">See how we test</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-brand" id="clients" aria-labelledby="clients-h">
+    <div class="wrap clients-band">
+      <h2 id="clients-h">Clients who run our rubber parts</h2>
+      <ul class="clients clients--big">{site.clients.map((c) => <li>{c}</li>)}</ul>
+      <p class="clients-band__foot">Registered to {site.iso}, in Ahmedabad, close to the ports of Gujarat.</p>
+    </div>
+  </section>
+</Base>

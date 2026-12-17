@@ -1,0 +1,35 @@
+---
+// Privacy. Plan: a word hero (the policy in one line) and one section of plain terms; close-photo, footer-dark.
+import Base from '../layouts/Base.astro'
+import { site } from '../data/site.js'
+
+const title = 'Privacy | Shakti Rubbers, Ahmedabad'
+const description = 'How the Shakti Rubbers website handles your data: no cookies, no tracking, and a quote form that sends only what you choose to email us.'
+const terms = [
+  ['No cookies, no tracking', 'This site sets no cookies and runs no analytics, advertising or tracking scripts. It loads no fonts, maps or scripts from other companies.'],
+  ['The quote form', 'The form does not send anything by itself. It opens your own email app with your request filled in, and we receive only what you choose to send.'],
+  ['What we keep', 'We keep your emails and the details in them to answer you, prepare quotes and supply orders, and for the records our quality system and the law require.'],
+  ['Server logs', 'The company that hosts this site may keep standard server logs, such as addresses and pages requested, for security, for a short time.'],
+  ['Your data', `To see, correct or delete what we hold about you, write to ${site.emails[0].address}.`],
+]
+---
+<Base title={title} description={description} pageType="product">
+  <section class="hero hero--word privacy-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Privacy on the Shakti Rubbers site</h1>
+          <p class="hero__lead">No cookies and no tracking. We see only what you email us, and use it only to answer you.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href={site.action.href}>{site.action.label}</a><a class="btn btn--secondary" href="#terms">See the terms</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="terms" aria-labelledby="terms-h">
+    <div class="wrap grid">
+      <div class="span-4"><h2 id="terms-h">Privacy terms</h2><p class="t-small muted">Last updated 17 December 2026</p></div>
+      <dl class="layers span-7 start-6">{terms.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </div>
+  </section>
+</Base>

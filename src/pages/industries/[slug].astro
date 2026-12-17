@@ -1,0 +1,99 @@
+---
+// One page per industry (8), from src/data/industries.js. Plan at 1440x900 (kind product, page type product):
+// 1 hero      product hero: the part that best stands for the trade, on the page ground (object)
+// 2 statement word-highlight moment (dealt): what the trade needs from us, one phrase lit (type)
+// 3 products  every product made for the trade, as an index: big rows (6 or fewer), two columns (12 or fewer) or
+//             three compact columns (parts)
+// 4 close     close-photo, footer-dark
+import Base from '../../layouts/Base.astro'
+import Photo from '../../components/Photo.astro'
+import ProductRow from '../../components/ProductRow.astro'
+import { site } from '../../data/site.js'
+import { industries, productsFor } from '../../data/industries.js'
+import { image } from '../../lib/images.js'
+import { getImage } from 'astro:assets'
+
+export function getStaticPaths() {
+  return industries.map((i) => ({ params: { slug: i.slug }, props: { ind: i } }))
+}
+const { ind } = Astro.props
+const url = `${site.url}/industries/${ind.slug}/`
+const list = productsFor(ind.slug)
+const heroMeta = image(ind.image)
+const heroSizes = `(min-width: 1024px) ${Math.min(1280, Math.round((560 * heroMeta.width) / heroMeta.height))}px, 92vw`
+// the hero's photograph is shown once: a row of the product it belongs to takes another of its photographs, or its
+// drawing, figure or initials
+const rowPhoto = (p) => p.images.find((img) => img !== ind.image) || null
+const layout = list.length <= 6 ? 'split' : list.length <= 12 ? 'two' : 'grid'
+const [before, after] = ind.intro.split(ind.stress)
+const share = await getImage({ src: heroMeta, format: 'jpeg', width: heroMeta.width, quality: 82 })
+
+const title = `${ind.h1} | Shakti Rubbers, Ahmedabad`
+const description = `${ind.intro} Made by Shakti Rubbers in Naroda, Ahmedabad.`.slice(0, 200)
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${url}#page`, url, name: ind.h1, about: ind.name,
+    mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: list.map((p, n) => ({ '@type': 'ListItem', position: n + 1, url: `${site.url}/products/${p.slug}/`, name: p.name })) },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Industries', item: `${site.url}/industries/` },
+      { '@type': 'ListItem', position: 3, name: ind.name, item: url },
+    ],
+  },
+]
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
+---
+<Base title={title} description={description} current="industries" moments={['word-highlight']} jsonld={jsonld}
+  image={share.src} imageWidth={heroMeta.width} imageHeight={heroMeta.height} imageAlt={ind.h1}>
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <nav class="hero__trail" aria-label="Breadcrumb">
+        <ol class="crumbs"><li><a href="/industries/">Industries</a></li><li><a href={`/industries/${ind.slug}/`} aria-current="page">{ind.label}</a></li></ol>
+      </nav>
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">{ind.h1}</h1>
+          <p class="hero__lead">{ind.short}. {list.length} of our products are made for the trade, in our works in Naroda, Ahmedabad.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href={site.action.href}>{site.action.label}<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href="#products">See the {list.length} products</a></div>
+      </div>
+      <div class="hero__stage">
+        <Photo name={ind.image} alt={`Rubber parts for ${ind.label.toLowerCase()}, made by Shakti Rubbers`} subject={ind.name} sizes={heroSizes} widths={[480, 800, 1200, 1600]} loading="eager" fetchpriority="high" imgClass="is-cutout" />
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section statement" id="needs" data-moment="word-highlight" aria-label={`What ${ind.label.toLowerCase()} need`}>
+    <div class="wrap">
+      <p class="t-label">{ind.name}</p>
+      <p class="mo-wh__text">{before}<strong>{ind.stress}</strong>{after}</p>
+      <div class="statement__foot">
+        <p class="t-label">Clients include</p>
+        <p>{site.clients.join(', ')}.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products" aria-labelledby="products-h">
+    {layout === 'split' ? (
+      <div class="wrap grid">
+        <div class="span-5 fam-head">
+          <h2 id="products-h">Products for {ind.label.toLowerCase()}</h2>
+          <p>Standard sizes, or made to your drawing in the compound the duty needs.</p>
+          <p class="t-label">{list.length} products</p>
+        </div>
+        <ul class="prows span-6 start-7 fam-split__list">{list.map((p) => <ProductRow p={p} photo={rowPhoto(p)} />)}</ul>
+      </div>
+    ) : (
+      <div class="wrap">
+        <div class="section-head section-head--row">
+          <div><h2 id="products-h">Products for {ind.label.toLowerCase()}</h2><p>Standard sizes, or made to your drawing in the compound the duty needs.</p></div>
+          <p class="t-label">{list.length} products</p>
+        </div>
+        <ul class={layout === 'two' ? 'prows prows--two prows--auto' : 'prows prows--grid'}>{list.map((p) => <ProductRow p={p} photo={rowPhoto(p)} />)}</ul>
+      </div>
+    )}
+  </section>
+</Base>

@@ -1,0 +1,70 @@
+---
+// The eight trades. Plan at 1440x900 (kind product, page type product):
+// 1 hero      photo hero (dealt): a joint under hydro test with its gauge, the words in a box on the left (world)
+// 2 trades    eight tiles, a part that stands for each trade (object)
+// 3 statement word-highlight moment (dealt): one works for every trade, and the clients (type)
+// 4 close     close-photo, footer-dark
+import Base from '../../layouts/Base.astro'
+import Photo from '../../components/Photo.astro'
+import { site } from '../../data/site.js'
+import { industries, productsFor } from '../../data/industries.js'
+
+const title = 'Industries: rubber parts for power, chemical, defence and water | Shakti Rubbers'
+const description = 'Rubber expansion joints, valve sleeves, seals and bearings for power plants, chemical and fertiliser plants, valve makers, defence, oil and gas, nuclear, water treatment and food.'
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${site.url}/industries/#page`, url: `${site.url}/industries/`, name: 'Industries Shakti Rubbers makes rubber parts for',
+    mainEntity: { '@type': 'ItemList', numberOfItems: industries.length, itemListElement: industries.map((i, n) => ({ '@type': 'ListItem', position: n + 1, url: `${site.url}/industries/${i.slug}/`, name: i.name })) },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Industries', item: `${site.url}/industries/` },
+    ],
+  },
+]
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
+const tileSizes = '(min-width: 1440px) 296px, (min-width: 1024px) 22vw, (min-width: 640px) 46vw, 92vw'
+---
+<Base title={title} description={description} current="industries" moments={['word-highlight']} jsonld={jsonld}
+  footer={{ photo: 'G2', photoAlt: 'A two-metre rubber joint wrapped tight in curing tape on the works floor' }}>
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <Photo name="G6" alt="A pressure gauge on top of a rubber joint clamped in the hydraulic test rig" subject="joint under hydro test" sizes="100vw" widths={[800, 1200, 1600]} loading="eager" fetchpriority="high" imgClass="hero__bg hero__bg--g6" />
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Rubber parts for eight industries</h1>
+        <p class="hero__lead">Power and nuclear plants, chemical works, valve makers, naval ships, mines, water works and food plants run on joints, sleeves and seals from our works in Naroda, Ahmedabad.</p>
+        <div class="btn-row"><a class="btn btn--primary" href={site.action.href}>{site.action.label}<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href="#trades">See the industries</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="trades" aria-labelledby="trades-h">
+    <div class="wrap">
+      <div class="fam-row">
+        <h2 id="trades-h">Industries we make rubber parts for</h2>
+        <p>Each trade gets its own compounds and sizes. Open one to see every product we make for it.</p>
+      </div>
+      <div class="grid cat-tiles tiles-fill">
+        {industries.map((i) => (
+          <article class="tile tile--product span-3">
+            <a class="tile__media" href={`/industries/${i.slug}/`} tabindex="-1" aria-hidden="true"><Photo name={i.image} alt="" subject={i.name} sizes={tileSizes} widths={[480, 800]} /></a>
+            <div class="tile__head"><h3><a href={`/industries/${i.slug}/`}>{i.name}</a></h3><span class="tile__code">{productsFor(i.slug).length}</span></div>
+            <p>{i.short}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="one-works" data-moment="word-highlight" aria-label="One works for every trade">
+    <div class="wrap">
+      <p class="t-label">Since 1982</p>
+      <p class="mo-wh__text">From dam gates to naval ships, every part is compounded and made in <strong>one works in Naroda</strong>, Ahmedabad.</p>
+      <div class="statement__foot">
+        <p class="t-label">Clients include</p>
+        <p>{site.clients.join(', ')}.</p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -6,15 +6,22 @@ import { families } from '../data/products.js'
 import { industries } from '../data/industries.js'
 import Photo from './Photo.astro'
 
-const { photo = 'G9', photoAlt = 'Two finished rubber expansion joints with orange Shakti Rubbers labels on the works floor', line = 'Send the size, media, pressure and temperature. We reply with a price and a delivery date.' } = Astro.props
+const {
+  photo = 'G9',
+  photoAlt = 'Two finished rubber expansion joints with orange Shakti Rubbers labels on the works floor',
+  line = 'Send the size, media, pressure and temperature. We reply with a price and a delivery date.',
+  // the contact page closes on the visit instead of the quote it already holds
+  heading = site.action.label,
+  button = { label: site.action.label, href: site.action.href },
+} = Astro.props
 const year = new Date().getFullYear()
 ---
 <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--photo">
       <div class="section-head--split">
-        <div><h2 id="close-h">{site.action.label}</h2><p class="t-lead">{line}</p></div>
-        <a class="btn btn--primary" href={site.action.href}>{site.action.label}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">{heading}</h2><p class="t-lead">{line}</p></div>
+        <a class="btn btn--primary" href={button.href}>{button.label}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <div class="close__media"><Photo name={photo} alt={photoAlt} sizes="(min-width: 1440px) 1280px, 92vw" /></div>
     </div>

@@ -1,6 +1,7 @@
 ---
 // One product as a catalogue row: a small picture, the name and one line, its style code, and an arrow; the whole
-// row is the link. Used where a family lists its products as an index rather than as tiles.
+// row is the link. Used where a family lists its products as an index rather than as tiles. `photo` null: the
+// page already shows its only photograph, so the row shows its drawing, its figure or its initials instead.
 import Photo from './Photo.astro'
 import Drawing from './drawings/Drawing.astro'
 
@@ -14,7 +15,9 @@ const href = `/products/${p.slug}/`
         ? <Photo name={photo} alt="" subject={p.name} sizes="128px" widths={[256]} />
         : p.figure
           ? <span class="prow__figure">{p.figure.value.replace(' to ', '/')}</span>
-          : <Drawing kind={p.drawing || 'joint'} idSuffix="r" />}
+          : p.drawing
+            ? <Drawing kind={p.drawing} idSuffix="r" />
+            : <span class="prow__figure">{p.name.split(/[\s-]+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase()}</span>}
     </span>
     <span class="prow__text"><span class="prow__name">{p.name}</span><span class="prow__short">{p.short}</span></span>
     {p.code ? <span class="prow__code">{p.code}</span> : <span class="prow__code" aria-hidden="true"></span>}

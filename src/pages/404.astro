@@ -1,0 +1,25 @@
+---
+// Not found. The old site's addresses redirect (scripts/postbuild.mjs); anything else lands here with the ways on.
+import Base from '../layouts/Base.astro'
+import { families } from '../data/products.js'
+import { site } from '../data/site.js'
+
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
+---
+<Base title="Page not found | Shakti Rubbers" description="This page is not on the Shakti Rubbers site. See the products, or request a quote." noindex>
+  <section class="hero hero--word nf-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <p class="t-label">404</p>
+          <h1 id="hero-h">This page is not on our rubber parts site</h1>
+          <p class="hero__lead">The address may have changed when the site was rebuilt. Every product and industry is still here.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href="/products/">See all products<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href={site.action.href}>{site.action.label}</a></div>
+      </div>
+      <ul class="trade-list nf-list">
+        {families.map((f) => <li><a href={`/products/#${f.id}`}>{f.name}<Fragment set:html={arrow} /></a></li>)}
+      </ul>
+    </div></div>
+  </section>
+</Base>
