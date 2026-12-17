@@ -1,0 +1,27 @@
+[
+  {
+    "check": "shader-lint",
+    "target": "\"sampler3D\"",
+    "reason": "three.js r187's own shader library: the renderer compiles it as GLSL ES 3.00 (WebGL2), where sampler3D is a sampler type, not a reserved word; a strict-GPU fallback still shows the poster still"
+  },
+  {
+    "check": "shader-lint",
+    "target": "\"sampler2DShadow\"",
+    "reason": "three.js r187's own shader library: sampler2DShadow is a GLSL ES 3.00 sampler type under WebGL2, not a reserved name; the joint renders on WebGL2 and falls back to its poster still"
+  },
+  {
+    "check": "shader-lint",
+    "target": "\"common\"",
+    "reason": "#include <common> is three.js's own chunk directive, resolved in JavaScript before the shader is compiled; the word never reaches the GPU"
+  },
+  {
+    "check": "phone-number",
+    "target": "\"+91 98240 50201\"",
+    "reason": "the brief gives this number: it is the client's own mobile and WhatsApp line on www.shakti.net.in and their Google profile, which the user named as the truth"
+  },
+  {
+    "check": "effect-kind",
+    "target": "(the page)",
+    "reason": "the user's brief asks for smooth scrolling by name; Lenis eases the wheel only (native touch, anchors and keyboard kept), and reduced motion turns it off"
+  }
+]

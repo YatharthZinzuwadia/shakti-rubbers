@@ -42,10 +42,10 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---------------------------------------------------------------- the 3D product stage (home hero)
    The kit (layout.css 3b) places [data-product] across the stage, 7% past its top and bottom, with no box. Here the
-   frame reaches only 2% past the top, so it never runs under the h1, and the hero clips at its own foot, so the
-   render's overhang (its contact shadow) never spills into the next screen. */
+   frame reaches only 2% past the top, so it never runs under the h1, and stops on the stage's foot, 24px above the
+   fold, so the render never reaches the next screen's ground. */
 .hero--product { overflow: clip; }
-.hero--product .hero__stage > [data-product] { inset: -2% 0 -7%; }
+.hero--product .hero__stage > [data-product] { inset: -2% 0 0; }
 .p3d { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .p3d.is-dragging { cursor: grabbing; }
 .p3d > canvas, .p3d .p3d__poster { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -144,7 +144,7 @@ html.lenis, html.lenis body { height: auto; }
 @media (max-width: 639px) { .tile--family .tile__links a { display: inline-flex; align-items: center; min-height: 44px; } .tile--family .tile__links { gap: 0; } }
 
 /* ---------------------------------------------------------------- home: the build drawing */
-.build__figure { display: grid; place-items: center; align-self: stretch; padding: var(--s-7); background: var(--surface); border-radius: var(--r-lg); }
+.build__figure { display: grid; place-items: center; align-self: stretch; margin: 0; padding: var(--s-7); background: var(--surface); border-radius: var(--r-lg); }
 .build__figure .drawing { color: var(--ink); width: 100%; max-width: 560px; }
 @media (max-width: 1023px) { .build__figure { padding: var(--s-6) var(--s-5); } }
 
@@ -419,3 +419,29 @@ html.lenis, html.lenis body { height: auto; }
 /* Industries hero: the test rig photograph is square and its gauge sits near the top, on the left.
    Words go right (data-calm="right") and the crop is lifted so the gauge and the clamped joint both show. */
 .ind-hero { --ly-pos: 50% 14%; }
+
+/* ---------------------------------------------------------------- type width by measure
+   Archivo has a width axis (62-125%). The display face runs at 110% on a laptop; on a phone the measure is
+   342px, so it narrows to 90% with lighter tracking and a two-line h1 holds about 20 characters a line. */
+@media (max-width: 639px) {
+  :root { --display-stretch: 90%; --display-tracking-xl: -0.02em; }
+}
+
+/* ---------------------------------------------------------------- home: build section
+   The section drawing's panel runs down to the section's foot, so the screen ends on the panel, not on
+   an empty band under a short column. */
+@media (min-width: 1024px) {
+  #build > .wrap.grid { align-content: stretch; grid-template-rows: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------------- home: phones
+   Specifications and industries are two phone screens each (their lists are long): the photograph under the
+   list takes what the two screens leave, so neither ends on empty ground or shows the next section. */
+@media (max-width: 639px) {
+  #numbers, #industries { --hm: 2; }
+  #numbers > .wrap.grid, #industries > .wrap.grid { align-content: stretch; grid-template-rows: auto minmax(0, 1fr); }
+  .trades__photo, .numbers__photo { aspect-ratio: auto; max-height: none; min-height: 320px; }
+  /* the family tiles keep their photograph, name and count; the three product links under each are the
+     desktop's shortcut and the catalogue holds them all, so the two-screen section stays two screens */
+  #products .tile--family .tile__links { display: none; }
+}

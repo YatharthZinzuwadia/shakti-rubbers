@@ -28,7 +28,7 @@ export const site = {
   },
   phones: [
     { label: 'Mobile and WhatsApp', display: '+91 98240 50201', tel: '+919824050201' },
-    { label: 'Office', display: '079 2220 3925', tel: '+917922203925' },
+    { label: 'Office', display: '+91 79 2220 3925', tel: '+917922203925' },
   ],
   emails: [
     { label: 'Enquiries', address: 'info@shakti.net.in' },

@@ -1,0 +1,401 @@
+{
+ "start": "2026-12-17T03:05:11.722Z",
+ "round": 2,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-17T08:09:59.008Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 18,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T08:22:21.833Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 1,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-17T08:27:16.055Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist-check/index.html",
+  "dir": "/home/user/shakti-rubbers",
+  "kind": "product",
+  "start": "2026-12-17T03:05:11.722Z",
+  "by": "start.mjs",
+  "url": null,
+  "root": "dist-check",
+  "category": "rubber expansion joints, bellows, valve sleeves, diaphragms, seals, gaskets, bearings and moulded rubber parts",
+  "primary": "Request a quote"
+ },
+ "manual": true,
+ "roundKey": "11b0521c1bdc806c:3afcf233",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "c3769ba8f62c7a0c",
+ "page": "dist-check/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "shader-lint",
+    "where": "_astro/joint3d.DeiFutfv.js \"sampler3D\"",
+    "msg": "a shader uses \"sampler3D\" as a name (line 2: uniform highp sampler3D probesSH[ NUM_LIGHT_PROBE_GRIDS ];): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+    "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "shader-lint"
+    ],
+    "wheres": [
+     "_astro/joint3d.DeiFutfv.js \"sampler3D\""
+    ]
+   },
+   {
+    "check": "shader-lint",
+    "where": "_astro/joint3d.DeiFutfv.js \"sampler2DShadow\"",
+    "msg": "a shader uses \"sampler2DShadow\" as a name (line 11: uniform sampler2DShadow sunShadowMap[ NUM_SUN_LIGHT_SHADOWS ];): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+    "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "shader-lint"
+    ],
+    "wheres": [
+     "_astro/joint3d.DeiFutfv.js \"sampler2DShadow\""
+    ]
+   },
+   {
+    "check": "shader-lint",
+    "where": "_astro/joint3d.DeiFutfv.js \"common\"",
+    "msg": "a shader uses \"common\" as a name (line 2: #include <common>): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+    "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "shader-lint"
+    ],
+    "wheres": [
+     "_astro/joint3d.DeiFutfv.js \"common\""
+    ]
+   },
+   {
+    "check": "effect-kind",
+    "where": "(the page)",
+    "msg": "a product page (--type) moves with the scroll: scroll libraries or timelines (Lenis) (a product with a technical subject: pass --tech-subject or mark <meta name=\"site-kind\" content=\"tech\">): effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+    "fix": "take the scroll-driven motion off: on a place, shop or service page the page scrolls plainly and the parts sit still",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "effect-kind"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions \"+91 98240 50201\"",
+    "msg": "a phone number in international format: \"+91 98240 50201\"; a visitor can dial it and reach a stranger (and 4 more like it: div.grid > div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(1), header.nav > div.wrap.nav__bar > div.nav__actions > a.nav__link, div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(1) > a, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "header.nav > div.wrap.nav__bar > div.nav__actions \"+91 98240 50201\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#works > div.wrap > p.mo-wh__text \"We mix our own rubber compounds, make ou\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#making \"How a joint is made Three steps from the\"",
+    "msg": "starts \"opacity\" (0.4 s) the moment it is scrolled into view (an IntersectionObserver) on div.mo-ph__words (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#making > div.wrap.mo-ph \"How a joint is made Three steps from the\"",
+    "msg": "held on screen for 2 screens of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#build \"Expansion joints built like a truck tyre\"",
+    "msg": "pictures, effects and mocks cover 19% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.grid > article.tile.tile--product:nth-of-type(3) > div.tile__head > h3 \"Sheets, mats, pads and hoses\"",
+    "msg": "\"Sheets, mats, pads and hoses\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#numbers / section#industries",
+    "msg": "uneven space at the edge of a band: 72px outside its edge, 120px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "link-styles",
+    "where": "div.span-6.stack-6 > ul.trade-list > li:nth-of-type(1) > a \"Chemical, petrochemical and fertiliser\"",
+    "msg": "text links in 3 looks: underline, regular (20, like \"See every product\"); no line, regular (25, like \"Expansion joints and\"); border 1px, regular (8, like \"Chemical, petrochemi\")",
+    "fix": "give text links one look wherever they sit: one underline, one weight",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2) \"request a quote\"",
+    "msg": "\"request a quote\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "article.tile.tile--product:nth-of-type(1) > div.tile__head > h3 > a \"Expansion joints and bellows\"",
+    "msg": "a 132x43px tap target (and 1 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "article.tile.tile--product:nth-of-type(3) > div.tile__head > h3 > a \"Diaphragms\"",
+    "msg": "a 97x20px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#numbers \"Specifications we work to\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--product / section#products",
+    "msg": "120px between these sections, -39% against the median 196px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#products / section#build",
+    "msg": "254px between these sections, +30% against the median 196px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "link-styles",
+    "where": "div.wrap > div.group:nth-of-type(1) > div.section-head.section-head--row > a.link \"See every product\"",
+    "msg": "text links in 3 looks: underline, regular (2, like \"See every product\"); no line, regular (25, like \"Expansion joints and\"); border 1px, regular (8, like \"Chemical, petrochemi\")",
+    "fix": "give text links one look wherever they sit: one underline, one weight",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "article.tile.tile--product:nth-of-type(2) > div.tile__head > h3 > a \"Valve sleeves and spares\"",
+    "msg": "a 108x43px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 173,
+   "layout": 5
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "shader-lint",
+   "where": "_astro/joint3d.DeiFutfv.js \"sampler3D\"",
+   "msg": "a shader uses \"sampler3D\" as a name (line 2: uniform highp sampler3D probesSH[ NUM_LIGHT_PROBE_GRIDS ];): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+   "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "shader-lint"
+   ],
+   "wheres": [
+    "_astro/joint3d.DeiFutfv.js \"sampler3D\""
+   ],
+   "reason": "three.js r187's own shader library: the renderer compiles it as GLSL ES 3.00 (WebGL2), where sampler3D is a sampler type, not a reserved word; a strict-GPU fallback still shows the poster still"
+  },
+  {
+   "check": "shader-lint",
+   "where": "_astro/joint3d.DeiFutfv.js \"sampler2DShadow\"",
+   "msg": "a shader uses \"sampler2DShadow\" as a name (line 11: uniform sampler2DShadow sunShadowMap[ NUM_SUN_LIGHT_SHADOWS ];): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+   "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "shader-lint"
+   ],
+   "wheres": [
+    "_astro/joint3d.DeiFutfv.js \"sampler2DShadow\""
+   ],
+   "reason": "three.js r187's own shader library: sampler2DShadow is a GLSL ES 3.00 sampler type under WebGL2, not a reserved name; the joint renders on WebGL2 and falls back to its poster still"
+  },
+  {
+   "check": "shader-lint",
+   "where": "_astro/joint3d.DeiFutfv.js \"common\"",
+   "msg": "a shader uses \"common\" as a name (line 2: #include <common>): GLSL ES reserves it, so a strict GPU rejects the whole shader and the picture stays empty",
+   "fix": "rename it (flat, smooth, centroid, sample, patch, input, output, filter and the rest are GLSL ES reserved words)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "shader-lint"
+   ],
+   "wheres": [
+    "_astro/joint3d.DeiFutfv.js \"common\""
+   ],
+   "reason": "#include <common> is three.js's own chunk directive, resolved in JavaScript before the shader is compiled; the word never reaches the GPU"
+  },
+  {
+   "check": "effect-kind",
+   "where": "(the page)",
+   "msg": "a product page (--type) moves with the scroll: scroll libraries or timelines (Lenis) (a product with a technical subject: pass --tech-subject or mark <meta name=\"site-kind\" content=\"tech\">): effects fit tech, gaming and software pages and a product with a technical subject, never a place, shop or service page (house rule)",
+   "fix": "take the scroll-driven motion off: on a place, shop or service page the page scrolls plainly and the parts sit still",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "effect-kind"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "the user's brief asks for smooth scrolling by name; Lenis eases the wheel only (native touch, anchors and keyboard kept), and reduced motion turns it off"
+  },
+  {
+   "check": "phone-number",
+   "where": "header.nav > div.wrap.nav__bar > div.nav__actions \"+91 98240 50201\"",
+   "msg": "a phone number in international format: \"+91 98240 50201\"; a visitor can dial it and reach a stranger (and 4 more like it: div.grid > div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(1), header.nav > div.wrap.nav__bar > div.nav__actions > a.nav__link, div.span-2.footer__col:nth-of-type(5) > ul > li:nth-of-type(1) > a, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "header.nav > div.wrap.nav__bar > div.nav__actions \"+91 98240 50201\""
+   ],
+   "reason": "the brief gives this number: it is the client's own mobile and WhatsApp line on www.shakti.net.in and their Google profile, which the user named as the truth"
+  }
+ ],
+ "warnCount": 16,
+ "at": "2026-12-17T08:27:16.056Z"
+}

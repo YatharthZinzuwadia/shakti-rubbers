@@ -98,7 +98,7 @@ const graphs = [org, ...jsonld]
 <script type="application/ld+json" set:html={JSON.stringify(graphs.length === 1 ? graphs[0] : { '@context': 'https://schema.org', '@graph': graphs.map(({ ['@context']: _c, ...g }) => g) })} />
 </head>
 <body>
-<!-- kind: product (site-kind other). deal: hero product, nav nav-cards, close close-photo, footer footer-dark,
+<!-- kind: product (site-kind other; the brief asks for a 3D render and smooth scroll). deal: hero product, nav nav-cards, close close-photo, footer footer-dark,
      rhythm brand-band, buttons block, mark the client's logo. moments: photo-chapters and word-highlight (home). -->
 <Nav current={current} />
 <main id="top">

@@ -23,7 +23,7 @@ const year = new Date().getFullYear()
         <div><h2 id="close-h">{heading}</h2><p class="t-lead">{line}</p></div>
         <a class="btn btn--primary" href={button.href}>{button.label}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__media"><Photo name={photo} alt={photoAlt} sizes="(min-width: 1440px) 1280px, 92vw" /></div>
+      <div class="close__media"><Photo name={photo} alt={photoAlt} sizes="(min-width: 1440px) 1280px, (min-width: 640px) 92vw, 220vw" /></div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -47,7 +47,6 @@ const year = new Date().getFullYear()
           <h3>Works</h3>
           <ul>
             <li><a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a></li>
-            <li><a href={`tel:${site.phones[1].tel}`}>{site.phones[1].display}</a></li>
             <li><a href={`mailto:${site.emails[0].address}`}>{site.emails[0].address}</a></li>
             <li><a href="/contact/#contact">Naroda, Ahmedabad</a></li>
           </ul>
