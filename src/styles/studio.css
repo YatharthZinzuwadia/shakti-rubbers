@@ -347,3 +347,14 @@ main > section.hx { height: auto; min-height: 0; display: block; padding: 0; }
 @media (max-width: 1023px) {
   .hx__head h2, .hx__meta { grid-column: 1 / -1; }
 }
+
+/* ---------------------------------------------------------------- industries band (marquee.js) */
+.mq { overflow: clip; padding-block: clamp(36px, 6vw, 88px) clamp(24px, 3vw, 40px); background: var(--bg); color: var(--ink); display: grid; gap: 0.06em; user-select: none; }
+.mq__row { white-space: nowrap; font: 700 clamp(56px, 9vw, 150px)/0.95 var(--font-display); letter-spacing: -0.035em; font-stretch: 112%; }
+.mq__track { display: inline-flex; will-change: transform; }
+.mq__set { display: inline-flex; }
+.mq__w { display: inline-flex; align-items: center; }
+.mq__dot { display: inline-block; inline-size: 0.32em; block-size: 0.32em; margin-inline: 0.42em; border-radius: 50%; border: 0.075em solid currentColor; opacity: 0.85; }
+.mq__row--outline { color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--ink) 70%, transparent); font-weight: 600; }
+.mq__row--outline .mq__dot { background: var(--ink); border: 0; inline-size: 0.2em; block-size: 0.2em; }
+.mq__row--outline .mq__track { transform: translate3d(-30%, 0, 0); }

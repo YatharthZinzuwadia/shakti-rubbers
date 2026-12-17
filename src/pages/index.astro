@@ -201,6 +201,14 @@ const jsonld = [{
     </div>
   </section>
 
+  <div class="mq ground-brand" aria-hidden="true" data-mq>
+    {[['Chemical', 'Power', 'Nuclear', 'Defence', 'Oil and gas', 'Water', 'Pharma', 'Valve makers'], ['Expansion joints', 'Valve sleeves', 'Diaphragms', 'Seals', 'Bearings', 'Hoses', 'PTFE parts']].map((row, r) => (
+      <div class={`mq__row${r ? ' mq__row--outline' : ''}`} data-dir={r ? 1 : -1}>
+        <div class="mq__track">{[0, 1].map(() => <span class="mq__set">{row.map((w) => <span class="mq__w">{w}<i class="mq__dot"></i></span>)}</span>)}</div>
+      </div>
+    ))}
+  </div>
+
   <section class="section ground-brand" id="industries" aria-labelledby="industries-h">
     <div class="wrap grid split-fill">
       <div class="span-6 stack-6">
