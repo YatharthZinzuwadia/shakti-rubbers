@@ -66,7 +66,7 @@ const jsonld = [{
         <div class="btn-row"><a class="btn btn--primary" href={site.action.href} data-magnetic>{site.action.label}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/products/" data-magnetic>See all products</a></div>
       </div>
       <div class="cat" id="cat">
-        <p class="cat__count mono"><span><b data-cat-n>01</b> / {String(families.length).padStart(2, '0')}</span><span class="cat__hint">Turn the ring. Tap to open.</span></p>
+        <p class="cat__count mono"><span><b data-cat-n>01</b> / {String(families.length).padStart(2, '0')}</span><span class="cat__hint">Drag to turn. Tap to open.</span></p>
         <p class="cat__name" aria-live="polite"><span data-cat-name>{families[0].name}</span><span class="cat__sub mono" data-cat-sub>{inFamily(families[0].id).length} products</span></p>
         <div class="cat__btns">
           <button class="cat__step" type="button" data-cat-prev aria-label="Previous product family"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
