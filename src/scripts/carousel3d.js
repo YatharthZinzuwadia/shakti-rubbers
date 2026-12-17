@@ -78,8 +78,8 @@ const models = {
     g.add(lathe([[0.372, -0.012], [0.392, -0.012], [0.392, 0.012], [0.372, 0.012]], m.signal, 128, 0.004))
     for (const s of [-1, 1]) {
       g.add(lathe([[0.3, s * 0.31], [0.54, s * 0.31], [0.54, s * 0.39], [0.3, s * 0.39]], m.zinc, 128, 0.01))
-      boltRing(g, m.zinc, 12, 0.47, s * 0.35 + s * 0.05, 0.16, 0.022)
-      boltRing(g, m.zinc, 12, 0.47, s * 0.35 - s * 0.075, 0.03, 0.038) // nuts
+      boltRing(g, m.zinc, 12, 0.47, s * 0.35 + s * 0.035, 0.1, 0.02)
+      boltRing(g, m.zinc, 12, 0.47, s * 0.39 + s * 0.012, 0.024, 0.036) // nuts on the outer face
     }
     g.userData.body = body
     return g
@@ -160,7 +160,7 @@ function sample(model, n) {
   return out
 }
 
-export function mountCarousel(frame, { onFront, onTap, poster = false } = {}) {
+export function mountCarousel(frame, { onFront, onTick, onTap, poster = false } = {}) {
   const coarse = matchMedia('(pointer: coarse)').matches
   const calm = calmQuery
   let renderer
@@ -180,7 +180,7 @@ export function mountCarousel(frame, { onFront, onTap, poster = false } = {}) {
   scene.environmentIntensity = 0.65
   const key = new DirectionalLight(0xfff3e6, 2.4); key.position.set(-3, 5, 5)
   const rim = new DirectionalLight(0xcfdcff, 2.8); rim.position.set(4, 3, -5)
-  const kick = new DirectionalLight(0xff7a45, 1.8); kick.position.set(-5, -1, -3)
+  const kick = new DirectionalLight(0xff7a45, 0.9); kick.position.set(-5, -1, -3)
   scene.add(key, rim, kick, new HemisphereLight(0xffffff, 0x101216, 0.35))
 
   // the pieces: all built once, one shown at a time; each with its own materials so it can fade
@@ -245,9 +245,10 @@ export function mountCarousel(frame, { onFront, onTap, poster = false } = {}) {
 
   const camera = new PerspectiveCamera(30, 1, 0.1, 100)
   function frameCamera(aspect) {
-    const tall = aspect < 1, d = tall ? 6.2 : 4.4
-    camera.position.set(0, 0.55, d)
-    camera.lookAt(0, tall ? -0.32 : -0.02, 0) // on a phone the piece sits higher, clear of the controls
+    // fill about two thirds of the frame's shorter side, whatever its shape
+    const d = 4.1 / Math.min(1, aspect)
+    camera.position.set(0, 0.5, d)
+    camera.lookAt(0, -0.02, 0)
   }
 
   let w = 0, h = 0
@@ -309,7 +310,7 @@ export function mountCarousel(frame, { onFront, onTap, poster = false } = {}) {
   // ---------------------------------------------------------------- motion
   const S = { yaw: -0.5, vel: 0, t: 0, scroll: 0, lift: 0 }
   let paused = false, dragging = false, downX = 0, downT = 0, lastX = 0, lastT = 0, raf = 0, visible = true, last = 0
-  let shownAt = performance.now()
+  let shownAt = performance.now(), lastTick = 0
   const still = () => calm.matches || paused
   const HOLD = 5200 // ms each family stays before the showcase moves on
   function step(now) {
@@ -329,6 +330,8 @@ export function mountCarousel(frame, { onFront, onTap, poster = false } = {}) {
     const pc = pieces[cur], body = pc.model.userData.body
     if (body && !still()) { const b = 1 + Math.sin(S.t * 2.4) * 0.03; body.scale.set(b, 1 / b, b) }
     stepBuild(dt)
+    // the page's timer line: how far through its stay the piece in front is (0 while building or held)
+    if (onTick) { const p = B.t < 1 || still() || dragging ? (B.t < 1 ? 0 : lastTick) : MathUtils.clamp((now - shownAt) / HOLD, 0, 1); if (Math.abs(p - lastTick) > 0.002 || (p === 0 && lastTick)) { lastTick = p; onTick(p) } }
     renderer.render(scene, camera)
     if (broken) return fail()
     if (frame.dataset.productState !== 'live') frame.dataset.productState = 'live'

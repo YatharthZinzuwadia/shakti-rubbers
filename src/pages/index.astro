@@ -66,15 +66,21 @@ const jsonld = [{
         <div class="btn-row"><a class="btn btn--primary" href={site.action.href} data-magnetic>{site.action.label}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/products/" data-magnetic>See all products</a></div>
       </div>
       <div class="cat" id="cat">
-        <p class="cat__count mono"><span><b data-cat-n>01</b> / {String(families.length).padStart(2, '0')}</span><span class="cat__hint">Drag to turn. Tap to open.</span></p>
-        <p class="cat__name" aria-live="polite"><span data-cat-name>{families[0].name}</span><span class="cat__sub mono" data-cat-sub>{inFamily(families[0].id).length} products</span></p>
+        <p class="cat__head mono"><span>Product families</span><span class="cat__hint">Drag the piece to turn it</span></p>
+        <p class="cat__now" aria-live="polite"><span data-cat-name>{families[0].name}</span><span class="cat__sub mono" data-cat-sub>{inFamily(families[0].id).length} products</span></p>
+        <ol class="cat__list">
+          {families.map((f, i) => (
+            <li><button class="cat__item" type="button" data-cat-i={i} aria-current={i === 0 ? 'true' : undefined}>
+              <span class="cat__n mono">{String(i + 1).padStart(2, '0')}</span><span class="cat__t">{f.name}</span><span class="cat__c mono">{inFamily(f.id).length}</span>
+              <span class="cat__bar" aria-hidden="true"><i></i></span>
+            </button></li>
+          ))}
+        </ol>
         <div class="cat__btns">
-          <button class="cat__step" type="button" data-cat-prev aria-label="Previous product family"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
-          <button class="cat__step" type="button" data-cat-next aria-label="Next product family"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
-          <button class="btn btn--secondary cat__open" type="button" data-cat-open aria-haspopup="dialog" aria-controls="fam-drawer" data-magnetic>Open the family</button>
+          <button class="btn btn--secondary cat__open" type="button" data-cat-open aria-haspopup="dialog" aria-controls="fam-drawer">Open the family</button>
+          <button class="loop-pause p3d__pause" type="button" aria-label="Pause the showcase" aria-pressed="false" hidden></button>
         </div>
       </div>
-      <button class="loop-pause p3d__pause" type="button" aria-label="Pause the turning catalogue" aria-pressed="false" hidden></button>
     </div>
   </section>
 
@@ -228,7 +234,7 @@ const jsonld = [{
   </section>
 
   <script>
-    // The hero catalogue: the 3D ring loads once the page is idle (the poster carries the first paint). The labels,
+    // The hero showcase: the 3D scene loads once the page is idle (the poster carries the first paint). The labels,
     // the step buttons and the drawer work without it, so a phone without WebGL still browses the six families.
     const frame = document.getElementById('joint')
     const names = JSON.parse(frame.dataset.names)
@@ -252,15 +258,21 @@ const jsonld = [{
       }
       el._raf = requestAnimationFrame(tick)
     }
+    // the family list: the active row carries a timer line that fills until the showcase builds the next piece
+    const items = [...document.querySelectorAll('[data-cat-i]')]
+    const bars = items.map((b) => b.querySelector('.cat__bar i'))
     const show = (i) => {
       cur = ((i % N) + N) % N
-      $('[data-cat-n]').textContent = pad(cur)
+      items.forEach((b, k) => { if (k === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); b.classList.toggle('is-past', k < cur) })
+      bars.forEach((b) => { b.style.transform = 'scaleX(0)' })
       scramble($('[data-cat-name]'), names[cur][0])
       $('[data-cat-sub]').textContent = names[cur][1] + ' products'
     }
-    const step = (k) => { if (api) (k > 0 ? api.next() : api.prev()); else show(cur + k) }
-    $('[data-cat-prev]').addEventListener('click', () => step(-1))
-    $('[data-cat-next]').addEventListener('click', () => step(1))
+    const tick = (p) => { bars[cur].style.transform = `scaleX(${p.toFixed(3)})` }
+    const goTo = (i) => { if (api) api.to(i); else show(i) }
+    const step = (k) => goTo(cur + k)
+    // a row picks its family; the row already in front opens the family
+    items.forEach((b, k) => b.addEventListener('click', () => (k === cur ? openDrawer(cur, b) : goTo(k))))
     frame.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1) }
       else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(cur, frame) }
@@ -306,7 +318,7 @@ const jsonld = [{
 
     const start = () => import('../scripts/carousel3d.js').then(({ mountCarousel }) => {
       const poster = new URLSearchParams(location.search).has('poster')
-      api = mountCarousel(frame, { poster, onFront: show, onTap: (i) => openDrawer(i, frame) })
+      api = mountCarousel(frame, { poster, onFront: show, onTick: tick, onTap: (i) => openDrawer(i, frame) })
       if (!api) return
       if (poster) window.__posterDataURL = api.dataURL()
       else if (!calm.matches) pauseBtn.hidden = false

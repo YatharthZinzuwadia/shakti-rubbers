@@ -65,7 +65,7 @@ export function initScrollFx() {
       const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2) // -1 .. 1 across the screen
       d.img.style.translate = `0 ${(p * -6).toFixed(2)}%`
     }
-    for (const { el, k } of para) if (y < vh * 1.5) el.style.translate = `0 ${(y * k).toFixed(1)}px`
+    for (const { el, k } of para) if (y < vh * 1.5) el.style.transform = `translate3d(0, ${(y * k).toFixed(1)}px, 0)`
   }
   const want = () => { if (!raf) raf = requestAnimationFrame(frameFn) }
   addEventListener('scroll', want, { passive: true })
