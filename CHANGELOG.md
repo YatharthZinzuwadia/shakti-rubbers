@@ -6,6 +6,9 @@ changing anything: `git checkout <hash>`, then `npm install && npm run build && 
 
 | Commit | Date | Change |
 | --- | --- | --- |
+| `343597e` | 2026-12-17 | **v2** site-wide motion: headings rise word by word, photos unclip and drift (parallax), frosted glass nav that hides on the way down, progress line, rolling hover labels, lifting cards, blurred pop-in menu, glass drawer. |
+| `8beeeea` | 2026-12-17 | **v2** hero: one big product at a time, built by a particle swarm ("agentic build") on every change of family; sharper models; turns and moves on by itself. |
+| `378e7b9` | 2026-12-17 | **v1 baseline**: the site before the v2 overhaul (3D ring catalogue hero). `git checkout 378e7b9` to see it. |
 | `1ce9529` | 2026-12-17 | Hero catalogue. The mouse-only joint is replaced by a ring of six light 3D models, one per product family, that steps to the next family every four seconds, turns with scroll and flicks with drag or swipe. Tap, Enter or "Open the family" slides in a side drawer with the family's photo and every product. Family names decode into place; pause button. |
 | `f730546` | 2026-12-17 | Home redesign. A dark "studio" hero: a 3D double-arch joint whose rubber bends and squashes under the pointer and springs back, live movement readouts, the SHAKTI word stretching behind it. An "inside the joint" cutaway pinned over four screens of scroll, its layers parting step by step. Site-wide: carbon dark palette, JetBrains Mono labels, a nav that turns light over dark sections, a pointer ring that stretches like rubber, magnetic buttons, page-to-page transitions. |
 | `6a671e0` | 2026-12-17 | The approved site before the redesign: 56 pages, light design, taste-skill gate PASS. |
