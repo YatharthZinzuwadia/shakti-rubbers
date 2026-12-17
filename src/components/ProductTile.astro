@@ -1,0 +1,21 @@
+---
+// One product as a catalogue tile: its picture on the page ground (its own photograph, else its drawing or its one
+// figure), its name as the link, its style code, and one line. `photo` picks which of its photographs to show (so a
+// page never shows one photograph twice); `idSuffix` keeps a drawing's pattern ids unique on a page.
+import Photo from './Photo.astro'
+import Drawing from './drawings/Drawing.astro'
+
+const { p, photo = p.images[0], class: cls = '', sizes = '(min-width: 1440px) 300px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw' } = Astro.props
+const href = `/products/${p.slug}/`
+---
+<article class={`tile tile--product ${cls}`.trim()}>
+  <a class="tile__media" href={href} tabindex="-1" aria-hidden="true">
+    {photo
+      ? <Photo name={photo} alt="" subject={p.name} sizes={sizes} widths={[480, 800]} />
+      : p.figure
+        ? <span class="figure-tile">{p.figure.value}&nbsp;{p.figure.unit}</span>
+        : <Drawing kind={p.drawing || 'joint'} idSuffix="t" />}
+  </a>
+  <div class="tile__head"><h3><a href={href}>{p.name}</a></h3>{p.code && <span class="tile__code">{p.code}</span>}</div>
+  <p>{p.short}</p>
+</article>

@@ -1,0 +1,56 @@
+---
+// Half section through a knife gate valve's rubber sleeves (the client has no photograph of them): two elastomer
+// sleeves meet in the middle with the valve open, each moulded over a stainless steel core ring and lipped at its
+// outer end where it seals straight onto the pipe flange (no gasket). The knife gate waits above, in the accent,
+// to cut down between them. The pipe flanges are dashed for context. Not to scale.
+const { idSuffix = '', label = 'Half section through a knife gate valve: two rubber sleeves on stainless steel cores meet across the bore, with the knife gate above them' } = Astro.props
+
+const AXIS = 372, BORE = 250
+// the left sleeve, outer lip face at x 150, nose at the centre line x 319; the right one mirrors about x 320
+const sleeve = 'M 150 250 V 112 Q 150 104 158 104 H 178 Q 186 104 186 112 V 192 H 300 Q 319 192 319 211 V 250 Z'
+const core = 'M 198 207 H 296 V 227 H 198 Z'
+// the same path mirrored about x 320: x of every point and every H flips, V and y stay
+const mirror = (d) => d.replace(/([MLHVQZ])([^MLHVQZ]*)/g, (_, cmd, args) => {
+  const n = args.trim().split(/\s+/).filter(Boolean).map(Number)
+  if (cmd === 'H') return `H ${n.map((x) => 640 - x).join(' ')} `
+  if (cmd === 'V' || cmd === 'Z') return `${cmd} ${n.join(' ')} `
+  return `${cmd} ${n.map((v, i) => (i % 2 ? v : 640 - v)).join(' ')} `
+}).trim()
+---
+<figure class="drawing drawing--sleeve" role="img" aria-label={label}>
+  <svg viewBox="0 0 640 400" aria-hidden="true">
+    <defs>
+      <pattern id={`hatch-steel${idSuffix}`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <path d="M0 0v6" stroke="currentColor" stroke-width="1" opacity=".45"/>
+      </pattern>
+    </defs>
+    <path class="thin" d={`M20 ${AXIS} H620`} stroke-dasharray="18 6 4 6"/>
+    <!-- the pipe flanges either side, dashed -->
+    <g class="thin" stroke-dasharray="6 4"><path d="M 150 96 H 108 V 250"/><path d="M 490 96 H 532 V 250"/></g>
+    <!-- the two sleeves -->
+    <path class="fill" d={sleeve}/>
+    <path class="fill" d={mirror(sleeve)}/>
+    <!-- the stainless steel cores moulded in -->
+    <path class="soft" d={core}/><path fill={`url(#hatch-steel${idSuffix})`} d={core}/>
+    <path class="soft" d={mirror(core)}/><path fill={`url(#hatch-steel${idSuffix})`} d={mirror(core)}/>
+    <path class="ln" d={sleeve}/>
+    <path class="ln" d={mirror(sleeve)}/>
+    <path class="ln" d={core}/><path class="ln" d={mirror(core)}/>
+    <path class="ln" d={`M 150 ${BORE} H 490`}/>
+    <!-- the knife gate, raised: the valve is open -->
+    <path class="acc" d="M 314 30 H 326 V 150 L 320 166 L 314 150 Z"/>
+    <path class="ln" d="M 314 30 H 326 V 150 L 320 166 L 314 150 Z"/>
+    <path class="thin" stroke-dasharray="4 4" d="M 320 172 V 244"/>
+    <!-- leader lines and words -->
+    <g class="dim">
+      <path d="M 314 64 H 280"/>
+      <path d="M 400 217 V 64 H 426"/>
+      <path d="M 240 240 V 346 H 266"/>
+    </g>
+    <g>
+      <text x="274" y="68" text-anchor="end">Knife gate</text>
+      <text x="432" y="68">Stainless steel core</text>
+      <text x="272" y="350">Rubber sleeve</text>
+    </g>
+  </svg>
+</figure>

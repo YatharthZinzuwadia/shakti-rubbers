@@ -1,0 +1,13 @@
+---
+// Picks a product's drawing by its name in products.js: 'joint' (the plain single arch section), 'filled-arch',
+// 'rectangular-bellows' or 'knife-gate-sleeve'.
+import JointSection from './JointSection.astro'
+import RectangularBellows from './RectangularBellows.astro'
+import KnifeGateSleeve from './KnifeGateSleeve.astro'
+
+const { kind = 'joint', idSuffix = '' } = Astro.props
+---
+{kind === 'filled-arch' && <JointSection filled idSuffix={idSuffix} />}
+{kind === 'joint' && <JointSection idSuffix={idSuffix} />}
+{kind === 'rectangular-bellows' && <RectangularBellows idSuffix={idSuffix} />}
+{kind === 'knife-gate-sleeve' && <KnifeGateSleeve idSuffix={idSuffix} />}

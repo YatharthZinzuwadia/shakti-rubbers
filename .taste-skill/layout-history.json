@@ -1,6 +1,12 @@
 {
  "heroes": [
   "film",
-  "product"
+  "product",
+  "photo",
+  "film",
+  "product",
+  "product",
+  "photo",
+  "film"
  ]
 }

@@ -1,0 +1,210 @@
+---
+// One page per product (40), built from src/data/products.js. Plan at 1440x900 (kind product, page type product):
+// 1 hero     the product hero (dealt for a cut-out): the product's own studio photograph standing on the page ground,
+//            big; a product with no photograph shows its section drawing or its one figure there (object)
+// 2 specs    the spec sheet: what it does, the figures, compounds and trades, beside a second picture: another
+//            photograph of it, its section drawing, or (when it has none) the works photograph, developing (moment)
+// 3 works    only when the spec sheet had a picture of the product: how it is made, beside a works photograph that
+//            develops from a faint print (picture-develops, dealt for the product page), on the dark ground (world)
+// 4 related  three more from the family, as tiles (parts)
+// 5 close    close-photo with the main action, footer-dark
+import { getImage } from 'astro:assets'
+import Base from '../../layouts/Base.astro'
+import Photo from '../../components/Photo.astro'
+import ProductTile from '../../components/ProductTile.astro'
+import Drawing from '../../components/drawings/Drawing.astro'
+import { site } from '../../data/site.js'
+import { products, bySlug, familyOf, inFamily } from '../../data/products.js'
+import { industries } from '../../data/industries.js'
+import { image } from '../../lib/images.js'
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { p } }))
+}
+
+const { p } = Astro.props
+const fam = familyOf(p)
+const url = `${site.url}/products/${p.slug}/`
+const quoteHref = `/contact/?product=${p.slug}#quote`
+
+// The h1 names the category: a product whose own name holds no word of it (rubber, joint, bellows, valve, sleeve,
+// diaphragm, seal, gasket, bearing, moulded, parts) is named in full here; the nav, tiles and title keep the short name.
+const H1 = {
+  'vibration-isolator': 'Rubber vibration isolators',
+  'o-rings': 'Rubber O-rings',
+  packing: 'Gland packing for valves and pumps',
+  bush: 'Moulded rubber bushes',
+  impellers: 'Rubber lined slurry pump impellers',
+  'replaceable-casing-liner': 'Rubber casing liners for slurry pumps',
+  'hose-pipes': 'Rubber hose pipes',
+  'bladder-and-balloon': 'Rubber bladders and balloons',
+  'ptfe-spares': 'PTFE seals and spares',
+}
+const h1 = H1[p.slug] || p.name
+
+// The second picture: another photograph of the product, else its drawing, else its one figure, else (a joint with a
+// known build) the joint's half section; with none (or when the hero already shows the drawing or the figure), the
+// works photograph stands beside the spec sheet instead.
+const photo2 = p.images[1] || null
+const heroPhoto = p.images[0] || null
+const secondKind = !heroPhoto ? null : photo2 ? 'photo' : p.drawing ? 'drawing' : p.figure ? 'figure' : p.build ? 'joint' : null
+const hasWorks = Boolean(secondKind)
+
+// Works photographs (the client's own, from the Google profile), turned by product so neighbouring pages differ;
+// never the close photograph (G9) and never one of the home page's three chapter pictures twice in a row
+const familyIndex = inFamily(p.family).indexOf(p)
+const WORKS = p.build ? ['G8', 'G7', 'G6', 'G5', 'G4', 'G3'] : ['G3', 'G5', 'G7', 'G1', 'G8']
+const works = WORKS[familyIndex % WORKS.length]
+const WORKS_ALT = {
+  G1: 'A worker in a yellow hard hat beside two finished expansion joints taller than him',
+  G3: 'A large steel flange and rubber parts on the floor of the works in Naroda',
+  G4: 'A large expansion joint body wrapped in white fabric on a steel mandrel',
+  G5: 'Two workers beside a joint filled with water on the test rig, a pressure gauge on top',
+  G6: 'A pressure gauge on top of a rubber joint clamped in the hydraulic test rig',
+  G7: 'A finished two-metre rubber expansion joint standing on the works floor',
+  G8: 'A multi arch rubber joint standing in the hydraulic test rig between steel plates and tie rods',
+}
+
+// How it is made: a joint is laid up on the mandrel; everything else is compounded, tooled and moulded in-house
+const STEPS = p.build
+  ? [
+      ['Laid up on the mandrel', 'Tube, plies of synthetic fabric, steel wire rings and the cover, built up by hand.'],
+      ['Vulcanised', 'Wrapped tight and cured, so every layer bonds into one piece of rubber.'],
+      ['Pressure tested', 'Filled with water on our own rig, with a gauge on the line.'],
+    ]
+  : [
+      ['Compound', 'Mixed and developed in-house for the media, the heat and the pressure.'],
+      ['Tooling', 'Moulds made in our own tool room, to your drawing or sample.'],
+      ['Moulding', 'Compression moulded to tight tolerances, bonded to metal where the part needs it.'],
+    ]
+
+// Related tiles: the product's own related list, then the rest of its family, three in all, each showing a
+// photograph the page has not shown yet (photo-repeat), or its drawing or figure
+const used = new Set([heroPhoto, photo2].filter(Boolean))
+const pool = [...p.related.map((s) => bySlug[s]), ...inFamily(p.family)].filter((r, i, a) => r && r.slug !== p.slug && a.indexOf(r) === i)
+const related = []
+for (const r of pool) {
+  if (related.length === 3) break
+  const free = r.images.find((img) => !used.has(img))
+  if (r.images.length && !free) continue
+  if (!r.images.length && r.drawing && (r.drawing === p.drawing)) continue
+  if (free) used.add(free)
+  related.push({ r, photo: free || null })
+}
+const famCount = inFamily(p.family).length
+const relatedHeading = `More ${fam.id === 'sheets' ? 'rubber ' : ''}${fam.name.toLowerCase()}`
+
+const usedIn = (p.industries || []).map((s) => industries.find((i) => i.slug === s)).filter(Boolean)
+
+// Head: title, description (about 150 characters, the place in it), the product's own photograph as the share image
+const title = `${p.name}${p.code ? ` (${p.code})` : ''} | Shakti Rubbers, Ahmedabad`
+const firstSentence = p.lead.split(/(?<=\.)\s/)[0]
+let description = p.lead.length <= 150 ? `${p.lead} Made in Naroda, Ahmedabad.` : `${firstSentence} Made in Naroda, Ahmedabad.`
+if (description.length > 175) description = `${p.short}. Made by Shakti Rubbers in Naroda, Ahmedabad, since 1982.`
+const share = heroPhoto ? await getImage({ src: image(heroPhoto), format: 'jpeg', width: image(heroPhoto).width, quality: 82 }) : null
+const heroMeta = heroPhoto ? image(heroPhoto) : null
+// the stage is about 560px tall on a laptop: the photograph is drawn that tall, its width by its own aspect
+const heroSizes = heroMeta ? `(min-width: 1024px) ${Math.min(1280, Math.round((560 * heroMeta.width) / heroMeta.height))}px, 92vw` : undefined
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'Product', '@id': `${url}#product`, name: p.name, url, description: p.lead,
+    ...(share && { image: new URL(share.src, site.url).href }),
+    brand: { '@type': 'Brand', name: site.name }, manufacturer: { '@id': `${site.url}/#org` }, category: fam.name,
+    ...(p.code && { model: p.code }), ...(p.materials && { material: p.materials.join(', ') }),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${site.url}/products/` },
+      { '@type': 'ListItem', position: 3, name: p.name, item: url },
+    ],
+  },
+]
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
+---
+<Base title={title} description={description} current="products" moments={['picture-develops']} jsonld={jsonld}
+  image={share ? share.src : undefined} imageWidth={share ? heroMeta.width : undefined} imageHeight={share ? heroMeta.height : undefined} imageAlt={share ? `${p.name} by Shakti Rubbers` : undefined}>
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <nav class="hero__trail" aria-label="Breadcrumb">
+        <ol class="crumbs"><li><a href="/products/">Products</a></li><li><a href={`/products/#${fam.id}`}>{fam.name}</a></li></ol>
+      </nav>
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">{h1}</h1>
+          <p class="hero__lead">{p.lead} Made in our works in Naroda, Ahmedabad.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href={quoteHref}>{site.action.label}<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href="#specs">See specifications</a></div>
+      </div>
+      <div class="hero__stage">
+        {heroPhoto
+          ? <Photo name={heroPhoto} alt={`${p.name}, made by Shakti Rubbers`} subject={p.name} sizes={heroSizes} widths={[480, 800, 1200, 1600]} loading="eager" fetchpriority="high" imgClass="is-cutout" />
+          : p.figure
+            ? <p class="hero-figure"><span class="hero-figure__value">{p.figure.value}<span>&nbsp;{p.figure.unit}</span></span><span class="hero-figure__label">{p.figure.label}</span></p>
+            : <Drawing kind={p.drawing} />}
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="specs" aria-labelledby="specs-h">
+    <div class="wrap grid split-fill">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="specs-h">{p.name} specifications</h2>
+          <ul class="ticks">{p.facts.map((f) => <li>{f}</li>)}</ul>
+        </div>
+        <ul class="rows rows--spec">
+          {p.specs.map(([k, v]) => <li><span class="rows__name">{k}</span><span class="rows__value">{v}</span></li>)}
+        </ul>
+        {(p.materials || usedIn.length > 0) && (
+          <div class="spec-more">
+            {p.materials && <ul class="chips" aria-label="Compounds">{p.materials.map((m) => <li>{m}</li>)}</ul>}
+            {usedIn.length > 0 && <p class="used-in">Used in {usedIn.map((i, n) => [n ? (n === usedIn.length - 1 ? ' and ' : ', ') : '', <a href={`/industries/${i.slug}/`}>{i.label.toLowerCase()}</a>])}.</p>}
+          </div>
+        )}
+      </div>
+      {secondKind === 'photo' && (
+        <div class="span-6 start-7 frame frame--shot specs__shot">
+          <Photo name={photo2} alt={`${p.name}, another view`} subject={p.name} sizes="(min-width: 1440px) 628px, (min-width: 1024px) 46vw, 92vw" imgClass="frame__img" />
+        </div>
+      )}
+      {(secondKind === 'drawing' || secondKind === 'joint') && (
+        <div class="span-6 start-7 build__figure"><Drawing kind={secondKind === 'joint' ? 'joint' : p.drawing} idSuffix="s" /></div>
+      )}
+      {secondKind === 'figure' && (
+        <div class="span-6 start-7 build__figure figure-panel"><p class="hero-figure"><span class="hero-figure__value">{p.figure.value}<span>&nbsp;{p.figure.unit}</span></span><span class="hero-figure__label">{p.figure.label}</span></p></div>
+      )}
+      {!secondKind && (
+        <figure class="span-6 start-7 develop" data-moment="picture-develops"><Photo name={works} alt={WORKS_ALT[works]} subject="the works in Naroda" sizes="(min-width: 1440px) 628px, (min-width: 1024px) 46vw, 92vw" /></figure>
+      )}
+    </div>
+  </section>
+
+  {hasWorks && (
+    <section class="section ground-inverse" id="works" aria-labelledby="works-h">
+      <div class="wrap grid split-fill">
+        <div class="span-5 stack-6">
+          <div class="section-head">
+            <h2 id="works-h">Made in our works in Naroda</h2>
+            <p>{p.build ? 'Every joint is built by hand on the mandrel and cured in our own works, as we have since 1982.' : 'We mix the rubber, make the mould and press the part in our own works, as we have since 1982.'}</p>
+          </div>
+          <dl class="layers">{STEPS.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+        </div>
+        <figure class="span-6 start-7 develop" data-moment="picture-develops"><Photo name={works} alt={WORKS_ALT[works]} subject="the works in Naroda" sizes="(min-width: 1440px) 628px, (min-width: 1024px) 46vw, 92vw" /></figure>
+      </div>
+    </section>
+  )}
+
+  <section class="section" id="related" aria-labelledby="related-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><h2 id="related-h">{relatedHeading}</h2></div>
+        <a class="link" href={`/products/#${fam.id}`}>See all {famCount} products</a>
+      </div>
+      <div class="grid tiles-fill">
+        {related.map(({ r, photo }) => <ProductTile p={r} photo={photo} class="span-4" sizes="(min-width: 1440px) 410px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw" />)}
+      </div>
+    </div>
+  </section>
+</Base>

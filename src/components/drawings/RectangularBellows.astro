@@ -1,0 +1,48 @@
+---
+// A rectangular duct bellows, front and side (the client has no photograph of one): the bolted flange with its holes,
+// the arch band around the opening (in the accent: the rubber), and the same bellows from the side, where the arch
+// shows as a bulge between the two flanges. Line work in the page's ink; not to scale.
+const { label = 'Front and side view of a rectangular rubber bellows: a bolted flange with bolt holes around the opening, and the arch between the two flanges' } = Astro.props
+
+// front view: flange outer edge, flange inner edge (where the arch starts), opening
+const F = { x0: 40, y0: 90, x1: 340, y1: 310 }
+const A = { x0: 70, y0: 120, x1: 310, y1: 280 }
+const O = { x0: 92, y0: 142, x1: 288, y1: 258 }
+const rr = (r, rad) => `M ${r.x0 + rad} ${r.y0} H ${r.x1 - rad} A ${rad} ${rad} 0 0 1 ${r.x1} ${r.y0 + rad} V ${r.y1 - rad} A ${rad} ${rad} 0 0 1 ${r.x1 - rad} ${r.y1} H ${r.x0 + rad} A ${rad} ${rad} 0 0 1 ${r.x0} ${r.y1 - rad} V ${r.y0 + rad} A ${rad} ${rad} 0 0 1 ${r.x0 + rad} ${r.y0} Z`
+// bolt holes on the flange's centre line: eight along the top and bottom, four more down each side
+const cx0 = 55, cx1 = 325, cy0 = 105, cy1 = 295
+const holes = []
+for (let i = 0; i < 8; i++) { const x = cx0 + (i * (cx1 - cx0)) / 7; holes.push([x, cy0], [x, cy1]) }
+for (let j = 1; j < 5; j++) { const y = cy0 + (j * (cy1 - cy0)) / 5; holes.push([cx0, y], [cx1, y]) }
+const r1 = (n) => Math.round(n * 10) / 10
+---
+<figure class="drawing drawing--bellows" role="img" aria-label={label}>
+  <svg viewBox="0 0 640 400" aria-hidden="true">
+    <!-- front: flange (with the holes cut through), arch band, opening -->
+    <path class="fill" fill-rule="evenodd" d={`${rr(F, 12)} ${rr(A, 8)}`}/>
+    <path class="acc" fill-rule="evenodd" d={`${rr(A, 8)} ${rr(O, 4)}`}/>
+    <g class="hole">{holes.map(([x, y]) => <circle cx={r1(x)} cy={r1(y)} r="5"/>)}</g>
+    <path class="ln" d={rr(F, 12)}/>
+    <path class="ln" d={rr(A, 8)}/>
+    <path class="ln" d={rr(O, 4)}/>
+    <g class="thin" stroke-dasharray="14 5 3 5"><path d="M 190 128 V 272"/><path d="M 78 200 H 302"/></g>
+    <!-- side: two flanges and the arched body between them -->
+    <path class="fill" d="M 420 90 H 440 V 310 H 420 Z"/>
+    <path class="fill" d="M 560 90 H 580 V 310 H 560 Z"/>
+    <path class="acc" d="M 440 128 C 468 128 470 98 500 98 C 530 98 532 128 560 128 V 272 C 532 272 530 302 500 302 C 470 302 468 272 440 272 Z"/>
+    <path class="ln" d="M 420 90 H 440 V 310 H 420 Z M 560 90 H 580 V 310 H 560 Z"/>
+    <path class="ln" d="M 440 128 C 468 128 470 98 500 98 C 530 98 532 128 560 128 M 440 272 C 468 272 470 302 500 302 C 530 302 532 272 560 272"/>
+    <g class="thin" stroke-dasharray="6 4"><path d="M 412 105 H 448"/><path d="M 412 295 H 448"/><path d="M 552 105 H 588"/><path d="M 552 295 H 588"/></g>
+    <!-- leader lines and words -->
+    <g class="dim">
+      <path d="M 120 105 V 50 H 146"/>
+      <path d="M 500 104 V 50 H 526"/>
+      <path d="M 160 222 V 346 H 186"/>
+    </g>
+    <g>
+      <text x="152" y="54">Bolted flange</text>
+      <text x="532" y="54">Arch</text>
+      <text x="192" y="350">Opening</text>
+    </g>
+  </svg>
+</figure>

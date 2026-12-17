@@ -1,48 +1,70 @@
 ---
-// Half section through a single arch rubber expansion joint wall, one SVG unit a millimetre: the four layers the
-// old site names (tube, body with fabric plies and steel wire rings, cover, rubber flanges), numbered 01 to 04 to
-// match the list beside it. Line work only, in the page's ink; the cover in the accent.
-const { label = 'Half section through a rubber expansion joint wall, showing the tube, the fabric and steel wire body, the cover and the rubber flanges' } = Astro.props
+// Half section through a single arch rubber expansion joint wall (geometry in src/lib/jointPaths.js): the four layers
+// the old site names, numbered 01 to 04 to match the list beside it on the home page: the tube along the bore, the
+// body of fabric plies and steel wire rings, the cover (in the accent) and the rubber flanges. `filled` draws the FA
+// style: the space under the arch filled with soft rubber flush with the bore, labelled 05. Line work in the page's
+// ink; one SVG unit is about a millimetre of a mid-size joint's wall.
+import { G, line, band, archSpace } from '../../lib/jointPaths.js'
+
+const {
+  filled = false,
+  label = filled
+    ? 'Half section through a filled arch rubber expansion joint: soft rubber fills the arch so the bore runs smooth, under the tube, the fabric and steel wire body, the cover and the rubber flanges'
+    : 'Half section through a rubber expansion joint wall, showing the tube, the fabric and steel wire body, the cover and the rubber flanges',
+} = Astro.props
+
+const { X0, X1, FL, TOP, B, T, AXIS } = G
+const FR = 640 - FL // the right flange's outer face (the drawing mirrors about x 320)
+// the wall's whole outline: up the left flange, along the cover over the arch, down the right flange, back along the bore
+const outline = `M ${FL} ${B} V ${TOP} H ${X0} V ${B - T} ${line(T).replace(/^M [\d.]+ [\d.]+ /, '')} V ${TOP} H ${FR} V ${B} Z`
+// steel wire rings: one in the body at each flange root, on the middle ply
+const rings = [X0 + 30, X1 - 30]
+const uid = (filled ? 'fa' : 'sa') + (Astro.props.idSuffix || '')
 ---
 <figure class="drawing drawing--section" role="img" aria-label={label}>
   <svg viewBox="0 0 640 400" aria-hidden="true">
     <defs>
-      <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="8" height="8" fill="none"/><path d="M0 0v8" stroke="currentColor" stroke-width="1" opacity=".35"/>
+      <pattern id={`hatch-${uid}`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M0 0v7" stroke="currentColor" stroke-width="1" opacity=".28"/>
       </pattern>
     </defs>
-    <!-- centre line of the pipe -->
-    <path class="thin" d="M20 372H620" stroke-dasharray="18 6 4 6"/>
-    <!-- rubber flanges (04), left and right: the wall turns up into a flange at each end -->
-    <path class="fill" d="M70 300 V80 H112 V222 H120 V300 Z"/>
-    <path class="fill" d="M570 300 V80 H528 V222 H520 V300 Z"/>
-    <!-- tube (01): the inner liner along the bore -->
-    <path class="soft" d="M70 300 H570 V318 H70 Z"/>
-    <!-- body (02): fabric plies with steel wire rings, rising into the arch -->
-    <path class="fill" d="M112 222 H230 C 250 222 252 120 320 120 C 388 120 390 222 410 222 H528 V300 H112 Z"/>
-    <path class="hatch" d="M112 236 H232 C 254 236 258 138 320 138 C 382 138 386 236 408 236 H528 V286 H112 Z"/>
-    <g class="ln">
-      <path d="M126 262 H236 C 262 262 266 160 320 160 C 374 160 378 262 404 262 H514"/>
-      <path d="M126 276 H238 C 266 276 272 176 320 176 C 368 176 374 276 402 276 H514"/>
+    <!-- the pipe's centre line -->
+    <path class="thin" d={`M20 ${AXIS} H620`} stroke-dasharray="18 6 4 6"/>
+    <!-- 04 rubber flanges: the wall turns up into a flange at each end -->
+    <path class="fill" d={`M ${FL} ${B} V ${TOP} H ${X0} V ${B} Z`}/>
+    <path class="fill" d={`M ${FR} ${B} V ${TOP} H ${X1} V ${B} Z`}/>
+    <!-- 02 body: plies of fabric and rubber, hatched -->
+    <path class="fill" d={band(10, 54)}/>
+    <path fill={`url(#hatch-${uid})`} d={band(10, 54)}/>
+    <g class="thin">
+      <path d={line(22)}/><path d={line(32)}/><path d={line(42)}/>
     </g>
-    <!-- steel wire rings in the body, at the arch roots -->
-    <g class="ln"><circle cx="150" cy="250" r="7"/><circle cx="490" cy="250" r="7"/></g>
-    <!-- cover (03): the outer skin, in the accent -->
-    <path class="acc" d="M112 222 H230 C 250 222 252 120 320 120 C 388 120 390 222 410 222 H528 V212 H408 C 386 212 384 108 320 108 C 256 108 254 212 232 212 H112 Z"/>
-    <!-- outline -->
-    <path class="ln" d="M70 318 V80 H112 V212 H232 C 254 212 256 108 320 108 C 384 108 386 212 408 212 H528 V80 H570 V318 Z"/>
+    {rings.map((x) => <circle class="ring" cx={x} cy={B - 32} r="7"/>)}
+    <!-- 01 tube: the liner along the bore, round under the arch -->
+    <path class="soft" d={band(0, 10)}/>
+    <path class="soft" d={`M ${FL} ${B} H ${X0} V ${B - 10} H ${FL} Z`}/>
+    <path class="soft" d={`M ${FR} ${B} H ${X1} V ${B - 10} H ${FR} Z`}/>
+    <!-- 03 cover, in the accent -->
+    <path class="acc" d={band(54, T)}/>
+    {filled && <path class="filler" d={archSpace()}/>}
+    {filled && <path fill={`url(#hatch-${uid})`} d={archSpace()}/>}
+    <!-- outline of the wall and flanges -->
+    <path class="ln" d={outline}/>
+    {filled && <path class="ln" d={`M ${G.c - G.a - G.rf} ${B} H ${G.c + G.a + G.rf}`}/>}
     <!-- leader lines and numbers -->
     <g class="dim">
-      <path d="M320 309 V346 H356"/>
-      <path d="M440 268 L470 346 H506"/>
-      <path d="M320 112 V40 H356"/>
-      <path d="M90 80 V40 H126"/>
+      <path d={`M 150 ${B - 5} V 346 H 176`}/>
+      <path d={`M 490 ${B - 20} V 346 H 506`}/>
+      <path d={`M 320 ${200 - 46 - 59} V 40 H 346`}/>
+      <path d={`M 92 ${TOP + 20} V 40 H 118`}/>
+      {filled && <path d={`M 320 ${B - 40} V 346 H 346`}/>}
     </g>
     <g>
-      <text x="362" y="350">01 Tube</text>
+      <text x="182" y="350">01 Tube</text>
       <text x="512" y="350">02 Body</text>
-      <text x="362" y="44">03 Cover</text>
-      <text x="132" y="44">04 Rubber flange</text>
+      <text x="352" y="44">03 Cover</text>
+      <text x="124" y="44">04 Rubber flange</text>
+      {filled && <text x="352" y="350">05 Filler</text>}
     </g>
   </svg>
 </figure>
