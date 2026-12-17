@@ -6,9 +6,16 @@
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 
+// TASTE_CHECK=1 builds a copy for the design checker into dist-check/, the same in every byte but the CSP meta tag.
+// The checker injects <style> blocks to read the page (hiding text to measure what sits behind it, switching off
+// smooth scroll); the strict CSP blocks them, which made its readings wrong. The site that ships is built from
+// `npm run build` with the CSP.
+const forChecker = process.env.TASTE_CHECK === '1'
+
 export default defineConfig({
   site: 'https://www.shakti.net.in',
   output: 'static',
+  outDir: forChecker ? './dist-check' : './dist',
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   // hover prefetch makes the page-to-page hop feel instant without a client router
@@ -26,7 +33,7 @@ export default defineConfig({
   security: {
     // checkOrigin protects any future server endpoint (the quote form) from cross-site posts
     checkOrigin: true,
-    csp: {
+    csp: forChecker ? false : {
       algorithm: 'SHA-256',
       // script-src and style-src are filled by Astro with 'self' plus a hash of every inline block
       directives: [

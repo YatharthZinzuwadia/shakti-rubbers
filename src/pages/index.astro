@@ -4,8 +4,9 @@
 // 2 products  six families, picture tiles with their product links (2 screens, object/parts: a new picture each)
 // 3 build     "built like a truck tyre": the four layers beside a half-section drawing (diagram, the one still drawing)
 // 4 making    photo-chapters moment, 3 screens: on the mandrel, vulcanised, pressure tested (world: the works' own photos)
-// 5 trades    the brand band: eight industries and the clients the old site names, beside a works photograph (world)
-// 6 numbers   the measured ranges as a spec sheet beside the test rig (use)
+// 5 numbers   the measured ranges as a spec sheet beside the test rig (use)
+// 6 trades    the brand band: eight industries in display type and the clients the old site names, beside a works
+//             photograph (world); type set large so the white words read on the brand orange
 // 7 works     word-highlight moment: one statement about how the works runs (type)
 // 8 close     close-photo with the main action, footer-dark
 import { getImage } from 'astro:assets'
@@ -83,6 +84,10 @@ const jsonld = [{
         </div>
       </div>
       <div class="group">
+        <div class="compounds">
+          <p class="t-label">Compounds we mix in-house</p>
+          <p class="compounds__list">{site.materials.map((m, i) => [i ? ' ' : '', <span>{m.name}</span>])}</p>
+        </div>
       <div class="grid">
         {families.slice(3).map((f) => (
           <article class="tile tile--product tile--family span-4">
@@ -92,10 +97,6 @@ const jsonld = [{
           </article>
         ))}
       </div>
-      <div class="compounds">
-        <h3 class="t-label">Compounds we mix in-house</h3>
-        <ul class="chips">{site.materials.map((m) => <li>{m.name}</li>)}</ul>
-      </div>
       </div>
     </div>
   </section>
@@ -104,15 +105,15 @@ const jsonld = [{
     <div class="wrap grid">
       <div class="span-5 stack-6">
         <div class="section-head">
-          <h2 id="build-h">Built like a heavy-duty truck tyre</h2>
+          <h2 id="build-h">Expansion joints built like a truck tyre</h2>
           <p>Every rubber expansion joint has four layers, each with one job. They are vulcanised into a single piece that takes movement, noise and vibration.</p>
         </div>
-        <ol class="layers">
-          <li><h3>Tube</h3><p>A leak-proof elastomer liner that carries the media.</p></li>
-          <li><h3>Body</h3><p>Plies of synthetic fabric and rubber, with steel wire rings.</p></li>
-          <li><h3>Cover</h3><p>Neoprene as standard, against weather and wear.</p></li>
-          <li><h3>Rubber flanges</h3><p>Seal straight onto the companion flanges, with no gasket.</p></li>
-        </ol>
+        <dl class="layers">
+          <div><dt>Tube</dt><dd>A leak-proof elastomer liner that carries the media.</dd></div>
+          <div><dt>Body</dt><dd>Plies of synthetic fabric and rubber, with steel wire rings.</dd></div>
+          <div><dt>Cover</dt><dd>Neoprene as standard, against weather and wear.</dd></div>
+          <div><dt>Rubber flanges</dt><dd>Seal straight onto the companion flanges, with no gasket.</dd></div>
+        </dl>
       </div>
       <div class="span-6 start-7 build__figure">
         <JointSection />
@@ -126,47 +127,29 @@ const jsonld = [{
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
           <figure class="mo-ph__pic"><Photo name="G4" alt="A large expansion joint body wrapped in white fabric on a steel mandrel" subject="joint body on the mandrel" sizes="(min-width: 1440px) 1280px, 92vw" /></figure>
-          <h3>Built up on the mandrel</h3>
+          <h3>Rubber and fabric built up on the mandrel</h3>
           <p>The tube, plies of synthetic fabric, steel wire rings and the cover are laid up by hand on a steel mandrel.</p>
         </li>
         <li class="mo-ph__ch">
           <figure class="mo-ph__pic"><Photo name="G2" alt="A two-metre rubber joint wrapped tight in curing tape on the works floor" subject="wrapped joint before curing" sizes="(min-width: 1440px) 1280px, 92vw" /></figure>
-          <h3>Wrapped and vulcanised</h3>
+          <h3>Wrapped and vulcanised into one joint</h3>
           <p>The body is wrapped tight and cured, so tube, plies and cover bond into one piece of rubber.</p>
         </li>
         <li class="mo-ph__ch">
           <figure class="mo-ph__pic"><Photo name="G6" alt="A pressure gauge on top of a rubber joint clamped in the hydraulic test rig" subject="joint under hydro test" sizes="(min-width: 1440px) 1280px, 92vw" /></figure>
-          <h3>Pressure tested</h3>
-          <p>Joints are filled with water and tested on our own rig, with a gauge on the line, before they are dispatched.</p>
+          <h3>Pressure tested in Naroda</h3>
+          <p>Joints are filled with water and pressure tested on our own rig, with a gauge on the line.</p>
+          <p><a class="link" href="/quality/">See how we test</a></p>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="section ground-brand" id="industries" aria-labelledby="industries-h">
-    <div class="wrap grid">
-      <div class="span-6 stack-6">
-        <div class="section-head">
-          <h2 id="industries-h">Eight industries we supply</h2>
-          <p>Clients include Adani Power, Shell Energy India, Hindalco Industries, Electrotherm India and GSFC.</p>
-        </div>
-        <ul class="trade-list">
-          {industries.map((i) => (
-            <li><a href={`/industries/${i.slug}/`}><span class="trade-list__name">{i.name}</span><span class="trade-list__line">{i.short}</span><span class="trade-list__go" aria-hidden="true">&rarr;</span></a></li>
-          ))}
-        </ul>
-      </div>
-      <div class="span-5 start-8 frame frame--photo trades__photo">
-        <Photo name="G1" alt="A worker in a yellow hard hat beside two finished expansion joints taller than him" subject="finished joints with a worker for scale" sizes="(min-width: 1440px) 520px, (min-width: 1024px) 38vw, 92vw" imgClass="frame__img" />
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="numbers" aria-labelledby="numbers-h">
-    <div class="wrap grid">
+    <div class="wrap grid split-fill">
       <div class="span-5 stack-6">
         <div class="section-head">
-          <h2 id="numbers-h">The numbers we work to</h2>
+          <h2 id="numbers-h">Specifications we work to</h2>
           <p>Ranges from our product sheets. Most parts are made to drawing, so ask about sizes outside them.</p>
         </div>
         <ul class="rows rows--spec">
@@ -179,10 +162,29 @@ const jsonld = [{
     </div>
   </section>
 
+  <section class="section ground-brand" id="industries" aria-labelledby="industries-h">
+    <div class="wrap grid split-fill">
+      <div class="span-6 stack-6">
+        <div class="section-head">
+          <h2 id="industries-h">Rubber parts for eight industries</h2>
+          <p class="trades__clients">Clients include Adani Power, Shell Energy India, Hindalco Industries, Electrotherm India and GSFC.</p>
+        </div>
+        <ul class="trade-list">
+          {industries.map((i) => (
+            <li><a href={`/industries/${i.slug}/`}>{i.name}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="span-6 start-7 frame frame--photo trades__photo">
+        <Photo name="G1" alt="A worker in a yellow hard hat beside two finished expansion joints taller than him" subject="finished joints with a worker for scale" sizes="(min-width: 1440px) 628px, (min-width: 1024px) 46vw, 92vw" imgClass="frame__img" />
+      </div>
+    </div>
+  </section>
+
   <section class="section statement" id="works" data-moment="word-highlight" aria-label="The works">
     <div class="wrap">
       <p class="t-label">The works</p>
-      <p class="mo-wh__text">We mix our own rubber compounds, make our own moulds and build each joint <strong>by hand</strong> on the mandrel, in Naroda, Ahmedabad, as we have since 1982.</p>
+      <p class="mo-wh__text">We mix our own rubber compounds, make our own moulds and build our joints <strong>by hand</strong> on the mandrel, in Naroda, Ahmedabad, as we have since 1982.</p>
     </div>
   </section>
 

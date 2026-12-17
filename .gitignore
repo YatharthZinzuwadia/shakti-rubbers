@@ -1,11 +1,12 @@
 # dependencies and build output
 node_modules/
 dist/
+dist-check/
 .astro/
 # local check output and browser profiles from the design checks
 shots/
-.taste-skill/chrome-*/
-.taste-skill/*.log
+.taste-skill/*
+!.taste-skill/*.json
 # editor and OS noise
 .DS_Store
 *.log

@@ -8,7 +8,8 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/postbuild.mjs",
     "preview": "astro preview",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "build:check": "TASTE_CHECK=1 astro build"
   },
   "engines": {
     "node": ">=22"

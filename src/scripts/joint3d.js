@@ -270,6 +270,10 @@ export function mountJoint(frame, { poster = false } = {}) {
     frame.dataset.productError = 'webgl'
     return null
   }
+  // A GPU that rejects one of the shaders draws nothing at all. three.js reports the failed compile or link here
+  // (set before the environment map is built, which compiles shaders of its own); the frame then keeps its poster.
+  let broken = false
+  renderer.debug.onShaderError = () => { broken = true }
   const canvas = renderer.domElement
   canvas.setAttribute('aria-hidden', 'true')
   renderer.outputColorSpace = SRGBColorSpace
@@ -296,18 +300,20 @@ export function mountJoint(frame, { poster = false } = {}) {
   const shadow = new Mesh(new PlaneGeometry(LENGTH * 1.5, FLANGE * 1.6), new MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false }))
   shadow.rotation.x = -Math.PI / 2
   shadow.position.y = -FLANGE - 28
-  scene.add(shadow)
+  pivot.add(shadow) // the shadow turns with the assembly, so it stays under it at any yaw
 
   const camera = new PerspectiveCamera(16, 2, 10, 40000)
-  // a wide stage shows the assembly nearly side on (its widest view); a tall phone stage turns it to three
-  // quarters, so it reads as a solid object instead of a thin strip
+  // A wide stage shows the assembly nearly side on (its widest view). A tall phone stage looks down on it from
+  // a higher three-quarter angle, so the joint runs corner to corner and fills the frame instead of a thin strip.
+  // Stages in between blend smoothly from one view to the other.
   let BASE_YAW = MathUtils.degToRad(-16)
   let BASE_PITCH = MathUtils.degToRad(9)
   const viewFor = (aspect) => {
-    BASE_YAW = MathUtils.degToRad(aspect >= 1.6 ? -16 : -34)
-    BASE_PITCH = MathUtils.degToRad(aspect >= 1.6 ? 9 : 14)
+    const t = MathUtils.smoothstep(aspect, 0.9, 1.9) // 0 on a tall stage, 1 on a wide one
+    BASE_YAW = MathUtils.degToRad(MathUtils.lerp(-46, -16, t))
+    BASE_PITCH = MathUtils.degToRad(MathUtils.lerp(28, 9, t))
   }
-  const FILL = 0.84 // the share of the frame the product's own bounds fill (the kit's `stage` place)
+  const FILL = 0.86 // the share of the frame the product's own bounds fill (the kit's `stage` place; the frame is 5% shorter than the kit's)
 
   // Place the camera on its orbit at the base view and pull it back until the assembly's projected bounds fill
   // FILL of the frame on the tighter side. Done once per size, at the base yaw, so turning never refits.
@@ -384,11 +390,23 @@ export function mountJoint(frame, { poster = false } = {}) {
     pivot.rotation.y = BASE_YAW + state.yaw + state.drag + state.sway
     orbit(BASE_PITCH + state.pitch)
     renderer.render(scene, camera)
+    if (broken) return fail('shader')
     if (frame.dataset.productState !== 'live') frame.dataset.productState = 'live'
     const settling = Math.abs(state.tYaw - state.yaw) > 0.0005 || Math.abs(state.tPitch - state.pitch) > 0.0005 || Math.abs(state.vel) > 0.0005 || Math.abs(swayTarget - state.sway) > 0.0005
     if (visible && (swaying || dragging || settling)) want()
   }
-  function want() { if (!raf && visible) raf = requestAnimationFrame(frameStep) }
+  function want() { if (!raf && visible && !broken) raf = requestAnimationFrame(frameStep) }
+  // the still stays: the canvas and its context go, the pause button with them (nothing moves any more)
+  function fail(reason) {
+    if (raf) cancelAnimationFrame(raf)
+    raf = 0
+    frame.dataset.productError = reason
+    frame.dataset.productState = 'poster'
+    canvas.remove()
+    const btn = frame.parentElement && frame.parentElement.querySelector('.p3d__pause')
+    if (btn) btn.hidden = true
+    try { renderer.dispose(); renderer.forceContextLoss() } catch (e) { /* already gone */ }
+  }
 
   // pointer parallax over the whole window (fine pointers only, not under reduced motion)
   const onMove = (e) => {

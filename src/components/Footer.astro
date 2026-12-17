@@ -30,7 +30,7 @@ const year = new Date().getFullYear()
         </div>
         <div class="span-2 footer__col">
           <h3>Industries</h3>
-          <ul>{industries.slice(0, 5).map((i) => <li><a href={`/industries/${i.slug}/`}>{i.name.split(',')[0].replace(' and aerospace', '')}</a></li>)}<li><a href="/industries/">All industries</a></li></ul>
+          <ul>{industries.slice(0, 5).map((i) => <li><a href={`/industries/${i.slug}/`}>{i.label}</a></li>)}<li><a href="/industries/">All industries</a></li></ul>
         </div>
         <div class="span-2 footer__col">
           <h3>Company</h3>
