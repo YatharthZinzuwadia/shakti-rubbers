@@ -142,17 +142,26 @@ const jsonld = [{
           <div class="inside__head">
             <p class="t-label mono">Inside the joint</p>
             <h2 id="inside-h">Four layers, vulcanised into one</h2>
-            <p>Every rubber expansion joint is built in layers, each with one job, then cured into a single piece that takes movement, noise and vibration.</p>
+            <p>Every rubber expansion joint is built by hand on a steel mandrel, layer by layer, each with one job, then cured into a single piece that takes movement, noise and vibration. Scroll to build one.</p>
           </div>
           <ol class="inside__steps">
-            <li><span class="mono">01</span><b>Cover</b><p>Neoprene as standard, against weather and wear.</p></li>
+            <li><span class="mono">01</span><b>Tube</b><p>A leak-proof elastomer liner, laid on the steel mandrel first.</p></li>
             <li><span class="mono">02</span><b>Body</b><p>Plies of synthetic fabric and rubber, with steel wire rings.</p></li>
-            <li><span class="mono">03</span><b>Tube</b><p>A leak-proof elastomer liner that carries the media.</p></li>
+            <li><span class="mono">03</span><b>Cover</b><p>Neoprene as standard, against weather and wear.</p></li>
             <li><span class="mono">04</span><b>Rubber flanges</b><p>Seal straight onto the companion flanges, with no gasket.</p></li>
+            <li><span class="mono">05</span><b>Vulcanised</b><p>Heat and pressure bond the layers into one piece of rubber.</p></li>
           </ol>
           <figure class="inside__view" id="cutaway">
             <div class="inside__still"><JointSection /></div>
             {['01', '02', '03', '04'].map((n) => <span class="inside__pin mono" aria-hidden="true">{n}</span>)}
+            <ol class="inside__log mono" aria-hidden="true">
+              <li>mandrel set, 300 NB</li>
+              <li>tube laid, elastomer liner</li>
+              <li>plies wound, wire rings seated</li>
+              <li>cover laid, neoprene</li>
+              <li>flanges formed</li>
+              <li>cured, mandrel out</li>
+            </ol>
           </figure>
           <div class="inside__bar" aria-hidden="true"><span></span></div>
         </div>

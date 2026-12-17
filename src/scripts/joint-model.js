@@ -352,7 +352,7 @@ export function buildFlexJoint(m) {
 // ---------------------------------------------------------------- the cutaway
 // The joint with a quarter cut away (facing the camera), each layer its own group so a scene can part them:
 // cover, three fabric plies with the steel wire rings, the tube, and the two rubber flanges.
-function shell(outerPts, innerPts, faceMat, cutMat, phiStart, phiLength, segments = 96) {
+export function shell(outerPts, innerPts, faceMat, cutMat, phiStart, phiLength, segments = 96) {
   const g = new Group()
   const inner = innerPts.slice().reverse()
   g.add(new Mesh(new FlexLathe(outerPts, { segments, phiStart, phiLength }).geometry, faceMat))

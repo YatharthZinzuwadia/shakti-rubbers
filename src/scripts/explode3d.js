@@ -1,19 +1,44 @@
-// "Inside the joint": the joint with a quarter cut away, pinned while the page scrolls past its tall track. Scroll
-// parts the layers in the order they are built: the cover lifts, the fabric plies and steel wire rings spread, the
-// tube is left bare, the rubber flanges slide off. Each step lights its line in the list and its numbered pin.
+// "Inside the joint": the joint with a quarter cut away, pinned while the page scrolls past its track. Scroll
+// builds it the way the works do, on a steel mandrel: for each layer a swarm of particles streams in and the layer
+// is laid along the mandrel behind it (tube, then the fabric plies and wire rings, then the cover), the rubber
+// flanges slide on, then the joint glows with the cure and the mandrel is drawn out. Each step lights its line in
+// the list, its numbered pin and a line of the build log. Scrolling back takes it apart again.
 // Renders only while the (eased) scroll position changes; off screen and in a hidden tab it rests. The section
 // stays a still drawing with the list (no tall track) without WebGL, without script and under reduced motion.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Vector3, DirectionalLight, HemisphereLight, PMREMGenerator,
-  ACESFilmicToneMapping, SRGBColorSpace, MathUtils,
+  ACESFilmicToneMapping, SRGBColorSpace, MathUtils, Mesh, CylinderGeometry, MeshStandardMaterial, Color,
+  BufferGeometry, BufferAttribute, Points, PointsMaterial, AdditiveBlending, CanvasTexture,
 } from 'three'
+import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { buildCutaway, materials, D } from './joint-model.js'
+import { buildCutaway, materials, shell, D } from './joint-model.js'
 
-const easeOut = (t) => 1 - Math.pow(1 - t, 3)
-const part = (p, a, b) => easeOut(MathUtils.clamp((p - a) / (b - a), 0, 1))
-// the steps' windows on the track (0 to 1): cover, body, tube, flanges
-const STEPS = [[0.1, 0.3], [0.3, 0.52], [0.52, 0.72], [0.72, 0.9]]
+// the steps' windows on the track (0 to 1): tube, body, cover, flanges, cure
+const STEPS = [[0.05, 0.25], [0.25, 0.47], [0.47, 0.66], [0.66, 0.8], [0.8, 0.96]]
+const smooth = (t) => t * t * (3 - 2 * t)
+
+// points over a set of meshes (in `root`'s space), area-weighted
+function sampleOn(root, meshes, n) {
+  root.updateMatrixWorld(true)
+  const inv = root.matrixWorld.clone().invert(), v = new Vector3()
+  const ss = meshes.map((me) => { const s = new MeshSurfaceSampler(me).build(); return { me, s, a: s.distribution[s.distribution.length - 1] } })
+  const total = ss.reduce((t, x) => t + x.a, 0), out = new Float32Array(n * 3)
+  let i = 0
+  ss.forEach(({ me, s, a }, k) => {
+    const c = k === ss.length - 1 ? n - i : Math.round((a / total) * n)
+    for (let j = 0; j < c && i < n; j++, i++) { s.sample(v); v.applyMatrix4(me.matrixWorld).applyMatrix4(inv); out.set([v.x, v.y, v.z], i * 3) }
+  })
+  return out
+}
+const meshesOf = (...gs) => { const m = []; gs.forEach((g) => g.traverse((o) => { if (o.isMesh) m.push(o) })); return m }
+function dotTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 64
+  const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32)
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.4, 'rgba(255,255,255,0.5)'); r.addColorStop(1, 'rgba(255,255,255,0)')
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64)
+  return new CanvasTexture(c)
+}
 
 export function mountCutaway(section) {
   const view = section.querySelector('#cutaway')
@@ -63,10 +88,37 @@ export function mountCutaway(section) {
   const local = probe.worldToLocal(camera.position.clone())
   pivot.remove(probe)
   const facing = Math.atan2(local.x, local.z)
-  const cut = buildCutaway(materials(renderer.capabilities.getMaxAnisotropy()), { phiStart: facing + Math.PI / 4 })
+  const mats = materials(renderer.capabilities.getMaxAnisotropy())
+  const cut = buildCutaway(mats, { phiStart: facing + Math.PI / 4 })
   pivot.add(cut.group)
   const { cover, plies, wires, tube, flanges } = cut.parts
-  const pinAt = [[cover, cut.anchors.cover], [plies[1], cut.anchors.body], [tube, cut.anchors.tube], [flanges[1], cut.anchors.flanges]]
+  const pinAt = [[tube, cut.anchors.tube], [plies[1], cut.anchors.body], [cover, cut.anchors.cover], [flanges[1], cut.anchors.flanges]]
+  // the steel mandrel the joint is built on (drawn out after the cure)
+  // a hollow steel pipe, cut open like the joint so the section reads through it
+  const over = 2 * D.T_RUB + 70
+  const steel = new MeshStandardMaterial({ color: 0x6f767e, roughness: 0.38, metalness: 0.9 })
+  const steelCut = new MeshStandardMaterial({ color: 0xa9b0b8, roughness: 0.55, metalness: 0.6 })
+  const mandrel = shell([[D.BORE - 1, -over], [D.BORE - 1, D.L + over]], [[D.BORE - 22, -over], [D.BORE - 22, D.L + over]], steel, steelCut, 0.35, Math.PI * 1.5)
+  cut.model.add(mandrel)
+  // the rubber parts glow orange while they cure
+  const curing = [...new Set(meshesOf(cover, tube, ...plies, ...flanges).map((me) => me.material))].filter((mt) => mt.emissive)
+  const hot = new Color(0xff5a1f)
+  // one swarm per build stage, sampled on that stage's surfaces, scattered around the joint to start
+  const dot = dotTexture(), coarseN = coarse ? 0.55 : 1
+  const swarms = [[tube], [...plies, wires], [cover], flanges].map((gs, k) => {
+    const n = Math.round((k === 1 ? 2600 : 1800) * coarseN)
+    const to = sampleOn(cut.model, meshesOf(...gs), n), from = new Float32Array(n * 3), lag = new Float32Array(n)
+    for (let j = 0; j < n; j++) {
+      const a = Math.random() * Math.PI * 2, r = 420 + Math.random() * 520, y = to[j * 3 + 1] + (Math.random() - 0.5) * 700
+      from.set([Math.cos(a) * r, y, Math.sin(a) * r], j * 3)
+      lag[j] = (to[j * 3 + 1] / D.L) * 0.45 + Math.random() * 0.15 // laid from one end to the other
+    }
+    const geo = new BufferGeometry(); geo.setAttribute('position', new BufferAttribute(from.slice(), 3))
+    const mat = new PointsMaterial({ size: 5.5, map: dot, color: k === 1 ? 0xffb38f : 0xff7a45, transparent: true, opacity: 0, depthWrite: false, blending: AdditiveBlending })
+    const pts = new Points(geo, mat); pts.frustumCulled = false
+    cut.model.add(pts)
+    return { pts, from, to, lag, n }
+  })
 
   // framing: the fully parted joint fills the view, so nothing leaves the frame at the end of the track
   const tmp = new Vector3()
@@ -110,13 +162,36 @@ export function mountCutaway(section) {
     const r = track.getBoundingClientRect()
     target = MathUtils.clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1)
   }
+  // a layer is laid along the mandrel: it grows from one end (scale along the axis) once its swarm is mostly in
+  const lay = (g, e) => { g.visible = e > 0.002; g.scale.y = Math.max(0.002, e) }
   function pose(q) {
-    const e0 = part(q, ...STEPS[0]), e1 = part(q, ...STEPS[1]), e3 = part(q, ...STEPS[3])
-    const sc = (g, s) => g.scale.set(s, 1, s)
-    sc(cover, 1 + 0.14 * e0 + 0.2 * e1)
-    sc(plies[0], 1 + 0.2 * e1); sc(plies[1], 1 + 0.13 * e1); sc(plies[2], 1 + 0.065 * e1); sc(wires, 1 + 0.13 * e1)
-    flanges[0].position.y = -52 * e3; flanges[1].position.y = 52 * e3
-    pivot.rotation.y = BASE_YAW + (q - 0.5) * 0.3
+    const win = (i, a = 0, b = 1) => { const [s0, s1] = STEPS[i], w = s1 - s0; return MathUtils.clamp((q - (s0 + a * w)) / ((b - a) * w), 0, 1) }
+    lay(tube, smooth(win(0, 0.35, 1)))
+    lay(plies[0], smooth(win(1, 0.25, 0.6))); lay(plies[1], smooth(win(1, 0.4, 0.8))); lay(plies[2], smooth(win(1, 0.55, 1))); lay(wires, smooth(win(1, 0.3, 0.7)))
+    lay(cover, smooth(win(2, 0.35, 1)))
+    const f = smooth(win(3, 0.3, 1))
+    flanges.forEach((g, i) => { g.visible = f > 0.002; g.position.y = (i ? 1 : -1) * 260 * (1 - f) })
+    // the swarms: stream in over most of their step, glow, then fade into the laid layer
+    swarms.forEach((sw, i) => {
+      const k = win(i, 0, 0.85), pos = sw.pts.geometry.attributes.position.array
+      sw.pts.visible = k > 0 && k < 1
+      if (!sw.pts.visible) return
+      for (let j = 0; j < sw.n; j++) {
+        const e = smooth(MathUtils.clamp((k - sw.lag[j]) / 0.4, 0, 1)), j3 = j * 3
+        pos[j3] = sw.from[j3] + (sw.to[j3] - sw.from[j3]) * e
+        pos[j3 + 1] = sw.from[j3 + 1] + (sw.to[j3 + 1] - sw.from[j3 + 1]) * e
+        pos[j3 + 2] = sw.from[j3 + 2] + (sw.to[j3 + 2] - sw.from[j3 + 2]) * e
+      }
+      sw.pts.geometry.attributes.position.needsUpdate = true
+      sw.pts.material.opacity = Math.min(1, k * 6) * (1 - smooth(MathUtils.clamp((k - 0.7) / 0.3, 0, 1)))
+    })
+    // the cure: the rubber glows and cools, the mandrel is drawn out
+    const c = win(4)
+    const heat = Math.sin(Math.PI * Math.min(1, c * 1.3)) * 0.55
+    for (const mt of curing) mt.emissive.copy(hot).multiplyScalar(Math.max(0, heat))
+    mandrel.position.y = smooth(win(4, 0.45, 1)) * (D.L + 600)
+    mandrel.visible = mandrel.position.y < D.L * 1.9
+    pivot.rotation.y = BASE_YAW + (q - 0.5) * 0.5
   }
   function render(now) {
     raf = 0
@@ -131,9 +206,13 @@ export function mountCutaway(section) {
     if (broken) return fail()
     // the lit step and its pin
     const s = p < STEPS[0][0] ? -1 : STEPS.findLastIndex(([a]) => p >= a)
+    const log = p >= 0.97 ? 5 : s + 1 // build-log lines shown
     if (s !== step) { step = s; section.dataset.step = String(s) }
+    if (String(log) !== section.dataset.log) section.dataset.log = String(log)
     scene.updateMatrixWorld(true)
     pinAt.forEach(([g, a], i) => {
+      pins[i].style.visibility = g.visible && g.scale.y > 0.98 ? '' : 'hidden'
+      if (!g.visible) return
       tmp.copy(a).applyMatrix4(g.matrixWorld).project(camera)
       pins[i].style.transform = `translate(${((tmp.x + 1) / 2) * w}px, ${((1 - tmp.y) / 2) * h}px)`
     })
