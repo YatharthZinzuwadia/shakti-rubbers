@@ -415,3 +415,7 @@ html.lenis, html.lenis body { height: auto; }
   .hero--photo h1 { font-size: clamp(40px, 4.4vw, 64px); }
   .hero--photo:not([data-box="none"]) .hero__text { padding: var(--s-6); }
 }
+
+/* Industries hero: the test rig photograph is square and its gauge sits near the top, on the left.
+   Words go right (data-calm="right") and the crop is lifted so the gauge and the clamped joint both show. */
+.ind-hero { --ly-pos: 50% 14%; }
