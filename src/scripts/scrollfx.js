@@ -37,7 +37,7 @@ export function initScrollFx() {
   const frames = []
   document.querySelectorAll('main img').forEach((img) => {
     const frame = img.parentElement
-    if (!frame || img.closest('.hero, .p3d, dialog, [data-moment], .nav, .footer, picture, .hx') || frame.classList.contains('rv')) return
+    if (!frame || img.closest('.hero, .p3d, dialog, [data-moment], .nav, .footer, picture, .hx, .trades__alt') || frame.classList.contains('rv')) return
     const fr = frame.getBoundingClientRect(), ir = img.getBoundingClientRect()
     if (fr.width < 120) return
     frame.classList.add('rv')
@@ -45,9 +45,11 @@ export function initScrollFx() {
     if (drift) frame.classList.add('rv--drift')
     frames.push({ img, frame, drift, on: true })
   })
+  // [data-drift="k"]: a frame drifts k x 60px against the scroll while it crosses the screen (the works wall)
+  const drifts = [...document.querySelectorAll('[data-drift]')].map((el) => ({ el, k: parseFloat(el.dataset.drift) || 0 }))
   // page heroes with a photograph behind the words: the photo sinks slower than the page
   const heroBg = [...document.querySelectorAll('.hero img.hero__bg, .hero--photo > img, .hero--photo picture img')]
-  const near = new IntersectionObserver((es) => { for (const en of es) { const d = frames.find((x) => x.frame === en.target); if (d) d.on = en.isIntersecting } }, { rootMargin: '10% 0px' })
+  const near = new IntersectionObserver((es) => { for (const en of es) { const d = frames.find((x) => x.frame === en.target); if (d) d.on = en.isIntersecting } want() }, { rootMargin: '10% 0px' })
   frames.forEach((d) => near.observe(d.frame))
 
   const para = [...document.querySelectorAll('[data-parallax]')].map((el) => ({ el, k: parseFloat(el.dataset.parallax) || 0.2 }))
@@ -72,6 +74,12 @@ export function initScrollFx() {
         d.img.style.translate = `0 ${(p * -4.5).toFixed(2)}%`
         d.img.style.scale = (1.14 + k * 0.12).toFixed(3)
       } else d.img.style.scale = (1 + k * 0.16).toFixed(3)
+    }
+    for (const { el, k } of drifts) {
+      const r = el.getBoundingClientRect()
+      if (r.bottom < -100 || r.top > vh + 100) continue
+      const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)
+      el.style.translate = `0 ${(p * k * 60).toFixed(1)}px`
     }
     for (const img of heroBg) if (y < vh * 1.2) { img.style.translate = `0 ${(y * 0.28).toFixed(1)}px`; img.style.scale = (1 + Math.min(1, y / vh) * 0.08).toFixed(4) }
     for (const { el, k } of para) if (y < vh * 1.5) el.style.transform = `translate3d(0, ${(y * k).toFixed(1)}px, 0)`

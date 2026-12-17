@@ -434,3 +434,50 @@ main > section.hx { height: auto; min-height: 0; display: block; padding: 0; }
 .mq__row--outline .mq__dot { background: var(--ink); border: 0; inline-size: 0.2em; block-size: 0.2em; }
 .mq__row--outline .mq__track { transform: translate3d(-30%, 0, 0); }
 .hero.hero--photo { overflow: clip; } /* the photo behind the words drifts and scales (scrollfx.js) inside its own frame */
+
+/* ---------------------------------------------------------------- industries: rows that answer the pointer */
+.trade-list > li > a { position: relative; isolation: isolate; transition: color 240ms var(--sr-ease); }
+.trade-list > li > a::before {
+  content: ""; position: absolute; inset: -1px -14px 0; z-index: -1; background: var(--ink); border-radius: 4px;
+  clip-path: inset(0 100% 0 0 round 4px); transition: clip-path 380ms cubic-bezier(.77,0,.175,1);
+}
+.trade__t, .trade-list .m-arrow { transition: translate 380ms cubic-bezier(.23,1,.32,1); }
+.trade-list > li > a:is(:hover, :focus-visible, :active) { color: var(--bg); }
+.trade-list > li > a:is(:hover, :focus-visible, :active)::before { clip-path: inset(0 0 0 0 round 4px); }
+.trade-list > li > a:is(:hover, :focus-visible) .trade__t { translate: 10px 0; }
+.trade-list > li > a:is(:hover, :focus-visible) .m-arrow { translate: -4px 0; }
+.trade-list > li > a:focus-visible { outline-offset: 4px; }
+/* the part for the industry pointed at rises over the works photograph */
+.trades__photo { position: relative; }
+.trades__alt { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .frame > .trades__alt { display: block; position: absolute; inset: 0; z-index: 1; max-width: none; pointer-events: none; }
+  .trades__alt > img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 12%; background: #f3f1ed;
+    clip-path: inset(100% 0 0 0); scale: 1.06; transition: clip-path 520ms cubic-bezier(.77,0,.175,1), scale 900ms cubic-bezier(.23,1,.32,1);
+  }
+  .trades__alt > img.is-on { clip-path: inset(0 0 0 0); scale: 1; }
+}
+html.calm .trades__alt > img { transition: clip-path 1ms, scale 1ms; }
+
+/* ---------------------------------------------------------------- the works: the statement beside a wall of three
+   frames from the works floor, each drifting at its own pace (scrollfx.js [data-drift]) */
+main > section#works { display: flex; flex-direction: column; justify-content: center; }
+.works { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); align-items: center; }
+.works__text { grid-column: 1 / span 6; display: grid; gap: var(--s-6); align-content: center; }
+#works .works__text .mo-wh__text { max-width: 18ch; }
+.works__wall { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: center; }
+.works__ph { margin: 0; height: clamp(240px, 50svh, 470px); border-radius: 10px; overflow: clip; background: var(--surface); }
+.works__ph:nth-child(2) { height: clamp(280px, 62svh, 580px); }
+.works__ph > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (hover: hover) and (pointer: fine) {
+  .works__ph > img { transition: scale 700ms cubic-bezier(.23,1,.32,1); }
+  .works__ph:hover > img { scale: 1.03; }
+}
+@media (max-width: 1023px) {
+  .works { grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .works__text, .works__wall { grid-column: 1 / -1; }
+  .works__wall { max-width: 560px; }
+  .works__ph { height: clamp(180px, 26svh, 300px); }
+  .works__ph:nth-child(2) { height: clamp(210px, 31svh, 360px); }
+}

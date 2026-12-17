@@ -228,22 +228,34 @@ const jsonld = [{
           <h2 id="industries-h">Rubber parts for eight industries</h2>
           <p class="trades__clients">Clients include Adani Power, Shell Energy India, Hindalco Industries, Electrotherm India and GSFC.</p>
         </div>
-        <ul class="trade-list">
+        <ul class="trade-list" data-trades>
           {industries.map((i) => (
-            <li><a href={`/industries/${i.slug}/`}>{i.name}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></li>
+            <li><a href={`/industries/${i.slug}/`}><span class="trade__t">{i.name}</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></li>
           ))}
         </ul>
       </div>
       <div class="span-6 start-7 frame frame--photo trades__photo">
         <Photo name="G1" alt="A worker in a yellow hard hat beside two finished expansion joints taller than him" subject="finished joints with a worker for scale" sizes="(min-width: 1440px) 628px, (min-width: 1024px) 46vw, (min-width: 640px) 92vw, 200vw" imgClass="frame__img" />
+        {/* pointing at an industry brings up the part that stands for it (fine pointers only; never loaded on touch) */}
+        <div class="trades__alt" aria-hidden="true">
+          {industries.map((i) => <Photo name={i.image} alt="" subject={i.name} sizes="(min-width: 1440px) 628px, 46vw" widths={[480, 800]} />)}
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section statement" id="works" data-moment="word-highlight" aria-label="The works">
-    <div class="wrap">
-      <p class="t-label">The works</p>
-      <p class="mo-wh__text">We mix our own rubber compounds, make our own moulds and build our joints <strong>by hand</strong> on the mandrel, in Naroda, Ahmedabad, as we have since 1982.</p>
+    <div class="wrap works">
+      <div class="works__text">
+        <p class="t-label">The works</p>
+        <p class="mo-wh__text">We mix our own rubber compounds, make our own moulds and build our joints <strong>by hand</strong> on the mandrel, in Naroda, Ahmedabad, as we have since 1982.</p>
+      </div>
+      {/* three frames from the works floor, each drifting at its own pace as the statement is read */}
+      <div class="works__wall">
+        <figure class="works__ph" data-drift="-1"><Photo name="G3" alt="A steel flange and a rubber-lined spool on the floor of the works" subject="parts on the works floor" sizes="(min-width: 1024px) 220px, 30vw" widths={[320, 480]} /></figure>
+        <figure class="works__ph" data-drift="0.7"><Photo name="G5" alt="Two workers beside a joint filled with water on the test rig, a pressure gauge on top" subject="joint under hydro test" sizes="(min-width: 1024px) 220px, 30vw" widths={[320, 480]} /></figure>
+        <figure class="works__ph" data-drift="-0.5"><Photo name="G7" alt="A finished two-metre rubber expansion joint standing in the works" subject="finished expansion joint" sizes="(min-width: 1024px) 220px, 30vw" widths={[320, 480]} /></figure>
+      </div>
     </div>
   </section>
 
@@ -258,6 +270,19 @@ const jsonld = [{
     let cur = 0, api = null
     // the family name decodes into place when the ring turns (a short scramble, left to right; plain under reduced motion)
     const calm = { get matches() { return document.documentElement.classList.contains('calm') } }
+
+    // industries: the part that stands for the industry pointed at replaces the works photograph beside the list
+    const trades = document.querySelector('[data-trades]')
+    const alts = document.querySelectorAll('.trades__alt > img')
+    if (trades && alts.length && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const links = [...trades.querySelectorAll('a')]
+      const shown = (i) => alts.forEach((img, k) => img.classList.toggle('is-on', k === i))
+      const at = (e) => { const a = e.target.closest('a'); if (a) shown(links.indexOf(a)) }
+      trades.addEventListener('pointerover', at)
+      trades.addEventListener('focusin', at)
+      trades.addEventListener('pointerleave', () => shown(-1))
+      trades.addEventListener('focusout', (e) => { if (!trades.contains(e.relatedTarget)) shown(-1) })
+    }
 
     // compounds: point at (or tap) a compound to read what it goes into
     const cmp = document.querySelector('[data-cmp]')
