@@ -14,6 +14,7 @@ import {
 } from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js'
+import { calmQuery } from './motion-pref.js'
 
 // ---------------------------------------------------------------- geometry helpers
 // round every corner of a closed profile with a small arc, so the lathed edges catch a highlight (no knife edges)
@@ -161,7 +162,7 @@ function sample(model, n) {
 
 export function mountCarousel(frame, { onFront, onTap, poster = false } = {}) {
   const coarse = matchMedia('(pointer: coarse)').matches
-  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  const calm = calmQuery
   let renderer
   try { renderer = new WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: poster }) } catch (e) { frame.dataset.productError = 'webgl'; return null }
   let broken = false

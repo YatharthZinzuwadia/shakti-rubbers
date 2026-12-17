@@ -93,6 +93,7 @@ const graphs = [org, ...jsonld]
 <link rel="stylesheet" href="/assets/motion/motion.css">
 <link rel="stylesheet" href="/assets/layout/layout.css">
 {moments.map((id) => <link rel="stylesheet" href={`/assets/moments/${id}/moment.css`}>)}
+<script is:inline>try{var m=localStorage.getItem('sr-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('calm')}catch(e){}</script>
 <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 {moments.length > 0 && <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>}
 {moments.length > 0 && <link rel="modulepreload" href="/assets/moments/moments.js">}
@@ -118,9 +119,11 @@ const graphs = [org, ...jsonld]
   import { initSmoothScroll } from '../scripts/smooth.js'
   import { initFx } from '../scripts/fx.js'
   import { initScrollFx } from '../scripts/scrollfx.js'
+  import { initMotionSwitch } from '../scripts/motion-switch.js'
   initSmoothScroll()
   initFx()
   initScrollFx()
+  initMotionSwitch()
 </script>
 <slot name="end" />
 </body>

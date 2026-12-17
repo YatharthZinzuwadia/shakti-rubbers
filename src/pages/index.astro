@@ -237,7 +237,7 @@ const jsonld = [{
     const $ = (q) => document.querySelector(q)
     let cur = 0, api = null
     // the family name decodes into place when the ring turns (a short scramble, left to right; plain under reduced motion)
-    const calm = matchMedia('(prefers-reduced-motion: reduce)')
+    const calm = { get matches() { return document.documentElement.classList.contains('calm') } }
     const glyphs = 'ABCDEFGHKMNRSTUVXZ0123456789'
     function scramble(el, text) {
       if (el.textContent === text) return
@@ -284,7 +284,7 @@ const jsonld = [{
       if (!dlg.open || dlg.classList.contains('is-closing')) return
       dlg.classList.add('is-closing')
       const done = () => { dlg.classList.remove('is-closing'); dlg.close() }
-      matchMedia('(prefers-reduced-motion: reduce)').matches ? done() : setTimeout(done, 300)
+      calm.matches ? done() : setTimeout(done, 300)
     }
     dlg.addEventListener('close', () => {
       window.__lenis && window.__lenis.start()
@@ -309,13 +309,13 @@ const jsonld = [{
       api = mountCarousel(frame, { poster, onFront: show, onTap: (i) => openDrawer(i, frame) })
       if (!api) return
       if (poster) window.__posterDataURL = api.dataURL()
-      else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pauseBtn.hidden = false
+      else if (!calm.matches) pauseBtn.hidden = false
     }).catch(() => { frame.dataset.productError = 'load' })
     const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600))
     if (document.readyState === 'complete') idle(start); else addEventListener('load', () => idle(start), { once: true })
     // the cutaway mounts when its section comes within a screen of view (not under reduced motion: the drawing stays)
     const inside = document.getElementById('inside')
-    if (inside && !matchMedia('(prefers-reduced-motion: reduce)').matches && !new URLSearchParams(location.search).has('poster')) {
+    if (inside && !calm.matches && !new URLSearchParams(location.search).has('poster')) {
       const io = new IntersectionObserver(([en]) => {
         if (!en.isIntersecting) return
         io.disconnect()

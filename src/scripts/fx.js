@@ -4,10 +4,12 @@
 //   over the 3D stage ([data-cursor])
 // - magnetic buttons ([data-magnetic]) that lean toward the pointer and spring back
 // - the elastic SHAKTI word ([data-elastic]): letters near the pointer widen and thicken, the rest give way
+import { isCalm } from './motion-pref.js'
+
 export function initFx() {
   navTheme()
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const calm = isCalm()
   if (!fine || calm) return
   cursor()
   magnetic()

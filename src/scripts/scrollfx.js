@@ -7,9 +7,11 @@
 // - the nav turns to frosted glass once the page moves, hides while you read down and returns when you scroll up
 // - buttons and nav words roll their label on hover (a second copy rolls up from below)
 // Reduced motion: no reveals, no parallax, no rolling; everything is simply there.
+import { isCalm } from './motion-pref.js'
+
 export function initScrollFx() {
   const root = document.documentElement
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('poster')
+  const calm = isCalm() || new URLSearchParams(location.search).has('poster')
   navGlass(root, calm)
   if (calm) return
   root.classList.add('sfx')
