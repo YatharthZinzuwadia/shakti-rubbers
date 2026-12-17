@@ -1,0 +1,347 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "cleanUrls": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self' mailto:"
+        }
+      ]
+    },
+    {
+      "source": "/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/brand/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/about-us",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/all-product",
+      "destination": "/products/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/industries-and-applications",
+      "destination": "/industries/",
+      "permanent": true
+    },
+    {
+      "source": "/industries-and-applications/chemical%2Cpetrochemical-and-fertilizer",
+      "destination": "/industries/chemical-petrochemical-fertilizer/",
+      "permanent": true
+    },
+    {
+      "source": "/industries-and-applications/valves-industries",
+      "destination": "/industries/valves/",
+      "permanent": true
+    },
+    {
+      "source": "/industries-and-applications/power-plants",
+      "destination": "/industries/power-plants/",
+      "permanent": true
+    },
+    {
+      "source": "/industries-and-applications/defence-and-aerospace",
+      "destination": "/industries/defence-aerospace/",
+      "permanent": true
+    },
+    {
+      "source": "/industries-and-applications/oil%2Cgas-and-minerals-industries",
+      "destination": "/industries/oil-gas-minerals/",
+      "permanent": true
+    },
+    {
+      "source": "/industries-and-applications/nuclear-and-thermal",
+      "destination": "/industries/nuclear-thermal/",
+      "permanent": true
+    },
+    {
+      "source": "/industries-and-applications/water-treatment-and-supply-cooling-tower",
+      "destination": "/industries/water-treatment-cooling-towers/",
+      "permanent": true
+    },
+    {
+      "source": "/industries-and-applications/food-and-beverage%2Cpharmaceuticals",
+      "destination": "/industries/food-beverage-pharma/",
+      "permanent": true
+    },
+    {
+      "source": "/product/expansion-joint-assembly",
+      "destination": "/products/expansion-joint-assembly/",
+      "permanent": true
+    },
+    {
+      "source": "/product/rubber-expansion-joints",
+      "destination": "/products/rubber-expansion-joints/",
+      "permanent": true
+    },
+    {
+      "source": "/product/single-arc-bellows",
+      "destination": "/products/single-arch-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/double-arc-bellows",
+      "destination": "/products/double-arch-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/multi-arc-bellows",
+      "destination": "/products/multi-arch-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/wide-arc-bellows",
+      "destination": "/products/wide-arch-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/nerrow-arc-bellows",
+      "destination": "/products/narrow-arch-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/filled-arc-bellows",
+      "destination": "/products/filled-arch-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/spool-bellows",
+      "destination": "/products/spool-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/over-lap-bellows",
+      "destination": "/products/overlap-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/flexible-joints%2C-moulding-bellows",
+      "destination": "/products/flexible-joints-moulded-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/clamped-bellows",
+      "destination": "/products/clamped-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/rectangular%2C-square-bellows",
+      "destination": "/products/rectangular-square-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/vibration-isolater",
+      "destination": "/products/vibration-isolator/",
+      "permanent": true
+    },
+    {
+      "source": "/product/concentric%2C-eccentric-bellows",
+      "destination": "/products/concentric-eccentric-bellows/",
+      "permanent": true
+    },
+    {
+      "source": "/product/butterfly-valve-sleeve",
+      "destination": "/products/butterfly-valve-sleeve/",
+      "permanent": true
+    },
+    {
+      "source": "/product/butterfly-valve-spares",
+      "destination": "/products/butterfly-valve-spares/",
+      "permanent": true
+    },
+    {
+      "source": "/product/knife-gate-valve-rubber-sleeve",
+      "destination": "/products/knife-gate-valve-rubber-sleeve/",
+      "permanent": true
+    },
+    {
+      "source": "/product/pinch-valve-muffs",
+      "destination": "/products/pinch-valve-sleeves/",
+      "permanent": true
+    },
+    {
+      "source": "/product/wafer-check-valve-spares",
+      "destination": "/products/wafer-check-valve-spares/",
+      "permanent": true
+    },
+    {
+      "source": "/product/rubber-diaphragms",
+      "destination": "/products/rubber-diaphragms/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ptfe-diaphragms",
+      "destination": "/products/ptfe-diaphragms/",
+      "permanent": true
+    },
+    {
+      "source": "/product/elastomeric-diaphragms",
+      "destination": "/products/elastomeric-diaphragms/",
+      "permanent": true
+    },
+    {
+      "source": "/product/metal-incerted-diaphragms",
+      "destination": "/products/metal-inserted-diaphragms/",
+      "permanent": true
+    },
+    {
+      "source": "/product/music-note-seal",
+      "destination": "/products/music-note-seal/",
+      "permanent": true
+    },
+    {
+      "source": "/product/rubber-gaskets",
+      "destination": "/products/rubber-gaskets/",
+      "permanent": true
+    },
+    {
+      "source": "/product/air-inflatable-seal",
+      "destination": "/products/air-inflatable-seal/",
+      "permanent": true
+    },
+    {
+      "source": "/product/bladder-and-balloon",
+      "destination": "/products/bladder-and-balloon/",
+      "permanent": true
+    },
+    {
+      "source": "/product/o-rings",
+      "destination": "/products/o-rings/",
+      "permanent": true
+    },
+    {
+      "source": "/product/packing",
+      "destination": "/products/packing/",
+      "permanent": true
+    },
+    {
+      "source": "/product/ptfe-spares",
+      "destination": "/products/ptfe-spares/",
+      "permanent": true
+    },
+    {
+      "source": "/product/rubber-lined-cutless-bearings",
+      "destination": "/products/rubber-lined-cutless-bearings/",
+      "permanent": true
+    },
+    {
+      "source": "/product/trunnion-bush-bearing",
+      "destination": "/products/trunnion-bush-bearing/",
+      "permanent": true
+    },
+    {
+      "source": "/product/bush",
+      "destination": "/products/bush/",
+      "permanent": true
+    },
+    {
+      "source": "/product/impellers",
+      "destination": "/products/impellers/",
+      "permanent": true
+    },
+    {
+      "source": "/product/replaceable-casing-liner",
+      "destination": "/products/replaceable-casing-liner/",
+      "permanent": true
+    },
+    {
+      "source": "/product/rubber-sheets",
+      "destination": "/products/rubber-sheets/",
+      "permanent": true
+    },
+    {
+      "source": "/product/rubber-mets",
+      "destination": "/products/rubber-mats/",
+      "permanent": true
+    },
+    {
+      "source": "/product/anti-vibration-rubber-pad",
+      "destination": "/products/anti-vibration-rubber-pad/",
+      "permanent": true
+    },
+    {
+      "source": "/product/hose-pipes",
+      "destination": "/products/hose-pipes/",
+      "permanent": true
+    },
+    {
+      "source": "/assets/certificate/ISO_CERT.pdf",
+      "destination": "/quality/",
+      "permanent": true
+    }
+  ]
+}

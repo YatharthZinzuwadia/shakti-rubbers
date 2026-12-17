@@ -1,0 +1,25 @@
+---
+// A client photograph as one <img> with a WebP srcset (no <picture> wrapper, so the design kit's `> img`
+// selectors keep working), never wider than the file itself. Every photograph carries data-source="client"
+// (all photographs here are the client's own, from the old site or the Google Business Profile) and
+// data-subject (what it shows), which the design checks read.
+import { Image } from 'astro:assets'
+import { image, widthsFor } from '../lib/images.js'
+
+const { name, alt, subject, sizes = '100vw', loading = 'lazy', fetchpriority, class: cls, imgClass, widths } = Astro.props
+const meta = image(name)
+---
+<Image
+  src={meta}
+  alt={alt}
+  widths={widthsFor(meta, widths)}
+  sizes={sizes}
+  format="webp"
+  quality={78}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+  class={[imgClass, cls].filter(Boolean).join(' ') || undefined}
+  data-source="client"
+  data-subject={subject || alt}
+/>

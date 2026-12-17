@@ -1,0 +1,48 @@
+---
+// The fixed header (dealt: nav-cards). One word, Products, opens a full-width panel of the six families:
+// a link column with all six and three picture cards; the rest are plain words. The main action is the one button.
+import { site, nav } from '../data/site.js'
+import { families, inFamily } from '../data/products.js'
+import Photo from './Photo.astro'
+
+const { current } = Astro.props
+const cards = ['expansion-joints', 'valve-parts', 'bearings'].map((id) => families.find((f) => f.id === id))
+const cardPhoto = { 'expansion-joints': 'single-arc-bellows', 'valve-parts': 'butterfly-valve-spares', bearings: 'cutless-bearing-2' }
+---
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="/" aria-label="Shakti Rubbers, home"><img src="/brand/logo-row.svg" alt="Shakti Rubbers" width="212" height="32"></a>
+    <nav class="nav__links" aria-label="Main">
+      {nav.map((item) => item.menu ? (
+        <div class="nav__item">
+          <a class="nav__link" href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label} <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="nav__menu">
+            <div class="wrap grid">
+              <div class="menu-col span-3">
+                <p class="t-label">All {families.reduce((n, f) => n + inFamily(f.id).length, 0)} products</p>
+                {families.map((f) => <a href={`/products/#${f.id}`}>{f.name}<span>{inFamily(f.id).length} products</span></a>)}
+              </div>
+              {cards.map((f) => (
+                <a class="menu-card span-3" href={`/products/#${f.id}`}>
+                  <div class="panel panel--shot"><Photo name={cardPhoto[f.id]} alt="" subject={f.name} sizes="300px" widths={[400]} imgClass="frame__img" /></div>
+                  <span class="t-card">{f.name}</span>
+                  <span class="t-small muted">{f.short}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div class="nav__item"><a class="nav__link" href={item.href} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a></div>
+      ))}
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>
+      <a class="btn btn--primary" href={site.action.href}>{site.action.label}</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>

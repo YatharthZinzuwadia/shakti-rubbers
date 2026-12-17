@@ -1,0 +1,27 @@
+{
+  "name": "shakti-rubbers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website for Shakti Rubbers, Ahmedabad: rubber expansion joints, bellows, valve sleeves, diaphragms and moulded rubber parts since 1982.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.2",
+    "lenis": "1.3.31",
+    "sharp": "0.35.6",
+    "three": "0.187.0"
+  },
+  "overrides": {
+    "css-what": "8.1.0",
+    "css-select": "7.0.0"
+  }
+}

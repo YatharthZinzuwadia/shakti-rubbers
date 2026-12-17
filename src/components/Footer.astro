@@ -1,0 +1,60 @@
+---
+// The last screen (dealt: close-photo + footer-dark): the main action beside a works photograph, then the
+// directory on the dark ground. `photo` lets a page pick a close photograph it has not used above.
+import { site, addressLine } from '../data/site.js'
+import { families } from '../data/products.js'
+import { industries } from '../data/industries.js'
+import Photo from './Photo.astro'
+
+const { photo = 'G9', photoAlt = 'Two finished rubber expansion joints with orange Shakti Rubbers labels on the works floor', line = 'Send the size, media, pressure and temperature. We reply with a price and a delivery date.' } = Astro.props
+const year = new Date().getFullYear()
+---
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">{site.action.label}</h2><p class="t-lead">{line}</p></div>
+        <a class="btn btn--primary" href={site.action.href}>{site.action.label}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><Photo name={photo} alt={photoAlt} sizes="(min-width: 1440px) 1280px, 92vw" /></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo footer__brand" href="/" aria-label="Shakti Rubbers, home"><img src="/brand/logo-row-light.svg" alt="Shakti Rubbers" width="318" height="48" loading="lazy"></a>
+          <p class="footer__lede">Rubber expansion joints and moulded rubber parts, made in Naroda, Ahmedabad, since 1982.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Products</h3>
+          <ul>{families.slice(0, 5).map((f) => <li><a href={`/products/#${f.id}`}>{f.name.split(',')[0].replace(' and bellows', '')}</a></li>)}<li><a href="/products/">All products</a></li></ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Industries</h3>
+          <ul>{industries.slice(0, 5).map((i) => <li><a href={`/industries/${i.slug}/`}>{i.name.split(',')[0].replace(' and aerospace', '')}</a></li>)}<li><a href="/industries/">All industries</a></li></ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Company</h3>
+          <ul><li><a href="/about/">About</a></li><li><a href="/quality/">Quality</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Works</h3>
+          <ul>
+            <li><a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a></li>
+            <li><a href={`tel:${site.phones[1].tel}`}>{site.phones[1].display}</a></li>
+            <li><a href={`mailto:${site.emails[0].address}`}>{site.emails[0].address}</a></li>
+            <li><a href="/contact/#visit">Naroda, Ahmedabad</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; {year} Shakti Rubbers &nbsp; <a href="/privacy/">Privacy</a></span>
+        <span class="t-small">{addressLine}</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--secondary" href={`tel:${site.phones[0].tel}`}>Call the works</a>
+  <a class="btn btn--primary" href={site.action.href}>{site.action.label}</a>
+</nav>

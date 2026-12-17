@@ -1,0 +1,21 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "archivo",
+  "fraunces",
+  "bricolage"
+ ],
+ "moments": [
+  {
+   "id": "photo-chapters",
+   "at": "2026-12-17T03:06:01.898Z",
+   "seed": "cfb0c9ba"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-12-17T03:06:01.898Z",
+   "seed": "cfb0c9ba"
+  }
+ ]
+}

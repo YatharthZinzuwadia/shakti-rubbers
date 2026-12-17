@@ -1,0 +1,202 @@
+---
+// Home. Plan (screens at 1440x900):
+// 1 hero      product stage: the expansion joint assembly in 3D (object, the brief asks for 3D and mouse effects)
+// 2 products  six families, picture tiles with their product links (2 screens, object/parts: a new picture each)
+// 3 build     "built like a truck tyre": the four layers beside a half-section drawing (diagram, the one still drawing)
+// 4 making    photo-chapters moment, 3 screens: on the mandrel, vulcanised, pressure tested (world: the works' own photos)
+// 5 trades    the brand band: eight industries and the clients the old site names, beside a works photograph (world)
+// 6 numbers   the measured ranges as a spec sheet beside the test rig (use)
+// 7 works     word-highlight moment: one statement about how the works runs (type)
+// 8 close     close-photo with the main action, footer-dark
+import { getImage } from 'astro:assets'
+import Base from '../layouts/Base.astro'
+import Photo from '../components/Photo.astro'
+import JointSection from '../components/drawings/JointSection.astro'
+import { site } from '../data/site.js'
+import { families, inFamily } from '../data/products.js'
+import { industries } from '../data/industries.js'
+import posterWide from '../assets/hero/joint-poster.png'
+import posterTall from '../assets/hero/joint-poster-phone.png'
+
+// the hero's poster stills, rendered from the same three.js scene (scripts/make-poster.cjs): wide for the
+// desktop stage, three-quarter for a phone's taller stage
+const wide = await getImage({ src: posterWide, widths: [1280, 1920, 2560], format: 'webp', quality: 82 })
+const tall = await getImage({ src: posterTall, widths: [390, 684], format: 'webp', quality: 82 })
+
+const familyPhoto = {
+  'expansion-joints': 'rubber-expansion-joints', 'valve-parts': 'butterfly-valve-sleeve', diaphragms: 'rubber-diaphragms-2',
+  seals: 'music-note-seal-2', bearings: 'cutless-bearing-1', sheets: 'hose-pipes',
+}
+const numbers = [
+  ['Expansion joints', '25 to 2000 NB'],
+  ['Wide arch pressure', 'Up to 16 kg/cm\u00b2 and vacuum'],
+  ['Cutless bearing bond', '235 PSI (16.5 kg/cm\u00b2)'],
+  ['O-ring hardness', '30 to 90 Shore A'],
+  ['Diaphragms', '5 to 1000 mm'],
+  ['Pinch valve sleeves', '15 to 300 mm'],
+  ['Cutless bearing shells', '25 to 500 mm'],
+  ['PTFE parts', '\u2212200 \u00b0C to +250 \u00b0C'],
+]
+const title = 'Shakti Rubbers: rubber expansion joints and moulded parts, Ahmedabad'
+const description = 'Rubber expansion joints from 25 to 2000 NB, valve sleeves, diaphragms, seals and rubber-to-metal parts, made in Naroda, Ahmedabad since 1982. ISO 9001:2015.'
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#site`, url: `${site.url}/`, name: 'Shakti Rubbers', publisher: { '@id': `${site.url}/#org` },
+}]
+---
+<Base title={title} description={description} moments={['photo-chapters', 'word-highlight']} jsonld={jsonld}>
+  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text hero__in">
+      <div class="hero__head">
+        <div>
+          <h1 id="hero-h">Rubber expansion joints from Ahmedabad</h1>
+          <p class="hero__lead">Joints from 25 to 2000 NB, valve sleeves, diaphragms, seals and rubber-to-metal parts, moulded in our own works in Naroda since 1982.</p>
+        </div>
+        <div class="btn-row"><a class="btn btn--primary" href={site.action.href}>{site.action.label}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/products/">See all products</a></div>
+      </div>
+      <div class="hero__stage">
+        <div class="frame p3d" id="joint" data-product="expansion-joint-assembly" data-product-place="stage" data-product-view="side" data-product-mode="live" data-product-state="poster" role="img" aria-label="A Shakti Rubbers expansion joint assembly: two double arch rubber joints with split backing flanges, a centre spool, end flanges, bolts and four tie rods">
+          <picture>
+            <source media="(max-width: 639px)" srcset={tall.srcSet.attribute} sizes="92vw" type="image/webp">
+            <img class="p3d__poster" src={wide.src} srcset={wide.srcSet.attribute} sizes="(min-width: 1440px) 1280px, 92vw" width={posterWide.width} height={posterWide.height} alt="" loading="eager" decoding="async" fetchpriority="high" data-source="shoot" data-subject="expansion joint assembly">
+          </picture>
+        </div>
+        <button class="loop-pause p3d__pause" type="button" aria-label="Pause the turning joint" aria-pressed="false" hidden></button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="products" aria-labelledby="products-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head section-head--row">
+          <div><h2 id="products-h">Six product families. <span class="muted">Forty products, standard or made to your drawing.</span></h2></div>
+          <a class="link" href="/products/">See every product</a>
+        </div>
+        <div class="grid">
+          {families.slice(0, 3).map((f) => (
+            <article class="tile tile--product tile--family span-4">
+              <a class="tile__media" href={`/products/#${f.id}`} tabindex="-1" aria-hidden="true"><Photo name={familyPhoto[f.id]} alt="" subject={f.name} sizes="(min-width: 1440px) 410px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw" widths={[480, 800]} /></a>
+              <div class="tile__head"><h3><a href={`/products/#${f.id}`}>{f.name}</a></h3><span class="tile__code">{inFamily(f.id).length} products</span></div>
+              <ul class="tile__links">{inFamily(f.id).slice(0, 3).map((p) => <li><a href={`/products/${p.slug}/`}>{p.name}</a></li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+      <div class="group">
+      <div class="grid">
+        {families.slice(3).map((f) => (
+          <article class="tile tile--product tile--family span-4">
+            <a class="tile__media" href={`/products/#${f.id}`} tabindex="-1" aria-hidden="true"><Photo name={familyPhoto[f.id]} alt="" subject={f.name} sizes="(min-width: 1440px) 410px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw" widths={[480, 800]} /></a>
+            <div class="tile__head"><h3><a href={`/products/#${f.id}`}>{f.name}</a></h3><span class="tile__code">{inFamily(f.id).length} products</span></div>
+            <ul class="tile__links">{inFamily(f.id).slice(0, 3).map((p) => <li><a href={`/products/${p.slug}/`}>{p.name}</a></li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <div class="compounds">
+        <h3 class="t-label">Compounds we mix in-house</h3>
+        <ul class="chips">{site.materials.map((m) => <li>{m.name}</li>)}</ul>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="build" aria-labelledby="build-h">
+    <div class="wrap grid">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="build-h">Built like a heavy-duty truck tyre</h2>
+          <p>Every rubber expansion joint has four layers, each with one job. They are vulcanised into a single piece that takes movement, noise and vibration.</p>
+        </div>
+        <ol class="layers">
+          <li><h3>Tube</h3><p>A leak-proof elastomer liner that carries the media.</p></li>
+          <li><h3>Body</h3><p>Plies of synthetic fabric and rubber, with steel wire rings.</p></li>
+          <li><h3>Cover</h3><p>Neoprene as standard, against weather and wear.</p></li>
+          <li><h3>Rubber flanges</h3><p>Seal straight onto the companion flanges, with no gasket.</p></li>
+        </ol>
+      </div>
+      <div class="span-6 start-7 build__figure">
+        <JointSection />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="making" data-moment="photo-chapters" aria-labelledby="making-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head"><h2 id="making-h">How a joint is made</h2><p>Three steps from the mandrel to the test rig, all inside our works in Naroda.</p></div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><Photo name="G4" alt="A large expansion joint body wrapped in white fabric on a steel mandrel" subject="joint body on the mandrel" sizes="(min-width: 1440px) 1280px, 92vw" /></figure>
+          <h3>Built up on the mandrel</h3>
+          <p>The tube, plies of synthetic fabric, steel wire rings and the cover are laid up by hand on a steel mandrel.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><Photo name="G2" alt="A two-metre rubber joint wrapped tight in curing tape on the works floor" subject="wrapped joint before curing" sizes="(min-width: 1440px) 1280px, 92vw" /></figure>
+          <h3>Wrapped and vulcanised</h3>
+          <p>The body is wrapped tight and cured, so tube, plies and cover bond into one piece of rubber.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><Photo name="G6" alt="A pressure gauge on top of a rubber joint clamped in the hydraulic test rig" subject="joint under hydro test" sizes="(min-width: 1440px) 1280px, 92vw" /></figure>
+          <h3>Pressure tested</h3>
+          <p>Joints are filled with water and tested on our own rig, with a gauge on the line, before they are dispatched.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ground-brand" id="industries" aria-labelledby="industries-h">
+    <div class="wrap grid">
+      <div class="span-6 stack-6">
+        <div class="section-head">
+          <h2 id="industries-h">Eight industries we supply</h2>
+          <p>Clients include Adani Power, Shell Energy India, Hindalco Industries, Electrotherm India and GSFC.</p>
+        </div>
+        <ul class="trade-list">
+          {industries.map((i) => (
+            <li><a href={`/industries/${i.slug}/`}><span class="trade-list__name">{i.name}</span><span class="trade-list__line">{i.short}</span><span class="trade-list__go" aria-hidden="true">&rarr;</span></a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="span-5 start-8 frame frame--photo trades__photo">
+        <Photo name="G1" alt="A worker in a yellow hard hat beside two finished expansion joints taller than him" subject="finished joints with a worker for scale" sizes="(min-width: 1440px) 520px, (min-width: 1024px) 38vw, 92vw" imgClass="frame__img" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="numbers" aria-labelledby="numbers-h">
+    <div class="wrap grid">
+      <div class="span-5 stack-6">
+        <div class="section-head">
+          <h2 id="numbers-h">The numbers we work to</h2>
+          <p>Ranges from our product sheets. Most parts are made to drawing, so ask about sizes outside them.</p>
+        </div>
+        <ul class="rows rows--spec">
+          {numbers.map(([k, v]) => <li><span class="rows__name">{k}</span><span class="rows__value">{v}</span></li>)}
+        </ul>
+      </div>
+      <div class="span-6 start-7 frame frame--photo numbers__photo">
+        <Photo name="G8" alt="A multi arch rubber joint standing in the hydraulic test rig between steel plates and tie rods" subject="multi arch joint in the test rig" sizes="(min-width: 1440px) 628px, (min-width: 1024px) 46vw, 92vw" imgClass="frame__img" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="works" data-moment="word-highlight" aria-label="The works">
+    <div class="wrap">
+      <p class="t-label">The works</p>
+      <p class="mo-wh__text">We mix our own rubber compounds, make our own moulds and build each joint <strong>by hand</strong> on the mandrel, in Naroda, Ahmedabad, as we have since 1982.</p>
+    </div>
+  </section>
+
+  <script>
+    // Load the 3D joint once the page is idle: the poster carries the first paint, the canvas fades in over it.
+    const frame = document.getElementById('joint')
+    const start = () => import('../scripts/joint3d.js').then(({ mountJoint }) => {
+      const poster = new URLSearchParams(location.search).has('poster')
+      const api = mountJoint(frame, { poster })
+      if (poster && api) window.__posterDataURL = api.dataURL()
+    }).catch(() => { frame.dataset.productError = 'load' })
+    if (frame) {
+      const go = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 600))
+      if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true })
+    }
+  </script>
+</Base>

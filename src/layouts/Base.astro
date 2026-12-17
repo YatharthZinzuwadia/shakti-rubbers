@@ -1,0 +1,116 @@
+---
+// Every page's frame: the head (meta, share tags, JSON-LD, the design kit's stylesheets in the kit's order, the
+// palette after them), the fixed nav, the page, the close and footer, and the kit's scripts at the end.
+// Plan line 1: kind product (site-kind other, page type product).
+// Plan line 2, the deal: hero product (3D assembly on the stage), nav-cards, footer-dark, close-photo, rhythm
+// brand-band, buttons block, mark: the client's own logo; palette from the client's colours (logo navy, label
+// orange) through start.mjs brand; type Archivo; moments photo-chapters and word-highlight on the home page.
+import '../styles/fonts.css'
+import '../styles/site.css'
+import Nav from '../components/Nav.astro'
+import Footer from '../components/Footer.astro'
+import { site, addressLine } from '../data/site.js'
+
+const {
+  title,
+  description,
+  current,
+  image = '/share.jpg',
+  moments = [],
+  jsonld = [],
+  noindex = false,
+  footer = {},
+  pageType = 'product',
+} = Astro.props
+
+const canonical = new URL(Astro.url.pathname, site.url).href
+const ogImage = new URL(image, site.url).href
+
+// The company, once, on every page: search engines read it as the site's publisher.
+const org = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'LocalBusiness'],
+  '@id': `${site.url}/#org`,
+  name: site.name,
+  url: `${site.url}/`,
+  logo: `${site.url}/brand/logo-stacked.svg`,
+  image: `${site.url}/share.jpg`,
+  foundingDate: String(site.founded),
+  description: 'Manufacturer of rubber expansion joints, bellows, valve sleeves, diaphragms, seals and rubber-to-metal moulded parts in Ahmedabad, India.',
+  telephone: site.phones[0].tel,
+  email: site.emails[0].address,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${site.address.street}, ${site.address.landmark}`,
+    addressLocality: site.address.city,
+    postalCode: site.address.postcode,
+    addressRegion: site.address.region,
+    addressCountry: site.address.countryCode,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.address.geo.lat, longitude: site.address.geo.lng },
+  areaServed: 'IN',
+  hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: 'ISO 9001:2015' },
+}
+const graphs = [org, ...jsonld]
+---
+<!doctype html>
+<html lang="en" data-type={pageType} data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shakti Rubbers">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#f3f1ec">
+<meta name="format-detection" content="telephone=no">
+<meta name="site-kind" content="other">
+<meta name="page-type" content={pageType}>
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+{moments.map((id) => <link rel="stylesheet" href={`/assets/moments/${id}/moment.css`}>)}
+<script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+{moments.length > 0 && <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>}
+{moments.length > 0 && <link rel="modulepreload" href="/assets/moments/moments.js">}
+{moments.length > 0 && <link rel="modulepreload" href="/assets/moments/lib.js">}
+{moments.map((id) => <link rel="modulepreload" href={`/assets/moments/${id}/moment.js`}>)}
+<slot name="head" />
+<script type="application/ld+json" set:html={JSON.stringify(graphs.length === 1 ? graphs[0] : { '@context': 'https://schema.org', '@graph': graphs.map(({ ['@context']: _c, ...g }) => g) })} />
+</head>
+<body>
+<!-- kind: product (site-kind other). deal: hero product, nav nav-cards, close close-photo, footer footer-dark,
+     rhythm brand-band, buttons block, mark the client's logo. moments: photo-chapters and word-highlight (home). -->
+<Nav current={current} />
+<main id="top">
+  <slot />
+</main>
+<Footer {...footer} />
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+<script>
+  // Smooth wheel scrolling on desktop only (Lenis): native touch scrolling, anchors and keyboard keep working,
+  // and nothing runs under reduced motion. The page is never held or steered.
+  import { initSmoothScroll } from '../scripts/smooth.js'
+  initSmoothScroll()
+</script>
+<slot name="end" />
+</body>
+</html>
