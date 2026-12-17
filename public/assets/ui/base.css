@@ -261,7 +261,7 @@ button:is(.ui-pause, .loop-pause) svg { display: block; width: 14px; height: 14p
 button:is(.ui-pause, .loop-pause).is-paused svg, button.loop-pause[aria-pressed="true"] svg { margin-left: 1px; }
 @media (forced-colors: active) { button.ui-pause.ui-pause, button.loop-pause { border-color: ButtonText; } }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (scripting: none) {
   :where(.ui) *, :where(.ui) *::before, :where(.ui) *::after { transition-duration: 0ms !important; animation: none !important; }
   button.ui-pause.ui-pause, button.loop-pause { display: none; }
 }

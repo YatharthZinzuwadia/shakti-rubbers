@@ -510,7 +510,7 @@ html[data-lowchroma] .bg-stage { --st-src: oklch(from var(--ground-accent) l c h
 .bg-liquid > .loop-pause { right: max(var(--pad), calc((100% - var(--container)) / 2)); bottom: 16px; }
 
 /* ---------------------------------------------------------------- motion and print */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (scripting: none) {
   .bg-liquid::before, .bg-liquid::after { animation: none; }
 }
 @media print { .bg-liquid::before, .bg-liquid::after { display: none; } }

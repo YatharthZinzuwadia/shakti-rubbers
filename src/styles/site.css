@@ -125,7 +125,7 @@ html.lenis, html.lenis body { height: auto; }
 ::view-transition-new(root) { animation: 320ms var(--sr-ease) both sr-fade-in; }
 @keyframes sr-fade-out { to { opacity: 0; } }
 @keyframes sr-fade-in { from { opacity: 0; transform: translateY(8px); } }
-@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+html.calm::view-transition-old(root), html.calm::view-transition-new(root) { animation: none; }
 
 /* ---------------------------------------------------------------- small helpers */
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

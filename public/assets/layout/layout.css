@@ -538,7 +538,7 @@ h1.ly-locked { white-space: nowrap; text-wrap: nowrap; }
 
 /* ---------------------------------------------------------------- no entrance
    the hero is set on its first frame on every kind: no entrance fade, rise or opening (MO-62) */
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (scripting: none) {
   .ly-live::before { animation: none; }
   .ly-word > span, .ly-collage__set, .ly-collage.is-cycling > .ly-collage__set, .ly-letters .ly-l { transition: none; }
 }

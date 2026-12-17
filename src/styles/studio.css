@@ -284,16 +284,9 @@ html.sfx .rv > img { will-change: translate, scale; }
 .drawer__panel { background: rgb(11 14 19 / 0.78); -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3); }
 
 
-/* the Motion switch (footer) and the note for reduced-motion visitors */
+/* the Motion switch (footer): motion is on by default; this turns it off for this browser */
 .motion-switch { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; min-height: 32px; color: var(--muted); cursor: pointer; font: inherit; }
 .motion-switch b { font-weight: 500; color: var(--ink); }
-.motion-note { position: fixed; z-index: 70; left: 50%; translate: -50% 0; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; max-width: min(420px, calc(100vw - 32px));
-  padding: 10px 10px 10px 16px; border-radius: 14px; background: rgb(11 14 19 / 0.82); color: #eeebe4; font-size: 14px; box-shadow: 0 18px 40px -20px rgb(0 0 0 / 0.5);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.motion-note button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; min-height: 36px; }
-.motion-note__on { color: var(--signal) !important; font-weight: 500 !important; text-decoration: underline; text-underline-offset: 3px; }
-.motion-note__x { width: 36px; font-size: 20px !important; opacity: 0.7; }
-@media (max-width: 1023px) { .motion-note { bottom: calc(84px + env(safe-area-inset-bottom)); } }
 
 /* ---------------------------------------------------------------- products: the sideways gallery (hscroll.js) */
 /* the kit fixes every section to whole screens; this one is as tall as its sideways travel */

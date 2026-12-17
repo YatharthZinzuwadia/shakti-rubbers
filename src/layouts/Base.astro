@@ -93,7 +93,7 @@ const graphs = [org, ...jsonld]
 <link rel="stylesheet" href="/assets/motion/motion.css">
 <link rel="stylesheet" href="/assets/layout/layout.css">
 {moments.map((id) => <link rel="stylesheet" href={`/assets/moments/${id}/moment.css`}>)}
-<script is:inline>try{var m=localStorage.getItem('sr-motion');if(m==='off'||(m!=='on'&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('calm')}catch(e){}</script>
+<script is:inline>(function(){var off=false;try{off=localStorage.getItem('sr-motion')==='off'}catch(e){}if(off)document.documentElement.classList.add('calm');var mm=window.matchMedia.bind(window);window.matchMedia=function(q){if(/prefers-reduced-motion/.test(q)){var v=/reduce/.test(q)?off:!off;return{matches:v,media:q,onchange:null,addEventListener:function(){},removeEventListener:function(){},addListener:function(){},removeListener:function(){},dispatchEvent:function(){return false}}}return mm(q)}})()</script>
 <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 {moments.length > 0 && <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>}
 {moments.length > 0 && <link rel="modulepreload" href="/assets/moments/moments.js">}

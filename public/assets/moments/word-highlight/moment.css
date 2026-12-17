@@ -5,4 +5,4 @@
 .mo-wh .mo-w.is-on { color: var(--ink); }
 .mo-wh strong { font-weight: inherit; }
 .mo-wh strong .mo-w.is-on { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .mo-wh .mo-w { color: var(--ink); transition: none; } .mo-wh strong .mo-w { color: var(--accent); } }
+@media (prefers-reduced-motion: reduce) and (scripting: none) { .mo-wh .mo-w { color: var(--ink); transition: none; } .mo-wh strong .mo-w { color: var(--accent); } }

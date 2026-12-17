@@ -630,7 +630,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 }
 .loop-pause::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 .loop-pause svg { width: 14px; height: 14px; fill: currentColor; }
-@media (prefers-reduced-motion: reduce) { .loop-pause { display: none; } }
+@media (prefers-reduced-motion: reduce) and (scripting: none) { .loop-pause { display: none; } }
 
 /* ---------------------------------------------------------------- navigation */
 /* The header: fixed, opaque, one hairline under it, the same at every depth (no blur, no shadow, no
@@ -1285,7 +1285,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
   .actionbar:not([data-bar="shown"], [data-bar="always"]) { transform: translateY(100%); visibility: hidden; }
   :root:not(:has(> body > nav.actionbar[data-bar="always"])) main > :is(.hero, .section--hero) { --bar: 0px; }
 }
-@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 639px) and (prefers-reduced-motion: reduce) and (scripting: none) {
   .actionbar, .actionbar[data-bar="hidden"] { transition: none; }
 }
 
@@ -1306,7 +1306,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 /* the hero's words are set on the first frame: no entrance (.enter stays a no-op for old markup) */
 .enter { animation: none; }
 @keyframes fade { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) and (scripting: none) {
   /* a card loop of motion.css ([data-m-loop]) holds its own finished frame */
   :not([data-m-loop], [data-m-loop] *), ::before, ::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important;
                            transition-duration: .001ms !important; scroll-behavior: auto !important; }
