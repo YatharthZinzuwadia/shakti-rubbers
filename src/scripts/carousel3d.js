@@ -265,8 +265,8 @@ export function mountCarousel(frame, { onFront, onTick, onTap, poster = false } 
   // ---------------------------------------------------------------- the build (a change of family)
   // phase 0-0.22: the old piece fades and the swarm appears on its surface; 0.22-0.82: the swarm streams to the
   // new piece's surface, bottom points first (built up in layers) with a swirl; 0.7-1: the new piece fades in
-  // and the swarm fades out. Duration 1.9 s (2.6 s for the first build out of a scattered cloud).
-  const B = { t: 1, dur: 1.9, a: -1, b: 0 }
+  // and the swarm fades out. Duration 1.3 s (1.8 s for the first build out of a scattered cloud).
+  const B = { t: 1, dur: 1.3, a: -1, b: 0 }
   let cur = 0
   function build(next, first = false) {
     next = ((next % ORDER.length) + ORDER.length) % ORDER.length
@@ -284,7 +284,7 @@ export function mountCarousel(frame, { onFront, onTick, onTap, poster = false } 
       to.set(dst.subarray(j * 3, j * 3 + 3), j * 3)
       delay[j] = 0.55 * (dst[j * 3 + 1] - minY) / (maxY - minY || 1) + 0.12 * seed[j] // bottom layers first
     }
-    B.a = a; B.b = cur; B.t = 0; B.dur = first ? 2.6 : 1.9
+    B.a = a; B.b = cur; B.t = 0; B.dur = first ? 1.8 : 1.3
     want()
   }
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2)
