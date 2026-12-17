@@ -51,14 +51,22 @@ html.nav-dark .nav:has(.nav__item:hover, .nav__item:focus-within), html.nav-dark
 .studio__head h1 { font-size: clamp(38px, 2.6vw + 20px, 66px); line-height: 1; font-weight: 500; letter-spacing: -0.03em; text-wrap: balance; }
 .studio__head .hero__lead { margin: 0; color: var(--muted); max-width: 52ch; }
 .studio__head .btn-row { margin-top: var(--s-2); }
-.studio__hud { grid-row: 3; grid-column: 2; align-self: end; justify-self: end; width: min(100%, 280px); display: grid; }
-.studio__hud > p { display: grid; grid-template-columns: minmax(0, 1fr) auto 4ch; gap: 12px; margin: 0; padding-block: 7px; border-top: 1px solid var(--line); color: var(--muted); }
-.studio__hud b { color: var(--ink); font-weight: 500; text-align: right; }
-.studio__hud i { font-style: normal; }
-.studio__hud > .studio__hint { display: block; border-top: 1px solid var(--line); padding-top: 10px; color: var(--signal); }
+/* the catalogue: which family is in front, step buttons, the drawer button (sits where the joint's readouts were) */
+.cat { grid-row: 3; grid-column: 2; align-self: end; justify-self: end; width: min(100%, 360px); display: grid; gap: 14px; position: relative; z-index: 1; }
+.cat__count { margin: 0; display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums slashed-zero; }
+.cat__count b { color: var(--signal); font-weight: 500; }
+.cat__name { margin: 0; display: grid; gap: 4px; font: 500 clamp(20px, 1vw + 12px, 26px)/1.15 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; min-height: 2.3em; }
+.cat__sub { font-size: 13px; color: var(--muted); letter-spacing: 0; }
+.cat__btns { display: flex; gap: 8px; }
+.cat__step { inline-size: 48px; block-size: 48px; flex: none; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: transform 160ms var(--sr-ease), border-color 200ms ease, background-color 200ms ease; }
+.cat__step svg { inline-size: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cat__step:active { transform: scale(0.94); }
+@media (hover: hover) and (pointer: fine) { .cat__step:hover { border-color: var(--signal); background: color-mix(in oklab, var(--signal) 14%, transparent); } }
+.cat__open { flex: 1 1 auto; }
+.studio .p3d { cursor: grab; touch-action: pan-y; }
+.studio .p3d.is-dragging { cursor: grabbing; }
+.studio .p3d:focus-visible { outline: 2px solid var(--signal); outline-offset: -8px; border-radius: 12px; }
 .studio .p3d__pause { grid-row: 1; grid-column: 2; justify-self: end; align-self: start; margin-top: 52px; position: relative; }
-@media (hover: none), (pointer: coarse) { .studio__hint .fine { display: none; } }
-@media (hover: hover) and (pointer: fine) { .studio__hint .touch { display: none; } }
 
 /* the word behind the joint: the brand name set enormous and wide, a shade off the ground; its letters stretch
    toward the pointer like rubber (fx.js), and settle back */
@@ -76,7 +84,12 @@ html.m-enter:not([data-motion="off"]) .studio__word > span { animation: word-ris
 
 @media (max-width: 1023px) {
   .studio__head { grid-column: 1 / -1; }
-  .studio__hud { display: none; }
+  .cat { grid-row: 2; grid-column: 1 / -1; justify-self: stretch; width: auto; margin-bottom: 20px; }
+  .cat { gap: 8px; }
+  .cat__count .cat__hint { display: none; }
+  .cat__count { border: 0; padding: 0; }
+  .cat__name { min-height: 0; font-size: 18px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .cat__open { flex: 0 1 auto; margin-left: auto; }
 }
 @media (max-width: 639px) {
   .hero.studio > .wrap.studio__grid { grid-template-rows: auto minmax(300px, 1fr) auto; padding-bottom: 24px; }
@@ -172,5 +185,47 @@ html.has-cursor [data-cursor] { cursor: none; }
 @media (min-width: 1024px) {
   .studio__stage { grid-row: 1 / -1; grid-column: 1 / -1; }
   .studio__stage .p3d { inset: 13% 0 13% 36%; }
-  .studio__meta, .studio__head, .studio__hud { position: relative; z-index: 1; }
+  .studio__meta, .studio__head { position: relative; z-index: 1; }
 }
+
+/* ---------------------------------------------------------------- family drawer (right side, native modal)
+   backdrop fades 200ms; the panel slides on the iOS drawer curve in 420ms; its photo unclips and its rows follow
+   30-50ms apart from 80ms in; it leaves in 300ms (about 70%) with no stagger */
+.drawer { --d-ease: cubic-bezier(.32,.72,0,1); position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0; border: 0; max-width: none; max-height: none;
+  inline-size: min(560px, 100vw); block-size: 100dvh; background: transparent; color: var(--ink); overflow: visible; }
+.drawer::backdrop { background: rgb(5 7 10 / 0.62); opacity: 1; transition: opacity 200ms ease; }
+.drawer__panel { block-size: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--carbon); border-left: 1px solid var(--line);
+  padding: 20px clamp(20px, 4vw, 40px) 32px; display: grid; align-content: start; gap: 18px;
+  transform: translateX(0); transition: transform 420ms var(--d-ease); box-shadow: -40px 0 80px rgb(3 5 8 / 0.5); }
+@starting-style { .drawer[open] .drawer__panel { transform: translateX(100%); } .drawer[open]::backdrop { opacity: 0; } }
+.drawer.is-closing .drawer__panel { transform: translateX(100%); transition-duration: 300ms; transition-timing-function: cubic-bezier(.4,0,1,1); }
+.drawer.is-closing::backdrop { opacity: 0; }
+.drawer__top { display: flex; justify-content: space-between; align-items: center; }
+.drawer__idx { margin: 0; color: var(--signal); font-variant-numeric: tabular-nums slashed-zero; }
+.drawer__x { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: transform 160ms var(--sr-ease); }
+.drawer__x svg { inline-size: 14px; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.drawer__x:active { transform: scale(0.94); }
+.drawer__h { margin: 0; font: 500 clamp(28px, 2vw + 16px, 40px)/1.05 var(--font-display); letter-spacing: -0.025em; text-wrap: balance; }
+.drawer__fam { display: grid; gap: 18px; }
+.drawer__photo { border-radius: 12px; overflow: clip; aspect-ratio: 16 / 10; background: #141922; }
+.drawer__photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.drawer__intro { margin: 0; color: var(--muted); max-width: 60ch; }
+.drawer__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.drawer__list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; min-height: 44px; }
+.drawer__name { font-weight: 500; }
+.drawer__short { grid-row: 2; color: var(--muted); font-size: 14px; }
+.drawer__list .m-arrow { grid-row: 1 / span 2; grid-column: 2; inline-size: 14px; fill: none; stroke: var(--signal); stroke-width: 1.5; transition: transform 200ms var(--sr-ease); }
+@media (hover: hover) and (pointer: fine) { .drawer__list a:hover .m-arrow { transform: translateX(4px); } .drawer__list a:hover .drawer__name { color: var(--signal); } }
+.drawer__foot { padding-top: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .drawer[open]:not(.is-closing) .drawer__photo { animation: d-unclip 700ms 80ms var(--d-ease) both; }
+  .drawer[open]:not(.is-closing) .drawer__photo img { animation: d-settle 900ms 80ms var(--d-ease) both; }
+  .drawer[open]:not(.is-closing) :is(.drawer__h, .drawer__intro, .drawer__list li, .drawer__foot) { animation: d-row 420ms var(--d-ease) both; animation-delay: calc(90ms + var(--i, 0) * 38ms); }
+  .drawer__h { --i: 0; } .drawer__intro { --i: 2; } .drawer__list li:nth-child(1) { --i: 3; } .drawer__list li:nth-child(2) { --i: 4; }
+  .drawer__list li:nth-child(3) { --i: 5; } .drawer__list li:nth-child(4) { --i: 6; } .drawer__list li:nth-child(5) { --i: 7; }
+  .drawer__list li:nth-child(n+6) { --i: 8; } .drawer__foot { --i: 9; }
+}
+@media (prefers-reduced-motion: reduce) { .drawer__panel, .drawer::backdrop { transition: opacity 200ms ease; } @starting-style { .drawer[open] .drawer__panel { transform: none; opacity: 0; } } .drawer.is-closing .drawer__panel { transform: none; opacity: 0; } }
+@keyframes d-unclip { from { clip-path: inset(0 0 100% 0 round 12px); } to { clip-path: inset(0 0 0 0 round 12px); } }
+@keyframes d-settle { from { transform: scale(1.18); } }
+@keyframes d-row { from { opacity: 0; transform: translateY(12px); } }

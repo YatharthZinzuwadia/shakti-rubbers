@@ -53,7 +53,7 @@ const jsonld = [{
       <p class="studio__meta mono">Rubber expansion joints<br>Since 1982</p>
       <p class="studio__meta studio__meta--r mono">Naroda, Ahmedabad<br>ISO 9001:2015</p>
       <div class="studio__stage">
-        <div class="p3d" id="joint" data-product="expansion-joint" data-product-place="stage" data-product-view="side" data-product-mode="live" data-product-state="poster" data-cursor="Hold" role="img" aria-label="A Shakti Rubbers double arch rubber expansion joint between two galvanised steel flanges, bolted, with the orange Shakti label on its first arch">
+        <div class="p3d" id="joint" data-product="expansion-joint" data-product-place="stage" data-product-view="side" data-product-mode="live" data-product-state="poster" data-cursor="Drag" data-names={JSON.stringify(families.map((f) => [f.name, inFamily(f.id).length]))} tabindex="0" role="group" aria-roledescription="carousel" aria-label="Product families in 3D. Left and right arrow keys turn the ring, Enter opens the family in front.">
           <picture>
             <source media="(max-width: 639px)" srcset={tall.srcSet.attribute} sizes="100vw" type="image/webp">
             <img class="p3d__poster" src={wide.src} srcset={wide.srcSet.attribute} sizes="(min-width: 1024px) 64vw, 100vw" width={posterWide.width} height={posterWide.height} alt="" loading="eager" decoding="async" fetchpriority="high" data-source="shoot" data-subject="expansion joint">
@@ -65,15 +65,40 @@ const jsonld = [{
         <p class="hero__lead">Joints from 25 to 2000 NB, valve sleeves, diaphragms, seals and rubber-to-metal parts, moulded in our own works in Naroda since 1982.</p>
         <div class="btn-row"><a class="btn btn--primary" href={site.action.href} data-magnetic>{site.action.label}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/products/" data-magnetic>See all products</a></div>
       </div>
-      <div class="studio__hud mono" aria-hidden="true">
-        <p><span>Axial</span><b data-hud="axial">+0.0</b><i>mm</i></p>
-        <p><span>Lateral</span><b data-hud="lateral">+0.0</b><i>mm</i></p>
-        <p><span>Angular</span><b data-hud="angular">+0.0</b><i>deg</i></p>
-        <p class="studio__hint"><span class="fine">Move to flex. Hold to squash.</span><span class="touch">Press to squash. Drag to turn.</span></p>
+      <div class="cat" id="cat">
+        <p class="cat__count mono"><span><b data-cat-n>01</b> / {String(families.length).padStart(2, '0')}</span><span class="cat__hint">Turn the ring. Tap to open.</span></p>
+        <p class="cat__name" aria-live="polite"><span data-cat-name>{families[0].name}</span><span class="cat__sub mono" data-cat-sub>{inFamily(families[0].id).length} products</span></p>
+        <div class="cat__btns">
+          <button class="cat__step" type="button" data-cat-prev aria-label="Previous product family"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <button class="cat__step" type="button" data-cat-next aria-label="Next product family"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+          <button class="btn btn--secondary cat__open" type="button" data-cat-open aria-haspopup="dialog" aria-controls="fam-drawer" data-magnetic>Open the family</button>
+        </div>
       </div>
-      <button class="loop-pause p3d__pause" type="button" aria-label="Pause the moving joint" aria-pressed="false" hidden></button>
+      <button class="loop-pause p3d__pause" type="button" aria-label="Pause the turning catalogue" aria-pressed="false" hidden></button>
     </div>
   </section>
+
+  <dialog class="drawer" id="fam-drawer" data-theme="dark" aria-labelledby="drawer-h">
+    <div class="drawer__panel">
+      <header class="drawer__top">
+        <p class="mono drawer__idx" data-drawer-idx>01 / 06</p>
+        <button class="drawer__x" type="button" data-drawer-close aria-label="Close the family"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+      </header>
+      <h2 class="drawer__h" id="drawer-h" data-drawer-h>{families[0].name}</h2>
+      {families.map((f, i) => (
+        <div class="drawer__fam" data-fam={i} hidden={i !== 0}>
+          <div class="drawer__photo"><Photo name={f.cover} alt="" subject={f.name} sizes="(min-width: 640px) 520px, 100vw" /></div>
+          <p class="drawer__intro">{f.intro}</p>
+          <ul class="drawer__list">
+            {inFamily(f.id).map((p) => (
+              <li><a href={`/products/${p.slug}/`}><span class="drawer__name">{p.name}</span><span class="drawer__short">{p.short}</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></li>
+            ))}
+          </ul>
+          <div class="drawer__foot btn-row"><a class="btn btn--primary" href={site.action.href}>{site.action.label}</a><a class="btn btn--secondary" href={`/products/#${f.id}`}>Compare the family</a></div>
+        </div>
+      ))}
+    </div>
+  </dialog>
 
   <section class="section g2" id="products" aria-labelledby="products-h">
     <div class="wrap">
@@ -203,26 +228,91 @@ const jsonld = [{
   </section>
 
   <script>
-    // The 3D scenes load once the page is idle: the poster carries the first paint, the canvas fades in over it.
+    // The hero catalogue: the 3D ring loads once the page is idle (the poster carries the first paint). The labels,
+    // the step buttons and the drawer work without it, so a phone without WebGL still browses the six families.
     const frame = document.getElementById('joint')
-    const hud = Object.fromEntries([...document.querySelectorAll('[data-hud]')].map((el) => [el.dataset.hud, el]))
-    const fmt = (v, d = 1) => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(d).padStart(d + 3, '0')
-    let shown = ''
-    const onFlex = ({ axial, lateral, angular }) => {
-      const next = fmt(axial) + fmt(lateral) + fmt(angular)
-      if (next === shown) return
-      shown = next
-      hud.axial.textContent = fmt(axial); hud.lateral.textContent = fmt(lateral); hud.angular.textContent = fmt(angular)
+    const names = JSON.parse(frame.dataset.names)
+    const N = names.length
+    const pad = (i) => String(i + 1).padStart(2, '0')
+    const $ = (q) => document.querySelector(q)
+    let cur = 0, api = null
+    // the family name decodes into place when the ring turns (a short scramble, left to right; plain under reduced motion)
+    const calm = matchMedia('(prefers-reduced-motion: reduce)')
+    const glyphs = 'ABCDEFGHKMNRSTUVXZ0123456789'
+    function scramble(el, text) {
+      if (el.textContent === text) return
+      cancelAnimationFrame(el._raf)
+      if (calm.matches) { el.textContent = text; return }
+      el.setAttribute('aria-label', text)
+      const t0 = performance.now(), dur = 520
+      const tick = (now) => {
+        const k = Math.min(1, (now - t0) / dur), n = Math.floor(k * text.length)
+        el.textContent = text.slice(0, n) + [...text.slice(n)].map((c) => (c === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0])).join('')
+        if (k < 1) el._raf = requestAnimationFrame(tick); else el.removeAttribute('aria-label')
+      }
+      el._raf = requestAnimationFrame(tick)
     }
-    const start = () => import('../scripts/joint3d.js').then(({ mountJoint }) => {
+    const show = (i) => {
+      cur = ((i % N) + N) % N
+      $('[data-cat-n]').textContent = pad(cur)
+      scramble($('[data-cat-name]'), names[cur][0])
+      $('[data-cat-sub]').textContent = names[cur][1] + ' products'
+    }
+    const step = (k) => { if (api) (k > 0 ? api.next() : api.prev()); else show(cur + k) }
+    $('[data-cat-prev]').addEventListener('click', () => step(-1))
+    $('[data-cat-next]').addEventListener('click', () => step(1))
+    frame.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1) }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(cur, frame) }
+    })
+
+    // ---- the family drawer: a native modal dialog (focus trap, Esc, inert page) that slides in from the right;
+    // the panel eases in on the iOS drawer curve, its photo unclips, its rows follow; it leaves faster than it came
+    const dlg = document.getElementById('fam-drawer')
+    let opener = null
+    function openDrawer(i, from) {
+      opener = from || document.activeElement
+      dlg.querySelectorAll('[data-fam]').forEach((el) => { el.hidden = Number(el.dataset.fam) !== i })
+      dlg.querySelector('[data-drawer-h]').textContent = names[i][0]
+      dlg.querySelector('[data-drawer-idx]').textContent = pad(i) + ' / ' + pad(N - 1)
+      dlg.classList.remove('is-closing')
+      dlg.showModal()
+      api && api.pause(true)
+      window.__lenis && window.__lenis.stop()
+    }
+    function closeDrawer() {
+      if (!dlg.open || dlg.classList.contains('is-closing')) return
+      dlg.classList.add('is-closing')
+      const done = () => { dlg.classList.remove('is-closing'); dlg.close() }
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? done() : setTimeout(done, 300)
+    }
+    dlg.addEventListener('close', () => {
+      window.__lenis && window.__lenis.start()
+      api && api.pause(pauseBtn.getAttribute('aria-pressed') === 'true')
+      opener && opener.focus({ preventScroll: true })
+    })
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); closeDrawer() })
+    dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-drawer-close]')) closeDrawer() })
+    $('[data-cat-open]').addEventListener('click', (e) => openDrawer(cur, e.currentTarget))
+
+    // pause: the ring turns on its own, so it gets a pause button (stopping the turn and the spin)
+    const pauseBtn = $('.p3d__pause')
+    pauseBtn.addEventListener('click', () => {
+      const p = pauseBtn.getAttribute('aria-pressed') !== 'true'
+      pauseBtn.setAttribute('aria-pressed', String(p))
+      pauseBtn.setAttribute('aria-label', p ? 'Play the turning catalogue' : 'Pause the turning catalogue')
+      api && api.pause(p)
+    })
+
+    const start = () => import('../scripts/carousel3d.js').then(({ mountCarousel }) => {
       const poster = new URLSearchParams(location.search).has('poster')
-      const api = mountJoint(frame, { poster, onFlex: poster ? null : onFlex })
-      if (poster && api) window.__posterDataURL = api.dataURL()
+      api = mountCarousel(frame, { poster, onFront: show, onTap: (i) => openDrawer(i, frame) })
+      if (!api) return
+      if (poster) window.__posterDataURL = api.dataURL()
+      else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) pauseBtn.hidden = false
     }).catch(() => { frame.dataset.productError = 'load' })
     const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600))
-    if (frame) {
-      if (document.readyState === 'complete') idle(start); else addEventListener('load', () => idle(start), { once: true })
-    }
+    if (document.readyState === 'complete') idle(start); else addEventListener('load', () => idle(start), { once: true })
     // the cutaway mounts when its section comes within a screen of view (not under reduced motion: the drawing stays)
     const inside = document.getElementById('inside')
     if (inside && !matchMedia('(prefers-reduced-motion: reduce)').matches && !new URLSearchParams(location.search).has('poster')) {
