@@ -7,6 +7,7 @@
 // orange) through start.mjs brand; type Archivo; moments photo-chapters and word-highlight on the home page.
 import '../styles/fonts.css'
 import '../styles/site.css'
+import '../styles/studio.css'
 import Nav from '../components/Nav.astro'
 import Footer from '../components/Footer.astro'
 import { site, addressLine } from '../data/site.js'
@@ -24,6 +25,8 @@ const {
   noindex = false,
   footer = {},
   pageType = 'product',
+  themeColor = '#f3f1ec',
+  navDark = false,
 } = Astro.props
 
 const canonical = new URL(Astro.url.pathname, site.url).href
@@ -56,7 +59,7 @@ const org = {
 const graphs = [org, ...jsonld]
 ---
 <!doctype html>
-<html lang="en" data-type={pageType} data-radius="soft" data-buttons="block" data-motion>
+<html lang="en" class={navDark ? 'nav-dark' : undefined} data-type={pageType} data-radius="soft" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -79,11 +82,12 @@ const graphs = [org, ...jsonld]
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#f3f1ec">
+<meta name="theme-color" content={themeColor}>
 <meta name="format-detection" content="telephone=no">
 <meta name="site-kind" content="other">
 <meta name="page-type" content={pageType}>
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/system.css">
 <link rel="stylesheet" href="/assets/ui/cards.css">
 <link rel="stylesheet" href="/assets/motion/motion.css">
@@ -112,7 +116,9 @@ const graphs = [org, ...jsonld]
   // Smooth wheel scrolling on desktop only (Lenis): native touch scrolling, anchors and keyboard keep working,
   // and nothing runs under reduced motion. The page is never held or steered.
   import { initSmoothScroll } from '../scripts/smooth.js'
+  import { initFx } from '../scripts/fx.js'
   initSmoothScroll()
+  initFx()
 </script>
 <slot name="end" />
 </body>

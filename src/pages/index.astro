@@ -1,8 +1,10 @@
 ---
 // Home. Plan (screens at 1440x900):
-// 1 hero      product stage: the expansion joint assembly in 3D (object, the brief asks for 3D and mouse effects)
+// 1 hero      the studio: a double-arch joint in 3D on carbon that bends, squashes and springs back under the pointer,
+//             live movement readouts, the SHAKTI word stretching behind it (the brief asks for 3D and mouse effects)
 // 2 products  six families, picture tiles with their product links (2 screens, object/parts: a new picture each)
-// 3 build     "built like a truck tyre": the four layers beside a half-section drawing (diagram, the one still drawing)
+// 3 inside    "inside the joint": a cutaway pinned over four screens of scroll, its layers parting step by step
+//             (cover, body plies and steel rings, tube, rubber flanges); the half-section drawing without WebGL
 // 4 making    photo-chapters moment, 3 screens: on the mandrel, vulcanised, pressure tested (world: the works' own photos)
 // 5 numbers   the measured ranges as a spec sheet beside the test rig (use)
 // 6 trades    the brand band: eight industries in display type and the clients the old site names, beside a works
@@ -44,26 +46,33 @@ const jsonld = [{
   '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#site`, url: `${site.url}/`, name: 'Shakti Rubbers', publisher: { '@id': `${site.url}/#org` },
 }]
 ---
-<Base title={title} description={description} moments={['photo-chapters', 'word-highlight']} jsonld={jsonld}>
-  <section class="hero hero--product" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div class="hero__head">
-        <div>
-          <h1 id="hero-h">Rubber expansion joints from Ahmedabad</h1>
-          <p class="hero__lead">Joints from 25 to 2000 NB, valve sleeves, diaphragms, seals and rubber-to-metal parts, moulded in our own works in Naroda since 1982.</p>
-        </div>
-        <div class="btn-row"><a class="btn btn--primary" href={site.action.href}>{site.action.label}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/products/">See all products</a></div>
-      </div>
-      <div class="hero__stage">
-        <div class="frame p3d" id="joint" data-product="expansion-joint-assembly" data-product-place="stage" data-product-view="side" data-product-mode="live" data-product-state="poster" role="img" aria-label="A Shakti Rubbers expansion joint assembly: two double arch rubber joints with split backing flanges, a centre spool, end flanges, bolts and four tie rods">
+<Base title={title} description={description} moments={['photo-chapters', 'word-highlight']} jsonld={jsonld} themeColor="#0b0e13" navDark>
+  <section class="hero studio" id="hero" data-enter data-theme="dark" aria-labelledby="hero-h">
+    <p class="studio__word" aria-hidden="true" data-elastic>{'SHAKTI'.split('').map((c) => <span>{c}</span>)}</p>
+    <div class="wrap studio__grid">
+      <p class="studio__meta mono">Rubber expansion joints<br>Since 1982</p>
+      <p class="studio__meta studio__meta--r mono">Naroda, Ahmedabad<br>ISO 9001:2015</p>
+      <div class="studio__stage">
+        <div class="p3d" id="joint" data-product="expansion-joint" data-product-place="stage" data-product-view="side" data-product-mode="live" data-product-state="poster" data-cursor="Hold" role="img" aria-label="A Shakti Rubbers double arch rubber expansion joint between two galvanised steel flanges, bolted, with the orange Shakti label on its first arch">
           <picture>
-            <source media="(max-width: 639px)" srcset={tall.srcSet.attribute} sizes="92vw" type="image/webp">
-            <img class="p3d__poster" src={wide.src} srcset={wide.srcSet.attribute} sizes="(min-width: 1440px) 1280px, 92vw" width={posterWide.width} height={posterWide.height} alt="" loading="eager" decoding="async" fetchpriority="high" data-source="shoot" data-subject="expansion joint assembly">
+            <source media="(max-width: 639px)" srcset={tall.srcSet.attribute} sizes="100vw" type="image/webp">
+            <img class="p3d__poster" src={wide.src} srcset={wide.srcSet.attribute} sizes="(min-width: 1024px) 64vw, 100vw" width={posterWide.width} height={posterWide.height} alt="" loading="eager" decoding="async" fetchpriority="high" data-source="shoot" data-subject="expansion joint">
           </picture>
         </div>
-        <button class="loop-pause p3d__pause" type="button" aria-label="Pause the turning joint" aria-pressed="false" hidden></button>
       </div>
-    </div></div>
+      <div class="studio__head">
+        <h1 id="hero-h">Rubber expansion joints from Ahmedabad</h1>
+        <p class="hero__lead">Joints from 25 to 2000 NB, valve sleeves, diaphragms, seals and rubber-to-metal parts, moulded in our own works in Naroda since 1982.</p>
+        <div class="btn-row"><a class="btn btn--primary" href={site.action.href} data-magnetic>{site.action.label}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="/products/" data-magnetic>See all products</a></div>
+      </div>
+      <div class="studio__hud mono" aria-hidden="true">
+        <p><span>Axial</span><b data-hud="axial">+0.0</b><i>mm</i></p>
+        <p><span>Lateral</span><b data-hud="lateral">+0.0</b><i>mm</i></p>
+        <p><span>Angular</span><b data-hud="angular">+0.0</b><i>deg</i></p>
+        <p class="studio__hint"><span class="fine">Move to flex. Hold to squash.</span><span class="touch">Press to squash. Drag to turn.</span></p>
+      </div>
+      <button class="loop-pause p3d__pause" type="button" aria-label="Pause the moving joint" aria-pressed="false" hidden></button>
+    </div>
   </section>
 
   <section class="section g2" id="products" aria-labelledby="products-h">
@@ -101,23 +110,28 @@ const jsonld = [{
     </div>
   </section>
 
-  <section class="section" id="build" aria-labelledby="build-h">
-    <div class="wrap grid">
-      <div class="span-5 stack-6">
-        <div class="section-head">
-          <h2 id="build-h">Expansion joints built like a truck tyre</h2>
-          <p>Every rubber expansion joint has four layers, each with one job. They are vulcanised into a single piece that takes movement, noise and vibration.</p>
+  <section class="inside" id="inside" data-theme="dark" aria-labelledby="inside-h">
+    <div class="inside__track">
+      <div class="inside__stage">
+        <div class="wrap inside__grid">
+          <div class="inside__head">
+            <p class="t-label mono">Inside the joint</p>
+            <h2 id="inside-h">Four layers, vulcanised into one</h2>
+            <p>Every rubber expansion joint is built in layers, each with one job, then cured into a single piece that takes movement, noise and vibration.</p>
+          </div>
+          <ol class="inside__steps">
+            <li><span class="mono">01</span><b>Cover</b><p>Neoprene as standard, against weather and wear.</p></li>
+            <li><span class="mono">02</span><b>Body</b><p>Plies of synthetic fabric and rubber, with steel wire rings.</p></li>
+            <li><span class="mono">03</span><b>Tube</b><p>A leak-proof elastomer liner that carries the media.</p></li>
+            <li><span class="mono">04</span><b>Rubber flanges</b><p>Seal straight onto the companion flanges, with no gasket.</p></li>
+          </ol>
+          <figure class="inside__view" id="cutaway">
+            <div class="inside__still"><JointSection /></div>
+            {['01', '02', '03', '04'].map((n) => <span class="inside__pin mono" aria-hidden="true">{n}</span>)}
+          </figure>
+          <div class="inside__bar" aria-hidden="true"><span></span></div>
         </div>
-        <dl class="layers">
-          <div><dt>Tube</dt><dd>A leak-proof elastomer liner that carries the media.</dd></div>
-          <div><dt>Body</dt><dd>Plies of synthetic fabric and rubber, with steel wire rings.</dd></div>
-          <div><dt>Cover</dt><dd>Neoprene as standard, against weather and wear.</dd></div>
-          <div><dt>Rubber flanges</dt><dd>Seal straight onto the companion flanges, with no gasket.</dd></div>
-        </dl>
       </div>
-      <figure class="span-6 start-7 build__figure">
-        <JointSection />
-      </figure>
     </div>
   </section>
 
@@ -189,16 +203,35 @@ const jsonld = [{
   </section>
 
   <script>
-    // Load the 3D joint once the page is idle: the poster carries the first paint, the canvas fades in over it.
+    // The 3D scenes load once the page is idle: the poster carries the first paint, the canvas fades in over it.
     const frame = document.getElementById('joint')
+    const hud = Object.fromEntries([...document.querySelectorAll('[data-hud]')].map((el) => [el.dataset.hud, el]))
+    const fmt = (v, d = 1) => (v >= 0 ? '+' : '\u2212') + Math.abs(v).toFixed(d).padStart(d + 3, '0')
+    let shown = ''
+    const onFlex = ({ axial, lateral, angular }) => {
+      const next = fmt(axial) + fmt(lateral) + fmt(angular)
+      if (next === shown) return
+      shown = next
+      hud.axial.textContent = fmt(axial); hud.lateral.textContent = fmt(lateral); hud.angular.textContent = fmt(angular)
+    }
     const start = () => import('../scripts/joint3d.js').then(({ mountJoint }) => {
       const poster = new URLSearchParams(location.search).has('poster')
-      const api = mountJoint(frame, { poster })
+      const api = mountJoint(frame, { poster, onFlex: poster ? null : onFlex })
       if (poster && api) window.__posterDataURL = api.dataURL()
     }).catch(() => { frame.dataset.productError = 'load' })
+    const idle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2500 }) : setTimeout(fn, 600))
     if (frame) {
-      const go = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 600))
-      if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true })
+      if (document.readyState === 'complete') idle(start); else addEventListener('load', () => idle(start), { once: true })
+    }
+    // the cutaway mounts when its section comes within a screen of view (not under reduced motion: the drawing stays)
+    const inside = document.getElementById('inside')
+    if (inside && !matchMedia('(prefers-reduced-motion: reduce)').matches && !new URLSearchParams(location.search).has('poster')) {
+      const io = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return
+        io.disconnect()
+        import('../scripts/explode3d.js').then(({ mountCutaway }) => mountCutaway(inside)).catch(() => {})
+      }, { rootMargin: '100% 0px' })
+      io.observe(inside)
     }
   </script>
 </Base>
