@@ -222,7 +222,7 @@ export const products = [
   },
   {
     slug: 'flexible-joints-moulded-bellows', old: 'flexible-joints,-moulding-bellows',
-    name: 'Moulded flexible joints', code: 'Style SHAKTI-102-D', family: 'expansion-joints',
+    name: 'Moulded flexible joints', code: 'SHAKTI-102-D', family: 'expansion-joints',
     short: 'Moulded, with ANSI 150# floating flanges',
     lead: 'Moulded joints with ANSI 150# solid floating metal flanges. No metal in the carcass: at least four plies of high-tensile synthetic fabric, each impregnated with rubber.',
     facts: [

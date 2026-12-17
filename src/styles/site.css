@@ -266,3 +266,73 @@ html.lenis, html.lenis body { height: auto; }
    shape only, its words and leaders left to the product page */
 @media (max-width: 639px) { .drawing text { font-size: 19px; } }
 .tile__media .drawing :is(text, .dim) { display: none; }
+
+/* ---------------------------------------------------------------- catalogue rows (products index)
+   a small picture on the page ground, the name and its line, the style code, an arrow; hairlines between */
+.prows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.prow { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto 16px; align-items: center; gap: var(--s-5); min-height: 88px; padding-block: var(--s-3);
+  border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.prow__media { position: relative; display: grid; place-items: center; width: 112px; height: 72px; overflow: clip; }
+.prow__media img { width: 100%; height: 100%; object-fit: contain; transition: transform 400ms var(--sr-ease); }
+.prow__media .drawing { width: 100%; }
+.prow__media .drawing :is(text, .dim) { display: none; }
+.prow__figure { font: var(--display-weight) 18px/1 var(--font-display); letter-spacing: var(--display-tracking); font-stretch: var(--display-stretch); white-space: nowrap; }
+.prow__text { display: grid; gap: 2px; min-width: 0; }
+.prow__name { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color 200ms var(--sr-ease); }
+.prow__short { color: var(--muted); font-size: var(--t-small); }
+.prow__code { color: var(--muted); font-size: var(--t-small); white-space: nowrap; }
+.prow > .m-arrow { width: 14px; height: 14px; transition: transform 250ms var(--sr-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .prow:hover .prow__name { text-decoration-color: currentColor; }
+  .prow:hover .prow__media img { transform: scale(1.03); }
+  .prow:hover > .m-arrow { transform: translateX(3px); }
+}
+@media (max-width: 639px) {
+  .prow { grid-template-columns: 88px minmax(0, 1fr) 14px; gap: var(--s-4); min-height: 76px; }
+  .prow__media { width: 88px; height: 60px; }
+  .prow__code { display: none; }
+}
+.sec-h2 { --h: 2; }
+.prows--two { --rows: 4; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gutter); border-top: 0; }
+.prows--two > li:first-child { border-top: 1px solid var(--line); }
+@media (min-width: 1024px) {
+  .prows--two { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 4), auto); }
+  .prows--two > li:nth-child(-n + 1), .prows--two > li:nth-child(5) { border-top: 1px solid var(--line); }
+}
+
+/* ---------------------------------------------------------------- products index */
+.fam-head { display: grid; gap: var(--s-4); align-content: start; }
+.fam-head > .t-label { color: var(--muted); margin: 0; }
+.cat-tiles .tile__media { --tile-ratio: 3 / 2; }
+.tile--ask { display: grid; align-content: space-between; gap: var(--s-5); padding: var(--s-6); background: var(--surface); border-radius: var(--r-lg); }
+.tile--ask > div { display: grid; gap: var(--s-3); }
+.tile--ask h3 { font: 500 var(--t-card)/1.3 var(--font-text); letter-spacing: -0.01em; margin: 0; }
+.tile--ask p { margin: 0; color: var(--ink); }
+.fam-split__list { align-self: start; }
+.fam-count { font: var(--display-weight) clamp(56px, 5vw, 88px)/1 var(--font-display); letter-spacing: var(--display-tracking-xl); font-stretch: var(--display-stretch); font-variant-numeric: tabular-nums slashed-zero; color: var(--accent); }
+
+/* the joints family head: the h2 on the left half, the intro on the right on its baseline, so two rows of tiles
+   fit the rest of the screen */
+.fam-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: end; margin-bottom: var(--s-7); }
+.fam-row > h2 { grid-column: 1 / span 6; margin: 0; }
+.fam-row > p { grid-column: 7 / -1; margin: 0; max-width: 56ch; }
+@media (max-width: 1023px) { .fam-row > h2, .fam-row > p { grid-column: 1 / -1; } }
+/* catalogue tiles: two rows share the screen's height; every line under a name keeps two lines' room, so the names
+   of one row stand on one line */
+@media (min-width: 1024px) {
+  .cat-tiles { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .cat-tiles > .tile--product .tile__media { min-height: 0; }
+}
+.tiles-fill > .tile--product > p, .cat-tiles > .tile--product > p { min-height: 2lh; }
+/* a family of four or five as an index beside its words: taller rows with bigger pictures fill the screen */
+.fam-split__list .prow, .prows--two .prow { grid-template-columns: 168px minmax(0, 1fr) auto 16px; min-height: 120px; }
+.fam-split__list .prow__media, .prows--two .prow__media { width: 168px; height: 104px; }
+@media (max-width: 639px) {
+  .fam-split__list .prow, .prows--two .prow { grid-template-columns: 96px minmax(0, 1fr) 14px; min-height: 84px; }
+  .fam-split__list .prow__media, .prows--two .prow__media { width: 96px; height: 64px; }
+}
+@media (max-width: 639px) {
+  .grid > .tile.tile--ask { grid-column: 1 / -1; padding: var(--s-5); }
+  /* the tile before it, alone on its row of two, takes the row too */
+  .grid > .tile.tile--product:nth-child(odd):has(+ .tile--ask:last-child) { grid-column: 1 / -1; }
+}

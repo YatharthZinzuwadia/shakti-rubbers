@@ -1,0 +1,162 @@
+---
+// The catalogue: all 40 products in their six families. Plan at 1440x900 (kind product, page type product):
+// 1 hero              photo hero (dealt): the works' two finished joints with their orange labels, the words in a
+//                     box on the left (world)
+// 2 expansion-joints  2 screens of tiles: the fifteen joints and bellows, and a made-to-drawing card (object)
+// 3 valve-parts       the family's words beside its five products as catalogue rows (parts)
+// 4 diaphragms        four tiles that run to the screen's foot (object)
+// 5 seals             eight products as rows in two columns (parts)
+// 6 bearings          words beside five rows (parts)
+// 7 sheets            words beside four rows (parts)
+// 8 order             pinned-chapters moment (dealt): how an order runs, three steps with the works' photographs,
+//                     on the dark ground (world)
+// 9 close             close-photo (the mandrel), footer-dark
+import Base from '../../layouts/Base.astro'
+import Photo from '../../components/Photo.astro'
+import ProductTile from '../../components/ProductTile.astro'
+import ProductRow from '../../components/ProductRow.astro'
+import { site } from '../../data/site.js'
+import { families, inFamily, products } from '../../data/products.js'
+
+const fam = Object.fromEntries(families.map((f) => [f.id, { ...f, items: inFamily(f.id) }]))
+const joints = fam['expansion-joints'].items
+// the compounds a family's products are made in, in the order the products list them
+const compounds = (items) => [...new Set(items.flatMap((p) => p.materials || []))].slice(0, 8)
+const tileSizes = '(min-width: 1440px) 296px, (min-width: 1024px) 22vw, (min-width: 640px) 46vw, 92vw'
+
+const title = 'Rubber products: expansion joints, valve sleeves, seals | Shakti Rubbers'
+const description = 'All 40 Shakti Rubbers products: expansion joints and bellows, valve sleeves, diaphragms, seals and gaskets, bearings and pump parts, sheets and hoses. Made in Ahmedabad.'
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${site.url}/products/#page`, url: `${site.url}/products/`, name: 'Shakti Rubbers products',
+    mainEntity: { '@type': 'ItemList', numberOfItems: products.length, itemListElement: products.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/products/${p.slug}/`, name: p.name })) },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${site.url}/products/` },
+    ],
+  },
+]
+const arrow = '<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>'
+---
+<Base title={title} description={description} current="products" moments={['pinned-chapters']} jsonld={jsonld}
+  footer={{ photo: 'G4', photoAlt: 'A large expansion joint body wrapped in white fabric on a steel mandrel in the works' }}>
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <Photo name="G9" alt="Two finished rubber expansion joints with orange Shakti Rubbers labels on the works floor" subject="finished expansion joints" sizes="100vw" widths={[800, 1200, 1600]} loading="eager" fetchpriority="high" imgClass="hero__bg" />
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Forty rubber products, made to your drawing</h1>
+        <p class="hero__lead">Expansion joints from 25 to 2000 NB, valve sleeves, diaphragms, seals, bearings and sheet, in six families. Standard sizes, or moulded to your drawing in Naroda, Ahmedabad.</p>
+        <div class="btn-row"><a class="btn btn--primary" href={site.action.href}>{site.action.label}<Fragment set:html={arrow} /></a><a class="btn btn--secondary" href="#expansion-joints">See the expansion joints</a></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="expansion-joints" aria-labelledby="ej-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="fam-row">
+          <h2 id="ej-h">{fam['expansion-joints'].name}</h2>
+          <p>{fam['expansion-joints'].intro} <span class="muted">{joints.length} products.</span></p>
+        </div>
+        <div class="grid cat-tiles tiles-fill">
+          {joints.slice(0, 8).map((p) => <ProductTile p={p} class="span-3" sizes={tileSizes} />)}
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid cat-tiles tiles-fill">
+          {joints.slice(8).map((p) => <ProductTile p={p} class="span-3" sizes={tileSizes} />)}
+          <article class="tile tile--ask span-3">
+            <div><h3>Expansion joints to your drawing</h3><p>Send the bore, the movement, the media, the pressure and the temperature. We build the joint to suit.</p></div>
+            <a class="btn btn--primary" href={site.action.href}>{site.action.label}</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="valve-parts" aria-labelledby="vp-h">
+    <div class="wrap grid">
+      <div class="span-5 fam-head">
+        <h2 id="vp-h">{fam['valve-parts'].name}</h2>
+        <p>{fam['valve-parts'].intro}</p>
+        <p class="t-label">{fam['valve-parts'].items.length} products</p>
+        {compounds(fam['valve-parts'].items).length > 0 && <ul class="chips" aria-label="Compounds">{compounds(fam['valve-parts'].items).map((m) => <li>{m}</li>)}</ul>}
+      </div>
+      <ul class="prows span-6 start-7 fam-split__list">{fam['valve-parts'].items.map((p) => <ProductRow p={p} />)}</ul>
+    </div>
+  </section>
+
+  <section class="section" id="diaphragms" aria-labelledby="di-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><h2 id="di-h">{fam.diaphragms.name}</h2><p>{fam.diaphragms.intro}</p></div>
+        <p class="t-label">{fam.diaphragms.items.length} products</p>
+      </div>
+      <div class="grid tiles-fill">
+        {fam.diaphragms.items.map((p) => <ProductTile p={p} class="span-3" sizes={tileSizes} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="seals" aria-labelledby="se-h">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div><h2 id="se-h">{fam.seals.name}</h2><p>{fam.seals.intro}</p></div>
+        <p class="t-label">{fam.seals.items.length} products</p>
+      </div>
+      <ul class="prows prows--two">{fam.seals.items.map((p) => <ProductRow p={p} />)}</ul>
+    </div>
+  </section>
+
+  <section class="section" id="bearings" aria-labelledby="be-h">
+    <div class="wrap grid">
+      <div class="span-5 fam-head">
+        <h2 id="be-h">{fam.bearings.name}</h2>
+        <p>{fam.bearings.intro}</p>
+        <p class="t-label">{fam.bearings.items.length} products</p>
+        {compounds(fam.bearings.items).length > 0 && <ul class="chips" aria-label="Compounds">{compounds(fam.bearings.items).map((m) => <li>{m}</li>)}</ul>}
+      </div>
+      <ul class="prows span-6 start-7 fam-split__list">{fam.bearings.items.map((p) => <ProductRow p={p} />)}</ul>
+    </div>
+  </section>
+
+  <section class="section" id="sheets" aria-labelledby="sh-h">
+    <div class="wrap grid">
+      <div class="span-5 fam-head">
+        <h2 id="sh-h">{fam.sheets.name}</h2>
+        <p>{fam.sheets.intro}</p>
+        <p class="t-label">{fam.sheets.items.length} products</p>
+        {compounds(fam.sheets.items).length > 0 && <ul class="chips" aria-label="Compounds">{compounds(fam.sheets.items).map((m) => <li>{m}</li>)}</ul>}
+      </div>
+      <ul class="prows span-6 start-7 fam-split__list">{fam.sheets.items.map((p) => <ProductRow p={p} />)}</ul>
+    </div>
+  </section>
+
+  <section class="section sec-h2 ground-inverse" id="order" data-moment="pinned-chapters" aria-labelledby="order-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="order-h">How an order runs, from drawing to delivery</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Send the drawing or a sample</h3>
+            <p>The size, the media, the pressure and the temperature. Our engineers help where the drawing stops.</p>
+            <figure class="mo-pc__visual"><Photo name="G3" alt="A steel flange and a rubber-lined spool on the floor of the works" subject="parts on the works floor" sizes="(min-width: 1024px) 640px, 92vw" /></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>We compound, tool and build it</h3>
+            <p>Rubber mixed in-house, the mould made in our own tool room, a joint built by hand on the mandrel.</p>
+            <figure class="mo-pc__visual"><Photo name="G7" alt="A finished two-metre rubber expansion joint standing in the works" subject="finished expansion joint" sizes="(min-width: 1024px) 640px, 92vw" /></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Tested, priced and dated</h3>
+            <p>Joints are pressure tested on our own rig. Every quote gives you the price and the delivery date.</p>
+            <figure class="mo-pc__visual"><Photo name="G5" alt="Two workers beside a joint filled with water on the test rig, a pressure gauge on top" subject="joint under hydro test" sizes="(min-width: 1024px) 640px, 92vw" /></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+</Base>

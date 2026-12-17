@@ -1,0 +1,23 @@
+---
+// One product as a catalogue row: a small picture, the name and one line, its style code, and an arrow; the whole
+// row is the link. Used where a family lists its products as an index rather than as tiles.
+import Photo from './Photo.astro'
+import Drawing from './drawings/Drawing.astro'
+
+const { p, photo = p.images[0] } = Astro.props
+const href = `/products/${p.slug}/`
+---
+<li>
+  <a class="prow" href={href}>
+    <span class="prow__media" aria-hidden="true">
+      {photo
+        ? <Photo name={photo} alt="" subject={p.name} sizes="128px" widths={[256]} />
+        : p.figure
+          ? <span class="prow__figure">{p.figure.value.replace(' to ', '/')}</span>
+          : <Drawing kind={p.drawing || 'joint'} idSuffix="r" />}
+    </span>
+    <span class="prow__text"><span class="prow__name">{p.name}</span><span class="prow__short">{p.short}</span></span>
+    {p.code ? <span class="prow__code">{p.code}</span> : <span class="prow__code" aria-hidden="true"></span>}
+    <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+  </a>
+</li>
