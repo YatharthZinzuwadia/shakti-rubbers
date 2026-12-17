@@ -117,8 +117,10 @@ const graphs = [org, ...jsonld]
   // and nothing runs under reduced motion. The page is never held or steered.
   import { initSmoothScroll } from '../scripts/smooth.js'
   import { initFx } from '../scripts/fx.js'
+  import { initScrollFx } from '../scripts/scrollfx.js'
   initSmoothScroll()
   initFx()
+  initScrollFx()
 </script>
 <slot name="end" />
 </body>

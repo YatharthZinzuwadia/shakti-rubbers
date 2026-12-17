@@ -229,3 +229,50 @@ html.has-cursor [data-cursor] { cursor: none; }
 @keyframes d-unclip { from { clip-path: inset(0 0 100% 0 round 12px); } to { clip-path: inset(0 0 0 0 round 12px); } }
 @keyframes d-settle { from { transform: scale(1.18); } }
 @keyframes d-row { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---------------------------------------------------------------- v2: site-wide scroll and hover (scrollfx.js) */
+/* frosted glass nav once the page moves; it slides away while you read down and returns on the way up */
+.nav { transition: background-color 300ms var(--sr-ease), border-color 300ms var(--sr-ease), color 300ms var(--sr-ease), transform 420ms cubic-bezier(.22,1,.36,1); }
+html.nav-glass .nav { background: color-mix(in oklab, var(--bg) 62%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5); border-bottom-color: color-mix(in oklab, var(--ink) 8%, transparent); }
+html.nav-glass.nav-dark .nav { background: rgb(11 14 19 / 0.55); }
+html.nav-away .nav:not(.is-open) { transform: translateY(-105%); }
+
+/* the reading progress line */
+.sfx-progress { position: fixed; z-index: 60; inset: 0 0 auto 0; height: 2px; background: var(--signal); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+
+/* headings rise word by word out of a mask */
+html.sfx h2 .sw { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+html.sfx h2 .sw > span { display: inline-block; transform: translateY(105%); transition: transform 900ms cubic-bezier(.22,1,.36,1); }
+html.sfx h2.is-in .sw > span { transform: none; }
+
+/* photographs unclip from the centre and settle; framed ones drift against the scroll */
+html.sfx .rv { clip-path: inset(9% 7% 9% 7% round 18px); transition: clip-path 1100ms cubic-bezier(.22,1,.36,1); }
+html.sfx .rv > img { scale: 1.14; transition: scale 1400ms cubic-bezier(.22,1,.36,1); }
+html.sfx .rv.is-in { clip-path: inset(0 0 0 0 round 0); }
+html.sfx .rv.is-in > img { scale: 1; }
+html.sfx .rv--drift { overflow: clip; }
+html.sfx .rv--drift.is-in > img { scale: 1.12; }
+html.sfx .rv > img { will-change: translate; }
+
+/* rolling labels: the words roll up and a copy (text-shadow) follows from below */
+.roll { display: inline-block; overflow: clip; vertical-align: top; line-height: 1.25; height: 1.25em; }
+.roll > span { display: block; text-shadow: 0 1.25em currentColor; transition: transform 460ms cubic-bezier(.65,0,.35,1); }
+@media (hover: hover) and (pointer: fine) {
+  :is(.btn, .nav__link, .footer a):hover .roll > span { transform: translateY(-1.25em); }
+  /* linked cards lift with a soft tinted shadow, their photo zooms gently inside the frame */
+  :is(.tile, .menu-card, .card)[href], :is(.tile, .card):has(> a) { transition: transform 420ms cubic-bezier(.22,1,.36,1), box-shadow 420ms cubic-bezier(.22,1,.36,1); }
+  :is(.tile, .menu-card, .card):hover { transform: translateY(-4px); box-shadow: 0 22px 40px -24px rgb(30 22 14 / 0.35); }
+}
+
+/* the nav's product panel pops in: settles from 97% with a short blur, from the top edge */
+@media (min-width: 1024px) {
+  html:not([data-motion="off"]) .nav__menu { transform-origin: 50% 0; transform: translateY(-8px) scale(0.985); filter: blur(4px); transition: opacity var(--m-close) var(--m-ease), transform var(--m-close) var(--m-ease), filter var(--m-close) var(--m-ease), visibility 0s linear var(--m-close); }
+  html:not([data-motion="off"]) .nav__item:is(:hover, :focus-within) > .nav__menu { filter: none; transition: opacity 260ms cubic-bezier(.22,1,.36,1) 120ms, transform 380ms cubic-bezier(.22,1,.36,1) 120ms, filter 300ms ease 120ms, visibility 0s linear 120ms; }
+  html.nav-dark .nav__menu, html.nav-glass .nav__menu { background: color-mix(in oklab, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
+}
+
+/* glass: the family drawer and the catalogue controls on a phone */
+.drawer__panel { background: rgb(11 14 19 / 0.78); -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3); }
+@media (max-width: 1023px) {
+  .cat { padding: 14px 16px; border-radius: 16px; background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.09); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+}
