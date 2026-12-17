@@ -6,6 +6,12 @@ changing anything: `git checkout <hash>`, then `npm install && npm run build && 
 
 | Commit | Date | Change |
 | --- | --- | --- |
+| `84968c6` | 2026-12-17 | v2.1: steel-coloured flanges in the hero (neutral light), posters re-rendered. |
+| `69d26a1` | 2026-12-17 | v2.1: photos open with the scroll (both ways) and drift; page-hero photos sink slower than the page. |
+| `0a400cc` | 2026-12-17 | v2.1: industries band, huge words that slide and lean with scroll speed. |
+| `c770f79` | 2026-12-17 | v2.1: products gallery that slides sideways as you scroll (swipe row on phones). |
+| `3b46140` | 2026-12-17 | v2.1: hero family index with a timer line; bigger centred piece. |
+| `12cfe0b` | 2026-12-17 | v2.1: Motion switch in the footer and a note for reduced-motion visitors. |
 | `343597e` | 2026-12-17 | **v2** site-wide motion: headings rise word by word, photos unclip and drift (parallax), frosted glass nav that hides on the way down, progress line, rolling hover labels, lifting cards, blurred pop-in menu, glass drawer. |
 | `8beeeea` | 2026-12-17 | **v2** hero: one big product at a time, built by a particle swarm ("agentic build") on every change of family; sharper models; turns and moves on by itself. |
 | `378e7b9` | 2026-12-17 | **v1 baseline**: the site before the v2 overhaul (3D ring catalogue hero). `git checkout 378e7b9` to see it. |
