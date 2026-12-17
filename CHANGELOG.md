@@ -6,6 +6,11 @@ changing anything: `git checkout <hash>`, then `npm install && npm run build && 
 
 | Commit | Date | Change |
 | --- | --- | --- |
+| `499881c` | 2026-12-17 | v2.2: industries rows fill on hover and the matching part rises in the photo; the works statement beside three drifting works photos. |
+| `c3ee97f` | 2026-12-17 | v2.2: a click on the hero piece no longer opens the panel (drag works); compounds as chips that say what each goes into. |
+| `9f73cc1` | 2026-12-17 | v2.2: "Four layers" builds a joint on a steel mandrel as you scroll, with a build log; section a quarter shorter. |
+| `f2bce44` | 2026-12-17 | v2.1: Products menu as a solid panel that unrolls over a dimmed page; faster particle build. |
+| `c5a70b5` | 2026-12-17 | v2.1: motion on by default for everyone; the footer Motion switch turns it off. |
 | `84968c6` | 2026-12-17 | v2.1: steel-coloured flanges in the hero (neutral light), posters re-rendered. |
 | `69d26a1` | 2026-12-17 | v2.1: photos open with the scroll (both ways) and drift; page-hero photos sink slower than the page. |
 | `0a400cc` | 2026-12-17 | v2.1: industries band, huge words that slide and lean with scroll speed. |
@@ -25,3 +30,5 @@ the redesign deliberately goes past the kit's product rules (a dark studio, 3D a
 brief's request.
 
 Checks after `1ce9529`: 56 pages at 1440 x 900 and 390 x 844, 0 findings; 4,931 internal links, 0 broken; strict CSP kept.
+
+Checks after `499881c`: 56 pages at 1440 x 900, 1024 x 768, 768 x 1024 and 390 x 844, 0 findings; 4,942 internal links, 0 broken.
