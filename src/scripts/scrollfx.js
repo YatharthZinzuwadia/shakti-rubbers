@@ -31,21 +31,24 @@ export function initScrollFx() {
     else reveal.observe(h)
   })
 
-  const drift = []
+  // photographs: tied to the scroll, both ways. As a frame rises from the bottom of the screen it opens from
+  // an inset rounded window to its full size and the photo settles from 1.16x; frames whose photo fills them
+  // (cover-cropped) keep drifting against the scroll while on screen
+  const frames = []
   document.querySelectorAll('main img').forEach((img) => {
     const frame = img.parentElement
     if (!frame || img.closest('.hero, .p3d, dialog, [data-moment], .nav, .footer, picture, .hx') || frame.classList.contains('rv')) return
     const fr = frame.getBoundingClientRect(), ir = img.getBoundingClientRect()
     if (fr.width < 120) return
     frame.classList.add('rv')
-    if (fr.top < innerHeight * 0.92) frame.classList.add('is-in'); else reveal.observe(frame)
-    // parallax only where the photo fills its own frame (cover-cropped), so drifting never shows an edge
-    if (Math.abs(fr.width - ir.width) < 3 && Math.abs(fr.height - ir.height) < 3 && getComputedStyle(img).objectFit === 'cover') {
-      frame.classList.add('rv--drift'); drift.push({ img, frame, on: false })
-    }
+    const drift = Math.abs(fr.width - ir.width) < 3 && Math.abs(fr.height - ir.height) < 3 && getComputedStyle(img).objectFit === 'cover'
+    if (drift) frame.classList.add('rv--drift')
+    frames.push({ img, frame, drift, on: true })
   })
-  const near = new IntersectionObserver((es) => { for (const en of es) { const d = drift.find((x) => x.frame === en.target); if (d) d.on = en.isIntersecting } }, { rootMargin: '10% 0px' })
-  drift.forEach((d) => near.observe(d.frame))
+  // page heroes with a photograph behind the words: the photo sinks slower than the page
+  const heroBg = [...document.querySelectorAll('.hero img.hero__bg, .hero--photo > img, .hero--photo picture img')]
+  const near = new IntersectionObserver((es) => { for (const en of es) { const d = frames.find((x) => x.frame === en.target); if (d) d.on = en.isIntersecting } }, { rootMargin: '10% 0px' })
+  frames.forEach((d) => near.observe(d.frame))
 
   const para = [...document.querySelectorAll('[data-parallax]')].map((el) => ({ el, k: parseFloat(el.dataset.parallax) || 0.2 }))
 
@@ -59,12 +62,18 @@ export function initScrollFx() {
     const y = scrollY, vh = innerHeight
     const max = Math.max(1, document.documentElement.scrollHeight - vh)
     bar.style.transform = `scaleX(${(y / max).toFixed(4)})`
-    for (const d of drift) {
+    for (const d of frames) {
       if (!d.on) continue
       const r = d.frame.getBoundingClientRect()
-      const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2) // -1 .. 1 across the screen
-      d.img.style.translate = `0 ${(p * -6).toFixed(2)}%`
+      const open = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.8))), k = 1 - open * open * (3 - 2 * open) // smoothstep
+      d.frame.style.clipPath = k > 0.001 ? `inset(${(k * 10).toFixed(2)}% ${(k * 8).toFixed(2)}% ${(k * 10).toFixed(2)}% ${(k * 8).toFixed(2)}% round ${(k * 28).toFixed(1)}px)` : ''
+      if (d.drift) {
+        const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2) // -1 .. 1 across the screen
+        d.img.style.translate = `0 ${(p * -7).toFixed(2)}%`
+        d.img.style.scale = (1.14 + k * 0.12).toFixed(3)
+      } else d.img.style.scale = (1 + k * 0.16).toFixed(3)
     }
+    for (const img of heroBg) if (y < vh * 1.2) { img.style.translate = `0 ${(y * 0.28).toFixed(1)}px`; img.style.scale = (1 + Math.min(1, y / vh) * 0.08).toFixed(4) }
     for (const { el, k } of para) if (y < vh * 1.5) el.style.transform = `translate3d(0, ${(y * k).toFixed(1)}px, 0)`
   }
   const want = () => { if (!raf) raf = requestAnimationFrame(frameFn) }

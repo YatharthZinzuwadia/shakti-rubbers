@@ -258,14 +258,10 @@ html.sfx h2 .sw { display: inline-block; overflow: clip; vertical-align: top; pa
 html.sfx h2 .sw > span { display: inline-block; transform: translateY(105%); transition: transform 900ms cubic-bezier(.22,1,.36,1); }
 html.sfx h2.is-in .sw > span { transform: none; }
 
-/* photographs unclip from the centre and settle; framed ones drift against the scroll */
-html.sfx .rv { clip-path: inset(9% 7% 9% 7% round 18px); transition: clip-path 1100ms cubic-bezier(.22,1,.36,1); }
-html.sfx .rv > img { scale: 1.14; transition: scale 1400ms cubic-bezier(.22,1,.36,1); }
-html.sfx .rv.is-in { clip-path: inset(0 0 0 0 round 0); }
-html.sfx .rv.is-in > img { scale: 1; }
+/* photographs open with the scroll (scrollfx.js sets clip-path and scale every frame) */
+html.sfx .rv { will-change: clip-path; }
 html.sfx .rv--drift { overflow: clip; }
-html.sfx .rv--drift.is-in > img { scale: 1.12; }
-html.sfx .rv > img { will-change: translate; }
+html.sfx .rv > img { will-change: translate, scale; }
 
 /* rolling labels: the words roll up and a copy (text-shadow) follows from below */
 .roll { display: inline-block; overflow: clip; vertical-align: top; line-height: 1.25; height: 1.25em; }
@@ -358,3 +354,4 @@ main > section.hx { height: auto; min-height: 0; display: block; padding: 0; }
 .mq__row--outline { color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--ink) 70%, transparent); font-weight: 600; }
 .mq__row--outline .mq__dot { background: var(--ink); border: 0; inline-size: 0.2em; block-size: 0.2em; }
 .mq__row--outline .mq__track { transform: translate3d(-30%, 0, 0); }
+.hero.hero--photo { overflow: clip; } /* the photo behind the words drifts and scales (scrollfx.js) inside its own frame */
