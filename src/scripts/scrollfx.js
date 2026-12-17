@@ -34,7 +34,7 @@ export function initScrollFx() {
   const drift = []
   document.querySelectorAll('main img').forEach((img) => {
     const frame = img.parentElement
-    if (!frame || img.closest('.hero, .p3d, dialog, [data-moment], .nav, .footer, picture') || frame.classList.contains('rv')) return
+    if (!frame || img.closest('.hero, .p3d, dialog, [data-moment], .nav, .footer, picture, .hx') || frame.classList.contains('rv')) return
     const fr = frame.getBoundingClientRect(), ir = img.getBoundingClientRect()
     if (fr.width < 120) return
     frame.classList.add('rv')

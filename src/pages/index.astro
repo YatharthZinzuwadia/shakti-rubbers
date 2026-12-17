@@ -106,38 +106,32 @@ const jsonld = [{
     </div>
   </dialog>
 
-  <section class="section g2" id="products" aria-labelledby="products-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head section-head--row">
-          <div><h2 id="products-h">Six product families. <span class="muted">Forty products, standard or made to your drawing.</span></h2></div>
-          <a class="link" href="/products/">See every product</a>
-        </div>
-        <div class="grid">
-          {families.slice(0, 3).map((f) => (
-            <article class="tile tile--product tile--family span-4">
-              <a class="tile__media" href={`/products/#${f.id}`} tabindex="-1" aria-hidden="true"><Photo name={familyPhoto[f.id]} alt="" subject={f.name} sizes="(min-width: 1440px) 410px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw" widths={[480, 800]} /></a>
-              <div class="tile__head"><h3><a href={`/products/#${f.id}`}>{f.name}</a></h3><span class="tile__code">{inFamily(f.id).length} products</span></div>
-              <ul class="tile__links">{inFamily(f.id).slice(0, 3).map((p) => <li><a href={`/products/${p.slug}/`}>{p.name}</a></li>)}</ul>
-            </article>
-          ))}
-        </div>
-      </div>
-      <div class="group">
-        <div class="compounds">
+  <section class="hx" id="products" aria-labelledby="products-h">
+    <div class="hx__pin">
+      <div class="wrap hx__head">
+        <h2 id="products-h">Six product families. <span class="muted">Forty products, standard or made to your drawing.</span></h2>
+        <div class="hx__meta">
           <p class="t-label">Compounds we mix in-house</p>
           <p class="compounds__list">{site.materials.map((m, i) => [i ? ' ' : '', <span>{m.name}</span>])}</p>
+          <a class="link" href="/products/">See every product</a>
         </div>
-      <div class="grid">
-        {families.slice(3).map((f) => (
-          <article class="tile tile--product tile--family span-4">
-            <a class="tile__media" href={`/products/#${f.id}`} tabindex="-1" aria-hidden="true"><Photo name={familyPhoto[f.id]} alt="" subject={f.name} sizes="(min-width: 1440px) 410px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw" widths={[480, 800]} /></a>
-            <div class="tile__head"><h3><a href={`/products/#${f.id}`}>{f.name}</a></h3><span class="tile__code">{inFamily(f.id).length} products</span></div>
-            <ul class="tile__links">{inFamily(f.id).slice(0, 3).map((p) => <li><a href={`/products/${p.slug}/`}>{p.name}</a></li>)}</ul>
-          </article>
-        ))}
       </div>
+      <div class="hx__viewport" data-hx>
+        <ol class="hx__track">
+          {families.map((f, i) => (
+            <li class="hx__card">
+              <a class="hx__media" href={`/products/#${f.id}`} tabindex="-1" aria-hidden="true"><Photo name={familyPhoto[f.id]} alt="" subject={f.name} sizes="(min-width: 1024px) 460px, 80vw" widths={[480, 800]} /></a>
+              <div class="hx__body">
+                <p class="hx__n mono"><span>{String(i + 1).padStart(2, '0')}</span> / {String(families.length).padStart(2, '0')}<span class="hx__count">{inFamily(f.id).length} products</span></p>
+                <h3><a href={`/products/#${f.id}`}>{f.name}</a></h3>
+                <p class="hx__short">{f.short}</p>
+                <ul class="hx__links">{inFamily(f.id).slice(0, 3).map((p) => <li><a href={`/products/${p.slug}/`}>{p.name}</a></li>)}</ul>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
+      <div class="wrap hx__foot" aria-hidden="true"><span class="hx__progress"><i></i></span><span class="mono hx__hint">Keep scrolling</span></div>
     </div>
   </section>
 
