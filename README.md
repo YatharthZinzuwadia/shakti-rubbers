@@ -6,6 +6,8 @@ rubber parts in Naroda, Ahmedabad, since 1982. 56 static pages: home, a products
 
 Every fact, photograph and product comes from the client's old site (www.shakti.net.in) and their Google profile.
 
+Every major change and the commit to go back to is listed in [CHANGELOG.md](CHANGELOG.md).
+
 ## Run it
 
 Needs Node 22 or later.
