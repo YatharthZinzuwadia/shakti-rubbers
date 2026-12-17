@@ -4,7 +4,8 @@
 // swarm settles (like a joint built up on the mandrel). On first load the swarm assembles the joint out of a
 // scattered cloud. Between changes the piece turns on its own, a ring of dust orbits it, and the showcase moves
 // on by itself every few seconds (the "auto scroll"). Drag spins the piece with momentum, scroll turns and lifts
-// it, buttons and arrow keys step families, a tap opens the family (onTap). Renders only while on screen;
+// it, buttons and arrow keys step families. A click on the piece never opens anything, so a drag is never
+// mistaken for a tap (the family opens from the index or its button). Renders only while on screen;
 // pixel ratio capped; reduced motion: no swarm, no auto turn, families swap with a fade.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, LatheGeometry, TorusGeometry, CylinderGeometry, Vector2,
@@ -160,7 +161,7 @@ function sample(model, n) {
   return out
 }
 
-export function mountCarousel(frame, { onFront, onTick, onTap, poster = false } = {}) {
+export function mountCarousel(frame, { onFront, onTick, poster = false } = {}) {
   const coarse = matchMedia('(pointer: coarse)').matches
   const calm = calmQuery
   let renderer
@@ -309,7 +310,7 @@ export function mountCarousel(frame, { onFront, onTick, onTap, poster = false } 
 
   // ---------------------------------------------------------------- motion
   const S = { yaw: -0.5, vel: 0, t: 0, scroll: 0, lift: 0 }
-  let paused = false, dragging = false, downX = 0, downT = 0, lastX = 0, lastT = 0, raf = 0, visible = true, last = 0
+  let paused = false, dragging = false, lastX = 0, lastT = 0, raf = 0, visible = true, last = 0
   let shownAt = performance.now(), lastTick = 0
   const still = () => calm.matches || paused
   const HOLD = 5200 // ms each family stays before the showcase moves on
@@ -346,7 +347,7 @@ export function mountCarousel(frame, { onFront, onTick, onTap, poster = false } 
   // drag spins the piece (horizontal; vertical drags still scroll the page: touch-action pan-y)
   frame.addEventListener('pointerdown', (e) => {
     if (e.button || e.target.closest('a, button')) return
-    dragging = true; downX = lastX = e.clientX; downT = lastT = performance.now(); S.vel = 0
+    dragging = true; lastX = e.clientX; lastT = performance.now(); S.vel = 0
     frame.classList.add('is-dragging')
   })
   addEventListener('pointermove', (e) => {
@@ -362,7 +363,6 @@ export function mountCarousel(frame, { onFront, onTick, onTap, poster = false } 
     frame.classList.remove('is-dragging')
     if (performance.now() - lastT > 90) S.vel = 0
     S.vel = MathUtils.clamp(S.vel, -9, 9)
-    if (Math.abs(lastX - downX) < 6 && performance.now() - downT < 350) { S.vel = 0; onTap && onTap(cur) }
   }
   addEventListener('pointerup', up); addEventListener('pointercancel', up)
   // scrolling through the hero turns the piece and lifts it away

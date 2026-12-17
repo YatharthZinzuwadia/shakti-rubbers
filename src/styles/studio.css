@@ -364,9 +364,25 @@ main > section.hx { height: auto; min-height: 0; display: block; padding: 0; }
 .hx__pin > * { min-width: 0; }
 .hx__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); align-items: end; }
 .hx__head h2 { grid-column: 1 / span 7; margin: 0; }
-.hx__meta { grid-column: 9 / span 4; display: grid; gap: 10px; justify-items: start; }
+.hx__meta { grid-column: 8 / span 5; display: grid; gap: 10px; justify-items: start; }
 .hx__meta .t-label { margin: 0; color: var(--muted); }
-.hx__meta .compounds__list { font-size: clamp(16px, 0.6vw + 10px, 19px); line-height: 1.4; }
+/* compounds: a row of chips; the one pointed at (or tapped) lights and its uses read out underneath */
+.cmp { display: flex; flex-wrap: wrap; gap: 8px 6px; }
+.cmp__chip {
+  min-height: 34px; padding: 0 12px; border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent); border-radius: 999px;
+  background: transparent; color: var(--ink); font: 450 14px/1 var(--font-text); cursor: pointer;
+  transition: background-color 180ms var(--sr-ease), border-color 180ms var(--sr-ease), color 180ms var(--sr-ease), transform 140ms var(--sr-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cmp__chip { min-height: 30px; padding: 0 11px; font-size: 13.5px; }
+  .hx__meta .cmp__note { min-height: 1.4em; }
+  .cmp__chip:hover { border-color: color-mix(in oklab, var(--ink) 40%, transparent); }
+}
+.cmp__chip:active { transform: scale(0.97); }
+.cmp__chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.cmp__note { margin: 2px 0 0; min-height: 2.8em; color: var(--muted); font-size: 15px; line-height: 1.4; }
+.cmp__note > .mono { margin-right: 4px; color: var(--accent); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.cmp__note > [data-cmp-note] { display: inline-block; color: var(--ink); }
 .hx__viewport { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: max(var(--gut), calc((100% - var(--container)) / 2)); scroll-padding-inline: max(var(--gut), calc((100% - var(--container)) / 2)); }
 .hx__viewport::-webkit-scrollbar { display: none; }
 .hx__track { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(14px, 1.6vw, 24px); width: max-content; }
@@ -397,6 +413,8 @@ main > section.hx { height: auto; min-height: 0; display: block; padding: 0; }
 .hx.is-live .hx__track { will-change: transform; height: 100%; }
 .hx.is-live .hx__card { inline-size: clamp(340px, 30vw, 460px); height: 100%; grid-template-rows: minmax(0, 1fr) auto; }
 .hx.is-live .hx__media { aspect-ratio: auto; min-height: 0; }
+/* short laptop screens: the photo keeps its room; the card itself still opens the family */
+@media (max-height: 960px) { .hx.is-live .hx__links { display: none; } }
 .hx.is-live .hx__foot { display: flex; align-items: center; gap: 16px; }
 .hx__progress { flex: 1; height: 2px; background: var(--line); overflow: clip; }
 .hx__progress i { display: block; height: 100%; background: var(--signal); transform: scaleX(0); transform-origin: 0 50%; }

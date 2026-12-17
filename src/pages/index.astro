@@ -111,8 +111,11 @@ const jsonld = [{
       <div class="wrap hx__head">
         <h2 id="products-h">Six product families. <span class="muted">Forty products, standard or made to your drawing.</span></h2>
         <div class="hx__meta">
-          <p class="t-label">Compounds we mix in-house</p>
-          <p class="compounds__list">{site.materials.map((m, i) => [i ? ' ' : '', <span>{m.name}</span>])}</p>
+          <p class="t-label" id="cmp-l">Compounds we mix in-house</p>
+          <div class="cmp" role="group" aria-labelledby="cmp-l" data-cmp>
+            {site.materials.map((m, i) => <button type="button" class="cmp__chip" aria-pressed={i === 0 ? 'true' : 'false'} data-note={m.note}>{m.name}</button>)}
+          </div>
+          <p class="cmp__note" aria-live="polite"><span class="mono">Goes into</span> <span data-cmp-note>{site.materials[0].note}</span></p>
           <a class="link" href="/products/">See every product</a>
         </div>
       </div>
@@ -255,6 +258,21 @@ const jsonld = [{
     let cur = 0, api = null
     // the family name decodes into place when the ring turns (a short scramble, left to right; plain under reduced motion)
     const calm = { get matches() { return document.documentElement.classList.contains('calm') } }
+
+    // compounds: point at (or tap) a compound to read what it goes into
+    const cmp = document.querySelector('[data-cmp]')
+    const cmpNote = document.querySelector('[data-cmp-note]')
+    if (cmp && cmpNote) {
+      const pick = (b) => {
+        if (!b || b.getAttribute('aria-pressed') === 'true') return
+        cmp.querySelectorAll('.cmp__chip').forEach((c) => c.setAttribute('aria-pressed', String(c === b)))
+        cmpNote.textContent = b.dataset.note
+        if (!calm.matches) cmpNote.animate([{ opacity: 0, transform: 'translateY(6px)', filter: 'blur(2px)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' })
+      }
+      cmp.addEventListener('click', (e) => pick(e.target.closest('.cmp__chip')))
+      cmp.addEventListener('focusin', (e) => pick(e.target.closest('.cmp__chip')))
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) cmp.addEventListener('pointerover', (e) => pick(e.target.closest('.cmp__chip')))
+    }
     const glyphs = 'ABCDEFGHKMNRSTUVXZ0123456789'
     function scramble(el, text) {
       if (el.textContent === text) return
@@ -329,7 +347,7 @@ const jsonld = [{
 
     const start = () => import('../scripts/carousel3d.js').then(({ mountCarousel }) => {
       const poster = new URLSearchParams(location.search).has('poster')
-      api = mountCarousel(frame, { poster, onFront: show, onTick: tick, onTap: (i) => openDrawer(i, frame) })
+      api = mountCarousel(frame, { poster, onFront: show, onTick: tick })
       if (!api) return
       if (poster) window.__posterDataURL = api.dataURL()
       else if (!calm.matches) pauseBtn.hidden = false
