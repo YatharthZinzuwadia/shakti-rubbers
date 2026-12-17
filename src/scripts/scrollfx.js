@@ -69,7 +69,7 @@ export function initScrollFx() {
       d.frame.style.clipPath = k > 0.001 ? `inset(${(k * 10).toFixed(2)}% ${(k * 8).toFixed(2)}% ${(k * 10).toFixed(2)}% ${(k * 8).toFixed(2)}% round ${(k * 28).toFixed(1)}px)` : ''
       if (d.drift) {
         const p = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2) // -1 .. 1 across the screen
-        d.img.style.translate = `0 ${(p * -7).toFixed(2)}%`
+        d.img.style.translate = `0 ${(p * -4.5).toFixed(2)}%`
         d.img.style.scale = (1.14 + k * 0.12).toFixed(3)
       } else d.img.style.scale = (1 + k * 0.16).toFixed(3)
     }

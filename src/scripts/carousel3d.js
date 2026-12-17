@@ -62,7 +62,7 @@ function materials(rough) {
   // one set per piece, so each piece can fade on its own while the swarm builds it
   return {
     rubber: new MeshPhysicalMaterial({ color: 0x1a1b1e, roughness: 0.55, roughnessMap: rough, clearcoat: 0.35, clearcoatRoughness: 0.35, sheen: 0.6, sheenColor: 0x56657a, sheenRoughness: 0.5 }),
-    zinc: new MeshStandardMaterial({ color: 0xc9ced4, roughness: 0.26, metalness: 0.95 }),
+    zinc: new MeshStandardMaterial({ color: 0xd3d8de, roughness: 0.3, metalness: 0.9 }),
     brass: new MeshStandardMaterial({ color: 0xcfa654, roughness: 0.28, metalness: 1 }),
     signal: new MeshPhysicalMaterial({ color: 0xe0602f, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 }),
     ptfe: new MeshPhysicalMaterial({ color: 0xeceae4, roughness: 0.38, clearcoat: 0.25 }),
@@ -178,9 +178,9 @@ export function mountCarousel(frame, { onFront, onTick, onTap, poster = false } 
   const scene = new Scene()
   scene.environment = new PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture
   scene.environmentIntensity = 0.65
-  const key = new DirectionalLight(0xfff3e6, 2.4); key.position.set(-3, 5, 5)
+  const key = new DirectionalLight(0xf2f5ff, 2.2); key.position.set(-3, 5, 5)
   const rim = new DirectionalLight(0xcfdcff, 2.8); rim.position.set(4, 3, -5)
-  const kick = new DirectionalLight(0xff7a45, 0.9); kick.position.set(-5, -1, -3)
+  const kick = new DirectionalLight(0xff7a45, 0.6); kick.position.set(-5, -1, -3)
   scene.add(key, rim, kick, new HemisphereLight(0xffffff, 0x101216, 0.35))
 
   // the pieces: all built once, one shown at a time; each with its own materials so it can fade
